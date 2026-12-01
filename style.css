@@ -52,7 +52,7 @@ main{max-width:760px;margin:auto;padding:16px 14px calc(104px + env(safe-area-in
 .punchStdBtn:active{transform:scale(.98)}
 .backupAlert{margin-top:12px;background:#fef3c7;border:1.5px solid #f59e0b;color:#92400e;border-radius:16px;padding:13px 14px;font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:9px}
 .dark .backupAlert{background:#3a2a08;color:#fde68a;border-color:#92600a}
-.backupAlert button{border:0;border-radius:11px;padding:10px;background:#f59e0b;color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.backupAlert button{border:0;border-radius:11px;padding:10px;background:#f59e0b;color:#091835;font-weight:800;font-size:14px;cursor:pointer}
 .backupAlert button:active{transform:scale(.98)}
 .backupReminder{margin:12px 0 0;font-size:13px;font-weight:600;color:var(--muted)}
 .annualEmp{margin-bottom:16px}
@@ -274,6 +274,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 8px}
 .homeDash .dashboardHead h2{font-size:19px}
 .dashKpiLabel{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
 .kpiAccent{border-color:rgba(205,146,100,.6)}
+.metricCard.kpiAccent strong{font-size:25px}
 .dark .kpiAccent{background:rgba(205,146,100,.10)}
 .dashBars .barFill.now{background:linear-gradient(180deg,#f3cd8f,#CD9264);box-shadow:0 0 12px rgba(205,146,100,.55)}
 .dashBar:active .barFill{filter:brightness(1.15)}

@@ -68,7 +68,7 @@
         <p data-i18n="homeDashSub">Resumo interativo: toque nas barras e na composição.</p>
       </div>
     </div>
-    <div id="homeDashBody"><div class="empty" data-i18n="loadingDash">Carregando evolução mensal…</div></div>
+    <div id="homeDashBody"></div>
   </section>
 
   <section id="monthlyDashboard" class="card dashboard">
@@ -78,7 +78,6 @@
         <p data-i18n="dashSubtitle">Comparação automática com o mês anterior.</p>
       </div>
     </div>
-    <div class="empty" data-i18n="loadingDash">Carregando evolução mensal…</div>
   </section>
 
   <div class="card homeCouple" id="homeCouple"></div>
@@ -200,9 +199,9 @@
       <p data-i18n="workSubtitle">Registre entrada, intervalo e saída de cada dia.</p>
     </div>
     <div class="monthNav">
-      <button id="prevMonth" class="smallBtn">‹</button>
+      <button id="prevMonth" class="smallBtn" data-i18n-aria="prevMonth" aria-label="Mês anterior">‹</button>
       <span id="monthLabel"></span>
-      <button id="nextMonth" class="smallBtn">›</button>
+      <button id="nextMonth" class="smallBtn" data-i18n-aria="nextMonth" aria-label="Próximo mês">›</button>
     </div>
   </div>
 
@@ -234,7 +233,7 @@
   <div id="dayEditor" class="editor hidden">
     <div class="editorTitle">
       <h3 id="editorDate">Dia</h3>
-      <button id="closeEditor" class="smallBtn">✕</button>
+      <button id="closeEditor" class="smallBtn" data-i18n-aria="closeEditor" aria-label="Fechar">✕</button>
     </div>
     <div class="grid">
       <label><span data-i18n="labelIn">Entrada</span><input id="timeIn" type="time"></label>
@@ -388,7 +387,7 @@
   <p class="backupReminder" data-i18n="linkWarn">⚠️ O texto contém a chave da ponte — ela é uma senha. Cole só no seu próprio assistente, nunca em grupos ou com outras pessoas.</p>
 </section>
 
-<footer>Meu Salário Japão 🇯🇵 — V6.1.6<br><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></footer>
+<footer>Meu Salário Japão 🇯🇵 — V6.1.7<br><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></footer>
 </section>
 </main>
 
