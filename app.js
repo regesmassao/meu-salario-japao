@@ -1603,7 +1603,7 @@ function driveSaveConfig(){
   localStorage.setItem("msj-driveUrl",String($("driveUrl").value||"").trim());
   localStorage.setItem("msj-driveKey",String($("driveKey").value||"").trim());
   driveSetStatus(t("driveSaved"));
-  driveCheckOnOpen();
+  autoSyncOnOpen();
 }
 // Salro Link: texto de conexão que o dono cola no assistente dele (Muse),
 // pra ele ler e lançar neste app pela mesma ponte da nuvem.
@@ -1777,6 +1777,142 @@ async function driveCheckOnOpen(){
   const known=String(localStorage.getItem("msj-driveRemoteAt")||"");
   if(String(r.updatedAt)!==known)driveShowNotice(r.updatedAt);
 }
+// ---------- Sincronização automática (V6.1.6) ----------
+// Mesmo desenho aprovado no Recibos v1.23, adaptado ao modelo
+// deste app: aqui o "registro" é a chave msj-* do localStorage e
+// a junção é a do próprio app (applyMerge — por funcionário, pelo
+// nome, remapeando os prefixos entre aparelhos). Desenho:
+// - ABERTURA: baixa a nuvem e junta em silêncio; se algo entrou,
+//   recarrega uma vez (o mesmo desfecho do "baixar da nuvem e
+//   juntar" manual). A junção é idempotente — juntar de novo o
+//   mesmo backup não muda nada — então não há laço de recargas.
+//   Falha de rede não mostra erro nem trava o app.
+// - MUDANÇA LOCAL: toda gravação de chave de dado agenda uma
+//   subida com espera de 4s (agrupa lançamentos seguidos). Ao
+//   esconder o app (visibilitychange), a subida pendente é já.
+// - SUBIDA SEGURA: antes de postar, relê a nuvem. Se ela está
+//   EXATAMENTE como este aparelho viu por último (updatedAt igual
+//   ao guardado), posta o estado local como está — é assim que
+//   EXCLUSÕES se propagam. Se a nuvem mudou (outro aparelho subiu
+//   algo), junta primeiro e posta o resultado juntado — nunca um
+//   backup menor por cima de um maior, a regra de sempre.
+// - Os botões manuais da nuvem (enviar / baixar e juntar) seguem
+//   intocados, com as confirmações de sempre.
+let autoSyncReady=false;        // true depois do sync de abertura
+let autoSyncApplyingRemote=false; // true enquanto aplica a nuvem
+let autoSyncRunning=false;
+let autoSyncTimer=null;
+// Chaves que NÃO disparam subida: as deste aparelho (nuvem, dono,
+// funcionário ativo, idioma), a tela atual, o tema e a marca do
+// backup manual — nenhuma delas é dado de salário.
+const AUTOSYNC_IGNORE=new Set([...DEVICE_KEYS,SCREEN_KEY,"msj-theme","msj-lastBackupAt"]);
+function autoSyncConfigured(){
+  const c=driveConfig();
+  return !!(c.url&&c.key);
+}
+function autoSyncValidBackup(b){
+  return !!(b&&typeof b==="object"&&b.app==="meu-salario-japao"&&b.data&&typeof b.data==="object");
+}
+/* Retrato barato do estado local (só pras chaves que viajam no
+   backup): serve pra saber se a junção mudou alguma coisa. */
+function backupDigest(){
+  const data=collectBackup().data;
+  return Object.keys(data).sort().map(k=>k+"\u0001"+data[k]).join("\u0002");
+}
+/* Aplica um backup vindo da nuvem sem disparar nova subida.
+   Devolve true se o estado local mudou. */
+function autoSyncApply(backup){
+  const before=backupDigest();
+  autoSyncApplyingRemote=true;
+  try{ applyMerge(backup); }finally{ autoSyncApplyingRemote=false; }
+  return backupDigest()!==before;
+}
+/* Baixa e junta. Resolve true se algo entrou/atualizou. Silencioso. */
+async function autoSyncPull(){
+  if(!autoSyncConfigured())return false;
+  try{
+    const r=await driveReadRemote();
+    if(!r.exists||!r.data||!autoSyncValidBackup(r.data))return false;
+    const changed=autoSyncApply(r.data);
+    localStorage.setItem("msj-driveLastDown",String(Date.now()));
+    if(r.updatedAt)localStorage.setItem("msj-driveRemoteAt",String(r.updatedAt));
+    driveRenderSync();
+    driveHideNotice();
+    return changed;
+  }catch(e){ return false; }
+}
+/* Sobe o estado atual, com a leitura de conferência antes. */
+async function autoSyncPush(){
+  if(!autoSyncConfigured()||autoSyncRunning)return false;
+  autoSyncRunning=true;
+  try{
+    const r=await driveReadRemote();
+    const known=String(localStorage.getItem("msj-driveRemoteAt")||"");
+    const cloudSame=!!(r&&r.exists&&r.updatedAt&&String(r.updatedAt)===known);
+    if(r&&r.exists&&!cloudSame&&autoSyncValidBackup(r.data)){
+      // A nuvem andou (outro aparelho): junta antes de subir.
+      autoSyncApply(r.data);
+    }
+    const w=await driveFetchJson(driveApiUrl("write"),{
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(collectBackup())
+    });
+    localStorage.setItem("msj-driveLastUp",String(Date.now()));
+    if(w&&w.updatedAt)localStorage.setItem("msj-driveRemoteAt",String(w.updatedAt));
+    driveRenderSync();
+    driveHideNotice();
+    return true;
+  }catch(e){
+    return false;
+  }finally{
+    autoSyncRunning=false;
+  }
+}
+function scheduleAutoSync(){
+  if(!autoSyncReady||autoSyncApplyingRemote||!autoSyncConfigured())return;
+  if(autoSyncTimer)clearTimeout(autoSyncTimer);
+  autoSyncTimer=setTimeout(()=>{autoSyncTimer=null;autoSyncPush();},4000);
+}
+/* Sobe já, se houver subida agendada (app indo pro fundo). */
+function flushAutoSync(){
+  if(!autoSyncTimer)return;
+  clearTimeout(autoSyncTimer);
+  autoSyncTimer=null;
+  autoSyncPush();
+}
+/* Abertura do app (e logo após salvar link+chave): baixa e junta,
+   e só então libera as subidas automáticas. Se a junção trouxe
+   algo novo, recarrega uma vez pra todas as telas e campos
+   nascerem já com os dados juntados. */
+async function autoSyncOnOpen(){
+  if(!autoSyncConfigured()){autoSyncReady=true;return false;}
+  const changed=await autoSyncPull();
+  autoSyncReady=true;
+  if(changed){ try{ location.reload(); }catch(e){} }
+  return changed;
+}
+/* Gancho único de gravação: TODOS os dados do app moram no
+   localStorage (dias, meses e configurações passam por setItem/
+   removeItem), então embrulhar o Storage é o equivalente ao
+   saveItems único do Recibos — cobre ponto eletrônico, editor de
+   dia, configurações e snapshots sem caçar cada ponto de escrita.
+   A agenda em si é protegida (sem ponte, antes do sync de
+   abertura ou enquanto aplica a nuvem, não faz nada) e qualquer
+   erro aqui dentro nunca pode quebrar a gravação de verdade. */
+(function hookAutoSyncStorage(){
+  const proto=typeof Storage!=="undefined"?Storage.prototype:null;
+  if(!proto||!proto.setItem||!proto.removeItem)return;
+  const origSet=proto.setItem,origRemove=proto.removeItem;
+  const touch=k=>{
+    if(typeof k==="string"&&k.startsWith(BACKUP_PREFIX)&&!AUTOSYNC_IGNORE.has(k))scheduleAutoSync();
+  };
+  proto.setItem=function(k,v){ const r=origSet.call(this,k,v); try{ touch(k); }catch(e){} return r; };
+  proto.removeItem=function(k){ const r=origRemove.call(this,k); try{ touch(k); }catch(e){} return r; };
+})();
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="hidden")flushAutoSync();
+});
 function keyFor(y,m,d){return `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`}
 function parseKey(key){const [y,m,d]=key.split("-").map(Number);return {y,m:m-1,d}}
 
@@ -3225,7 +3361,7 @@ $("driveUp").onclick=()=>{driveUpload()};
 $("driveDown").onclick=()=>{driveDownload()};
 $("driveNoticeClose").onclick=driveHideNotice;
 driveRenderSync();
-driveCheckOnOpen();
+autoSyncOnOpen();
 $("themeBtn").onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("msj-theme",document.body.classList.contains("dark")?"dark":"light")};
 if(localStorage.getItem("msj-theme")==="dark")document.body.classList.add("dark");
 document.querySelectorAll(".navTab").forEach(b=>b.onclick=()=>showScreen(b.dataset.screen));
