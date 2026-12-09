@@ -10,5 +10,8 @@
     {"src":"IMG_6765.png","sizes":"192x192","type":"image/png"},
     {"src":"IMG_6766.png","sizes":"512x512","type":"image/png"},
     {"src":"IMG_6766.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ],
+  "shortcuts":[
+    {"name":"Jornada","short_name":"Jornada","description":"Abrir direto na jornada (dias e ponto)","url":"./index.html?screen=jornada","icons":[{"src":"IMG_6765.png","sizes":"192x192","type":"image/png"}]}
   ]
 }

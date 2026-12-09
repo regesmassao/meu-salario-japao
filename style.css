@@ -1,6 +1,7 @@
 :root{
   --bg:#F7F3EA; --card:#fffdf8; --ink:#091835; --muted:#5b6b8c;
   --line:#e7dcc4; --field:#faf5ea; --accent:#a06a35; --accent2:#091835;
+  --salro-accent:#CD9264;
   --chip:#f1e9d6;
   --grad:linear-gradient(135deg,#091835 0%,#1B2A4A 58%,#24365e 100%);
   --gradBtn:linear-gradient(135deg,#091835,#1B2A4A);
@@ -67,7 +68,7 @@ main{max-width:760px;margin:auto;padding:16px 14px calc(104px + env(safe-area-in
 .yukiuHomeLeft{font-size:14px;color:var(--muted);font-weight:600}
 .yukiuHomeLeft strong{font-size:21px;color:var(--ink)}
 .yukiuProgress{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px}
-#homeYukiuBar{height:100%;width:0;background:linear-gradient(90deg,#CD9264,#E3B778);border-radius:99px;transition:width .3s ease}
+#homeYukiuBar{height:100%;width:0;background:linear-gradient(90deg,var(--salro-accent),#E3B778);border-radius:99px;transition:width .3s ease}
 .yukiuHomeText{margin:9px 0 0;font-size:12.5px;color:var(--muted);font-weight:600}
 .homeCouple strong.homeCoupleValue{display:block;font-size:25px;letter-spacing:-.01em}
 .homeCouple span{display:block;margin-top:5px;font-size:12.5px;color:var(--muted);font-weight:700}
@@ -185,7 +186,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 8px}
 .barValue{font-size:9px;white-space:nowrap;max-width:64px;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px;font-weight:700}
 .barTrack{height:125px;width:100%;max-width:36px;background:#eadfc6;border-radius:10px 10px 5px 5px;display:flex;align-items:flex-end;overflow:hidden}
 .dark .barTrack{background:#122544}
-.barFill{width:100%;background:linear-gradient(180deg,#E3B778,#CD9264);border-radius:10px 10px 4px 4px;min-height:0}
+.barFill{width:100%;background:linear-gradient(180deg,#E3B778,var(--salro-accent));border-radius:10px 10px 4px 4px;min-height:0}
 .barLabel{font-size:9px;margin-top:5px;white-space:nowrap;color:var(--muted);font-weight:700}
 .barChange{font-size:8px;color:var(--muted);height:12px;white-space:nowrap}
 .dashboardNote{margin-top:12px;padding:11px 12px;border-radius:12px;background:#f1e7cd;font-size:12px;color:#091835;font-weight:600}
@@ -270,13 +271,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 8px}
 .driveNotice button{border:0;background:transparent;color:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:2px 6px}
 
 /* ---------- V6.1 — Cara da Salro: painel interativo da Início ---------- */
-.spark{color:#CD9264}
+.spark{color:var(--salro-accent)}
 .homeDash .dashboardHead h2{font-size:19px}
 .dashKpiLabel{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
 .kpiAccent{border-color:rgba(205,146,100,.6)}
 .metricCard.kpiAccent strong{font-size:25px}
 .dark .kpiAccent{background:rgba(205,146,100,.10)}
-.dashBars .barFill.now{background:linear-gradient(180deg,#f3cd8f,#CD9264);box-shadow:0 0 12px rgba(205,146,100,.55)}
+.dashBars .barFill.now{background:linear-gradient(180deg,#f3cd8f,var(--salro-accent));box-shadow:0 0 12px rgba(205,146,100,.55)}
 .dashBar:active .barFill{filter:brightness(1.15)}
 .compStack{display:flex;gap:2px;height:16px;border-radius:99px;overflow:hidden;background:var(--line);margin-bottom:6px}
 .compStack span{display:block;height:100%}
@@ -285,3 +286,24 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 8px}
 .compRow .compVal{font-weight:800;font-variant-numeric:tabular-nums;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .25s ease,opacity .25s ease,margin .25s ease}
 .compRow.sel .compVal{max-width:140px;opacity:1;margin-left:8px}
 .compRow.sel{background:rgba(205,146,100,.10);border-radius:10px}
+/* ---------- V6.2 ---------- */
+/* Apple Design S2: a troca de tema clareia/escurece suave, não pisca. */
+body{transition:background-color .25s ease,color .25s ease}
+/* Apple Design S3: tocar numa barra responde na hora com brilho. */
+.barItem:active .barFill{filter:brightness(1.15)}
+/* Apple Design S1: quem pede menos movimento no aparelho recebe
+   telas paradas e rolagem seca. */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .screen.active{animation:none}
+  *{transition-duration:.01ms!important}
+}
+.heroEst{display:block;font-size:13px;font-weight:600;opacity:.92;margin-top:2px}
+.calcMonthNote{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.undoBtn.disabled{opacity:.45}
+.cmpTable{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+.cmpTable th,.cmpTable td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.cmpTable th:first-child,.cmpTable td:first-child{text-align:left}
+.estBox{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--field)}
+.estTag{font-size:10.5px;font-weight:800;letter-spacing:.06em;background:var(--chip);border:1px solid var(--line);border-radius:99px;padding:2px 8px;vertical-align:middle}
+#bonusPanel,#comparePanel{margin-top:10px}

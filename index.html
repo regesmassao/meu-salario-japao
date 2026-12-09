@@ -30,6 +30,7 @@
     <span data-i18n="homeNetMonth">Líquido do mês</span>
     <strong id="homeNet">—</strong>
     <span id="homeNetChange" class="heroChange"></span>
+    <span id="homeEstLine" class="heroEst hidden"></span>
   </div>
   <div class="card punchCard">
     <div class="punchHead"><span data-i18n="punchTitle">⏰ Ponto de hoje</span><span id="punchClock" class="punchClock">--:--:--</span></div>
@@ -91,6 +92,7 @@
 <section class="screen" data-screen="calculadora" id="screen-calculadora">
 <section class="card">
   <h2 data-i18n="calcTitle">💴 Calculadora salarial</h2>
+  <p id="calcMonthNote" class="calcMonthNote"></p>
   <div class="tabs">
     <button class="tab active" data-mode="hourly" data-i18n="modeHourly">💴 Por hora</button>
     <button class="tab" data-mode="monthly" data-i18n="modeMonthly">👔 Mensal / Seishain</button>
@@ -145,6 +147,7 @@
     <div><span data-i18n="resRate">Hora-base calculada</span><strong id="rateOut">¥0</strong></div>
   </div>
   <button id="calcBtn" class="primary" data-i18n="calcBtn">Calcular</button>
+  <button id="undoBtnCalc" class="psBtn2 undoBtn" type="button" data-i18n="undoBtn">↩️ Desfazer última alteração</button>
 </section>
 </section>
 <section class="card" id="payslipCard">
@@ -154,6 +157,26 @@
   <div id="slipChecked" class="slipChecked hidden"></div>
   <button id="payslipBtn" class="primary" type="button">📷 Ler holerite</button>
   <button id="raioxBtn" class="psBtn2 hidden" type="button">🔍 Raio-X deste mês</button>
+  <button id="compareBtn" class="psBtn2 hidden" type="button" data-i18n="compareBtn">⚖️ Comparar holerite × meus dias</button>
+  <button id="psEditBtn" class="psBtn2 hidden" type="button" data-i18n="psEditBtn">✏️ Editar leitura salva</button>
+  <button id="bonusBtn" class="psBtn2" type="button" data-i18n="bonusBtn">🎁 Lançar bônus</button>
+  <div id="bonusStatus" class="slipChecked hidden"></div>
+  <button id="bonusRemove" class="psBtn2 hidden" type="button" data-i18n="bonusRemoveBtn">Remover bônus</button>
+  <div id="bonusPanel" class="hidden">
+    <h3 data-i18n="bonusTitle">🎁 Bônus do mês</h3>
+    <p class="slipHint" data-i18n="bonusIntro">Recebeu um bônus (demonstrativo separado)? Anote aqui: ele soma no total do mês sem mexer no holerite nem no resumo do salário.</p>
+    <div class="grid">
+      <label><span data-i18n="bonusNetLbl">Valor do bônus que caiu na conta (líquido ¥)</span><input id="bonusNet" type="text" inputmode="numeric" min="0"></label>
+      <label><span data-i18n="bonusGrossLbl">Valor bruto do bônus (¥) — só se souber</span><input id="bonusGross" type="text" inputmode="numeric" min="0"></label>
+    </div>
+    <button id="bonusSave" class="primary" type="button" data-i18n="bonusSaveBtn">Salvar bônus</button>
+    <button id="bonusCancel" class="psBtn2" type="button" data-i18n="bonusCancelBtn">Cancelar</button>
+  </div>
+  <div id="comparePanel" class="hidden">
+    <h3 data-i18n="compareTitle">⚖️ Holerite × meus dias lançados</h3>
+    <div id="compareBody"></div>
+    <button id="compareClose" class="psBtn2" type="button" data-i18n="raioxClose">Fechar</button>
+  </div>
   <input id="payslipFile" type="file" accept="image/*" class="hidden">
   <div id="payslipPanel" class="hidden">
     <div id="ocrStatus" class="hidden">
@@ -254,6 +277,12 @@
         <option value="35" data-i18n="off35">Folga trabalhada — +35% o dia todo</option>
       </select>
     </label>
+    <label><span data-i18n="hayadeLabel">🚶 Hayade (saída antecipada)</span>
+      <select id="dayHayade">
+        <option value="" data-i18n="hayadeNo">Não</option>
+        <option value="1" data-i18n="hayadeYes">Sim — saí mais cedo</option>
+      </select>
+    </label>
     <div class="breaksHead">
       <strong data-i18n="breaksTitle">⏸️ Intervalos (kyukei) — não remunerados</strong>
       <button id="addBreak" type="button" class="smallBtn" data-i18n="addBreakBtn">+ Adicionar intervalo</button>
@@ -263,6 +292,7 @@
     <div id="daySummary" class="daySummary"></div>
     <div class="actions">
       <button id="saveDay" class="primary" data-i18n="saveDayBtn">💾 Salvar dia</button>
+      <button id="copyPrevDay" class="psBtn2" type="button" data-i18n="copyPrevBtn">📋 Copiar dia anterior</button>
       <button id="deleteDay" class="danger" data-i18n="deleteBtn">🗑️ Excluir</button>
     </div>
   </div>
@@ -270,6 +300,10 @@
   <div class="historyHead">
     <h3 data-i18n="historyTitle">📋 Histórico do mês</h3>
     <span id="monthTotals"></span>
+  </div>
+  <div class="actions">
+    <button id="xlsxBtn" class="psBtn2" type="button" data-i18n="xlsxBtn">📊 Exportar Excel (.xlsx)</button>
+    <button id="undoBtnJornada" class="psBtn2 undoBtn" type="button" data-i18n="undoBtn">↩️ Desfazer última alteração</button>
   </div>
   <div id="history" class="history"></div>
 </section>
@@ -387,7 +421,7 @@
   <p class="backupReminder" data-i18n="linkWarn">⚠️ O texto contém a chave da ponte — ela é uma senha. Cole só no seu próprio assistente, nunca em grupos ou com outras pessoas.</p>
 </section>
 
-<footer>Meu Salário Japão 🇯🇵 — V6.1.7<br><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></footer>
+<footer>Meu Salário Japão 🇯🇵 — V6.2<br><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></footer>
 </section>
 </main>
 
