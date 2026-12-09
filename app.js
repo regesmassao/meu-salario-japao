@@ -258,7 +258,15 @@ driveNetError:"❌ Não consegui falar com o script. Confira o link e a conexão
 driveBadData:"❌ O que veio da nuvem não é um backup válido. Nada foi alterado.",
 driveNewer:"☁️ Há um backup mais novo na nuvem (de {date}). Se quiser trazer pra este aparelho, toque em “Baixar da nuvem e juntar”.",
 driveDismiss:"Fechar aviso",
-homeDashTitle:"Painel do mês",homeDashSub:"Resumo interativo: toque nas barras e na composição.",kpiAccumulated:"💴 Acumulado do mês",dashCalcHint:"Toque num mês para abri-lo na calculadora",compTitle:"🧩 Composição do mês (jornada)",compBase:"Base",compOvertime:"Horas extras",compNight:"Adicional noturno",compOff:"Folga trabalhada",compTapHint:"Toque numa parte para ver o valor",compEmpty:"Sem dias lançados neste mês."
+homeDashTitle:"Painel do mês",homeDashSub:"Resumo interativo: toque nas barras e na composição.",kpiAccumulated:"💴 Acumulado do mês",dashCalcHint:"Toque num mês para abri-lo na calculadora",compTitle:"🧩 Composição do mês (jornada)",compBase:"Base",compOvertime:"Horas extras",compNight:"Adicional noturno",compOff:"Folga trabalhada",compTapHint:"Toque numa parte para ver o valor",compEmpty:"Sem dias lançados neste mês.",
+undoBtn:"↩️ Desfazer última alteração",undoDone:"Pronto — voltei para como estava antes.",calcMonthNote:"Os valores da calculadora são de {month}: cada mês guarda os seus próprios valores.",estLineDays:"Pelos dias lançados: {v}",
+bonusBtn:"🎁 Lançar bônus",bonusTitle:"🎁 Bônus do mês",bonusIntro:"Recebeu um bônus (demonstrativo separado)? Anote aqui: ele soma no total do mês sem mexer no holerite nem no resumo do salário.",bonusNetLbl:"Valor do bônus que caiu na conta (líquido ¥)",bonusGrossLbl:"Valor bruto do bônus (¥) — só se souber",bonusSaveBtn:"Salvar bônus",bonusCancelBtn:"Cancelar",bonusNeedValue:"Preencha o valor líquido do bônus.",bonusSavedMsg:"Bônus salvo! Ele já está somado no total do mês.",bonusLine:"🎁 Bônus lançado neste mês: {v}",bonusRemoveBtn:"Remover bônus",
+compareBtn:"⚖️ Comparar holerite × meus dias",compareTitle:"⚖️ Holerite × meus dias lançados",cmpSlip:"Holerite",cmpManual:"Meus dias",cmpDiff:"Diferença",cmpGross:"Bruto",cmpNet:"Líquido",cmpDays:"Dias trabalhados",cmpOt:"Horas extras",cmpNight:"Horas noturnas",cmpHours:"Horas no mês",cmpEqual:"✔ igual",cmpNote:"A comparação usa a estimativa dos dias lançados à mão contra os valores oficiais do holerite.",
+psEditBtn:"✏️ Editar leitura salva",
+estBoxTitle:"📊 Estimativas a partir deste holerite",estShakaiMonth:"Seguros sociais (saúde + pensão + desemprego), por mês",estShakaiYear:"Seguros sociais, por ano",estJuminzeiYear:"Imposto de residência (juminzei), por ano",estTag:"ESTIMATIVA",estNote:"ESTIMATIVA: são projeções feitas a partir deste holerite. Os valores podem mudar quando a cobrança oficial chegar.",
+hayadeLabel:"🚶 Hayade (saída antecipada)",hayadeNo:"Não",hayadeYes:"Sim — saí mais cedo",histHayade:" · 🚶 hayade",sumHayade:" · 🚶 hayade",
+copyPrevBtn:"📋 Copiar dia anterior",copyPrevNone:"Não encontrei nenhum dia anterior lançado para copiar.",
+xlsxBtn:"📊 Exportar Excel (.xlsx)",xlsxSheetDays:"Dias",xlsxSheetSummary:"Resumo",xlsxColDate:"Data",xlsxColIn:"Entrada",xlsxColOut:"Saída",xlsxColBreaks:"Intervalos",xlsxColHours:"Horas",xlsxColNormal:"Normais",xlsxColOt:"Extras",xlsxColNight:"Noturnas",xlsxColOff:"Folga %",xlsxColYukiu:"Yukiu",xlsxColPay:"Valor do dia (¥)",xlsxColNote:"Observação",xlsxSumGross:"Bruto (¥)",xlsxSumNet:"Líquido (¥)",xlsxSumEstGross:"Bruto estimado pelos dias (¥)",xlsxSumEstNet:"Líquido estimado pelos dias (¥)",xlsxSumBonus:"Bônus lançado (¥)",xlsxSumDays:"Dias trabalhados",xlsxSumHours:"Horas no mês",xlsxMonth:"Mês"
 },
 ja:{
 appSubtitle:"給与計算と勤務管理",
@@ -456,7 +464,15 @@ driveNetError:"❌ スクリプトに接続できませんでした。リンク�
 driveBadData:"❌ クラウドから来たデータは有効なバックアップではありません。何も変更されていません。",
 driveNewer:"☁️ クラウドにもっと新しいバックアップがあります（{date}）。この端末に取り込む場合は「クラウドからダウンロードして合体」を押してください。",
 driveDismiss:"お知らせを閉じる",
-homeDashTitle:"今月のパネル",homeDashSub:"インタラクティブな概要：バーと構成をタップできます。",kpiAccumulated:"💴 月の累計",dashCalcHint:"月をタップすると給料計算で開きます",compTitle:"🧩 今月の構成（勤務）",compBase:"基本給",compOvertime:"残業代",compNight:"深夜手当",compOff:"休日出勤",compTapHint:"部分をタップすると金額が表示されます",compEmpty:"この月の勤務記録はまだありません。"
+homeDashTitle:"今月のパネル",homeDashSub:"インタラクティブな概要：バーと構成をタップできます。",kpiAccumulated:"💴 月の累計",dashCalcHint:"月をタップすると給料計算で開きます",compTitle:"🧩 今月の構成（勤務）",compBase:"基本給",compOvertime:"残業代",compNight:"深夜手当",compOff:"休日出勤",compTapHint:"部分をタップすると金額が表示されます",compEmpty:"この月の勤務記録はまだありません。",
+undoBtn:"↩️ 元に戻す",undoDone:"元に戻しました。",calcMonthNote:"計算の値は{month}のものです。月ごとに別々に保存されます。",estLineDays:"勤務記録からの計算: {v}",
+bonusBtn:"🎁 ボーナスを入力",bonusTitle:"🎁 今月のボーナス",bonusIntro:"ボーナス（別の明細）を受け取ったらここに入力してください。月の合計に加算されますが、給与明細や給料の概要には影響しません。",bonusNetLbl:"口座に入ったボーナス額（手取り ¥）",bonusGrossLbl:"ボーナスの総額（¥）— 分かる場合のみ",bonusSaveBtn:"ボーナスを保存",bonusCancelBtn:"キャンセル",bonusNeedValue:"ボーナスの手取り額を入力してください。",bonusSavedMsg:"ボーナスを保存しました。月の合計に加算されています。",bonusLine:"🎁 今月入力したボーナス: {v}",bonusRemoveBtn:"ボーナスを削除",
+compareBtn:"⚖️ 明細と記録を比べる",compareTitle:"⚖️ 給与明細 × 勤務記録",cmpSlip:"給与明細",cmpManual:"勤務記録",cmpDiff:"差",cmpGross:"総支給",cmpNet:"手取り",cmpDays:"勤務日数",cmpOt:"残業時間",cmpNight:"深夜時間",cmpHours:"月の総時間",cmpEqual:"✔ 同じ",cmpNote:"手入力の勤務記録からの見積もりと、給与明細の公式な値を比べています。",
+psEditBtn:"✏️ 保存した読み取りを編集",
+estBoxTitle:"📊 この明細からの見積もり",estShakaiMonth:"社会保険（健康・年金・雇用）、月額",estShakaiYear:"社会保険、年額",estJuminzeiYear:"住民税、年額",estTag:"見積もり",estNote:"見積もり：この明細からの推定です。正式な請求が届くと金額が変わることがあります。",
+hayadeLabel:"🚶 早帰り（ハヤデ）",hayadeNo:"いいえ",hayadeYes:"はい — 早く帰りました",histHayade:" · 🚶 早帰り",sumHayade:" · 🚶 早帰り",
+copyPrevBtn:"📋 前の日をコピー",copyPrevNone:"コピーできる過去の勤務記録が見つかりませんでした。",
+xlsxBtn:"📊 Excel (.xlsx) を書き出す",xlsxSheetDays:"日別",xlsxSheetSummary:"概要",xlsxColDate:"日付",xlsxColIn:"出勤",xlsxColOut:"退勤",xlsxColBreaks:"休憩",xlsxColHours:"時間",xlsxColNormal:"通常",xlsxColOt:"残業",xlsxColNight:"深夜",xlsxColOff:"休日出勤 %",xlsxColYukiu:"有給",xlsxColPay:"その日の金額 (¥)",xlsxColNote:"メモ",xlsxSumGross:"総支給 (¥)",xlsxSumNet:"手取り (¥)",xlsxSumEstGross:"記録からの総支給見積もり (¥)",xlsxSumEstNet:"記録からの手取り見積もり (¥)",xlsxSumBonus:"入力したボーナス (¥)",xlsxSumDays:"勤務日数",xlsxSumHours:"月の総時間",xlsxMonth:"月"
 },
 en:{
 appSubtitle:"Salary calculator & work log",
@@ -654,7 +670,15 @@ driveNetError:"❌ Couldn't reach the script. Check the link and your internet c
 driveBadData:"❌ What came from the cloud is not a valid backup. Nothing was changed.",
 driveNewer:"☁️ There is a newer backup in the cloud (from {date}). To bring it to this device, tap “Download from cloud and merge”.",
 driveDismiss:"Dismiss notice",
-homeDashTitle:"Month panel",homeDashSub:"Interactive summary: tap the bars and the breakdown.",kpiAccumulated:"💴 Month so far",dashCalcHint:"Tap a month to open it in the calculator",compTitle:"🧩 Month breakdown (work log)",compBase:"Base",compOvertime:"Overtime",compNight:"Night premium",compOff:"Worked day off",compTapHint:"Tap a part to see its value",compEmpty:"No work days logged this month."
+homeDashTitle:"Month panel",homeDashSub:"Interactive summary: tap the bars and the breakdown.",kpiAccumulated:"💴 Month so far",dashCalcHint:"Tap a month to open it in the calculator",compTitle:"🧩 Month breakdown (work log)",compBase:"Base",compOvertime:"Overtime",compNight:"Night premium",compOff:"Worked day off",compTapHint:"Tap a part to see its value",compEmpty:"No work days logged this month.",
+undoBtn:"↩️ Undo last change",undoDone:"Done — restored to how it was before.",calcMonthNote:"The calculator values belong to {month}: each month keeps its own values.",estLineDays:"From your logged days: {v}",
+bonusBtn:"🎁 Add a bonus",bonusTitle:"🎁 Bonus for this month",bonusIntro:"Got a bonus (separate statement)? Enter it here: it adds to the month total without touching the payslip or the salary summary.",bonusNetLbl:"Bonus amount that reached your account (net ¥)",bonusGrossLbl:"Gross bonus amount (¥) — only if you know it",bonusSaveBtn:"Save bonus",bonusCancelBtn:"Cancel",bonusNeedValue:"Enter the net bonus amount.",bonusSavedMsg:"Bonus saved! It is already included in the month total.",bonusLine:"🎁 Bonus added this month: {v}",bonusRemoveBtn:"Remove bonus",
+compareBtn:"⚖️ Compare payslip × my days",compareTitle:"⚖️ Payslip × my logged days",cmpSlip:"Payslip",cmpManual:"My days",cmpDiff:"Difference",cmpGross:"Gross",cmpNet:"Net",cmpDays:"Days worked",cmpOt:"Overtime hours",cmpNight:"Night hours",cmpHours:"Hours in month",cmpEqual:"✔ same",cmpNote:"This compares the estimate from your hand-logged days with the official payslip values.",
+psEditBtn:"✏️ Edit saved reading",
+estBoxTitle:"📊 Estimates from this payslip",estShakaiMonth:"Social insurance (health + pension + employment), per month",estShakaiYear:"Social insurance, per year",estJuminzeiYear:"Resident tax (juminzei), per year",estTag:"ESTIMATE",estNote:"ESTIMATE: projections made from this payslip. Amounts may change when the official bill arrives.",
+hayadeLabel:"🚶 Hayade (leaving early)",hayadeNo:"No",hayadeYes:"Yes — I left early",histHayade:" · 🚶 hayade",sumHayade:" · 🚶 hayade",
+copyPrevBtn:"📋 Copy previous day",copyPrevNone:"No earlier logged day found to copy.",
+xlsxBtn:"📊 Export Excel (.xlsx)",xlsxSheetDays:"Days",xlsxSheetSummary:"Summary",xlsxColDate:"Date",xlsxColIn:"In",xlsxColOut:"Out",xlsxColBreaks:"Breaks",xlsxColHours:"Hours",xlsxColNormal:"Normal",xlsxColOt:"Overtime",xlsxColNight:"Night",xlsxColOff:"Day-off %",xlsxColYukiu:"Yukiu",xlsxColPay:"Day pay (¥)",xlsxColNote:"Note",xlsxSumGross:"Gross (¥)",xlsxSumNet:"Net (¥)",xlsxSumEstGross:"Estimated gross from days (¥)",xlsxSumEstNet:"Estimated net from days (¥)",xlsxSumBonus:"Bonus added (¥)",xlsxSumDays:"Days worked",xlsxSumHours:"Hours in month",xlsxMonth:"Month"
 },
 vi:{
 appSubtitle:"Tính lương & quản lý giờ làm",
@@ -840,7 +864,15 @@ driveNetError:"❌ Không liên lạc được với script. Kiểm tra liên k�
 driveBadData:"❌ Dữ liệu từ đám mây không phải sao lưu hợp lệ. Không có gì thay đổi.",
 driveNewer:"☁️ Có bản sao lưu mới hơn trên đám mây (từ {date}). Muốn đưa về thiết bị này, nhấn “Tải từ đám mây về và gộp”.",
 driveDismiss:"Đóng thông báo",
-homeDashTitle:"Bảng tổng quan tháng",homeDashSub:"Tóm tắt tương tác: chạm vào cột và cơ cấu.",kpiAccumulated:"💴 Lũy kế tháng",dashCalcHint:"Chạm vào tháng để mở trong phần tính lương",compTitle:"🧩 Cơ cấu tháng (giờ làm)",compBase:"Lương cơ bản",compOvertime:"Tăng ca",compNight:"Phụ cấp đêm",compOff:"Ngày nghỉ đi làm",compTapHint:"Chạm vào một phần để xem số tiền",compEmpty:"Chưa có ngày làm nào trong tháng này."
+homeDashTitle:"Bảng tổng quan tháng",homeDashSub:"Tóm tắt tương tác: chạm vào cột và cơ cấu.",kpiAccumulated:"💴 Lũy kế tháng",dashCalcHint:"Chạm vào tháng để mở trong phần tính lương",compTitle:"🧩 Cơ cấu tháng (giờ làm)",compBase:"Lương cơ bản",compOvertime:"Tăng ca",compNight:"Phụ cấp đêm",compOff:"Ngày nghỉ đi làm",compTapHint:"Chạm vào một phần để xem số tiền",compEmpty:"Chưa có ngày làm nào trong tháng này.",
+undoBtn:"↩️ Hoàn tác thay đổi cuối",undoDone:"Xong — đã trở lại như trước.",calcMonthNote:"Các giá trị tính lương là của {month}: mỗi tháng giữ giá trị riêng.",estLineDays:"Từ ngày đã ghi: {v}",
+bonusBtn:"🎁 Nhập tiền thưởng",bonusTitle:"🎁 Thưởng của tháng này",bonusIntro:"Nhận thưởng (bảng riêng)? Nhập ở đây: cộng vào tổng tháng mà không đụng đến bảng lương hay tóm tắt lương.",bonusNetLbl:"Số thưởng đã vào tài khoản (thực nhận ¥)",bonusGrossLbl:"Tổng thưởng (¥) — nếu biết",bonusSaveBtn:"Lưu thưởng",bonusCancelBtn:"Hủy",bonusNeedValue:"Hãy nhập số thưởng thực nhận.",bonusSavedMsg:"Đã lưu thưởng! Đã cộng vào tổng tháng.",bonusLine:"🎁 Thưởng đã nhập tháng này: {v}",bonusRemoveBtn:"Xóa thưởng",
+compareBtn:"⚖️ So bảng lương × ngày đã ghi",compareTitle:"⚖️ Bảng lương × ngày đã ghi",cmpSlip:"Bảng lương",cmpManual:"Ngày đã ghi",cmpDiff:"Chênh lệch",cmpGross:"Tổng lương",cmpNet:"Thực nhận",cmpDays:"Ngày làm",cmpOt:"Giờ tăng ca",cmpNight:"Giờ ban đêm",cmpHours:"Giờ trong tháng",cmpEqual:"✔ giống nhau",cmpNote:"So sánh ước tính từ ngày ghi tay với giá trị chính thức trên bảng lương.",
+psEditBtn:"✏️ Sửa bản đọc đã lưu",
+estBoxTitle:"📊 Ước tính từ bảng lương này",estShakaiMonth:"Bảo hiểm xã hội (y tế + hưu trí + thất nghiệp), mỗi tháng",estShakaiYear:"Bảo hiểm xã hội, mỗi năm",estJuminzeiYear:"Thuế cư trú (juminzei), mỗi năm",estTag:"ƯỚC TÍNH",estNote:"ƯỚC TÍNH: dự đoán từ bảng lương này. Số tiền có thể thay đổi khi có hóa đơn chính thức.",
+hayadeLabel:"🚶 Hayade (về sớm)",hayadeNo:"Không",hayadeYes:"Có — tôi về sớm",histHayade:" · 🚶 hayade",sumHayade:" · 🚶 hayade",
+copyPrevBtn:"📋 Sao chép ngày trước",copyPrevNone:"Không tìm thấy ngày đã ghi trước đó để sao chép.",
+xlsxBtn:"📊 Xuất Excel (.xlsx)",xlsxSheetDays:"Ngày",xlsxSheetSummary:"Tóm tắt",xlsxColDate:"Ngày",xlsxColIn:"Vào",xlsxColOut:"Ra",xlsxColBreaks:"Nghỉ giải lao",xlsxColHours:"Giờ",xlsxColNormal:"Thường",xlsxColOt:"Tăng ca",xlsxColNight:"Đêm",xlsxColOff:"Ngày nghỉ %",xlsxColYukiu:"Yukiu",xlsxColPay:"Tiền ngày (¥)",xlsxColNote:"Ghi chú",xlsxSumGross:"Tổng lương (¥)",xlsxSumNet:"Thực nhận (¥)",xlsxSumEstGross:"Tổng ước tính từ ngày ghi (¥)",xlsxSumEstNet:"Thực nhận ước tính từ ngày ghi (¥)",xlsxSumBonus:"Thưởng đã nhập (¥)",xlsxSumDays:"Ngày làm",xlsxSumHours:"Giờ trong tháng",xlsxMonth:"Tháng"
 },
 ne:{
 appSubtitle:"तलब क्याल्कुलेटर र कामको रेकर्ड",
@@ -1026,7 +1058,15 @@ driveNetError:"❌ स्क्रिप्टसँग कुरा गर्�
 driveBadData:"❌ क्लाउडबाट आएको डेटा मान्य ब्याकअप होइन। केही परिवर्तन भएन।",
 driveNewer:"☁️ क्लाउडमा नयाँ ब्याकअप छ ({date} को)। यो उपकरणमा ल्याउन “क्लाउडबाट डाउनलोड गरेर मिलाउनुहोस्” थिच्नुहोस्।",
 driveDismiss:"सूचना बन्द गर्नुहोस्",
-homeDashTitle:"महिनाको प्यानल",homeDashSub:"अन्तरक्रियात्मक सारांश: बार र रचना छुनुहोस्।",kpiAccumulated:"💴 महिनाको जम्मा",dashCalcHint:"महिना छुनुहोस् — तलब गणनामा खुल्छ",compTitle:"🧩 महिनाको रचना (कामको रेकर्ड)",compBase:"आधार तलब",compOvertime:"ओभरटाइम",compNight:"राति भत्ता",compOff:"बिदामा काम",compTapHint:"भाग छुनुहोस् — रकम देखिन्छ",compEmpty:"यस महिना कुनै कामको दिन छैन।"
+homeDashTitle:"महिनाको प्यानल",homeDashSub:"अन्तरक्रियात्मक सारांश: बार र रचना छुनुहोस्।",kpiAccumulated:"💴 महिनाको जम्मा",dashCalcHint:"महिना छुनुहोस् — तलब गणनामा खुल्छ",compTitle:"🧩 महिनाको रचना (कामको रेकर्ड)",compBase:"आधार तलब",compOvertime:"ओभरटाइम",compNight:"राति भत्ता",compOff:"बिदामा काम",compTapHint:"भाग छुनुहोस् — रकम देखिन्छ",compEmpty:"यस महिना कुनै कामको दिन छैन।",
+undoBtn:"↩️ अन्तिम परिवर्तन फिर्ता",undoDone:"भयो — पहिलेको जस्तै भयो।",calcMonthNote:"गणनाका मानहरू {month} का हुन्: प्रत्येक महिनाले आफ्नै मान राख्छ।",estLineDays:"तपाईंले लेखेका दिनहरूबाट: {v}",
+bonusBtn:"🎁 बोनस हाल्नुहोस्",bonusTitle:"🎁 यस महिनाको बोनस",bonusIntro:"बोनस (अलग विवरण) पाउनुभयो? यहाँ हाल्नुहोस्: तलब विवरण वा तलब सारांश नछोई महिनाको जम्मामा थपिन्छ।",bonusNetLbl:"खातामा आएको बोनस (खुद ¥)",bonusGrossLbl:"कुल बोनस (¥) — थाहा भए मात्र",bonusSaveBtn:"बोनस बचत गर्नुहोस्",bonusCancelBtn:"रद्द",bonusNeedValue:"बोनसको खुद रकम हाल्नुहोस्।",bonusSavedMsg:"बोनस बचत भयो! महिनाको जम्मामा थपिएको छ।",bonusLine:"🎁 यस महिना हालेको बोनस: {v}",bonusRemoveBtn:"बोनस हटाउनुहोस्",
+compareBtn:"⚖️ तलब विवरण × मेरा दिनहरू",compareTitle:"⚖️ तलब विवरण × लेखिएका दिनहरू",cmpSlip:"तलब विवरण",cmpManual:"मेरा दिनहरू",cmpDiff:"फरक",cmpGross:"कुल तलब",cmpNet:"खुद",cmpDays:"काम गरेका दिन",cmpOt:"ओभरटाइम घण्टा",cmpNight:"रातका घण्टा",cmpHours:"महिनाका घण्टा",cmpEqual:"✔ उस्तै",cmpNote:"हातले लेखेका दिनहरूको अनुमानलाई तलब विवरणका आधिकारिक मानहरूसँग तुलना गर्छ।",
+psEditBtn:"✏️ बचत गरिएको पठन सम्पादन",
+estBoxTitle:"📊 यस तलब विवरणबाट अनुमान",estShakaiMonth:"सामाजिक बीमा (स्वास्थ्य + पेन्सन + रोजगार), प्रति महिना",estShakaiYear:"सामाजिक बीमा, प्रति वर्ष",estJuminzeiYear:"निवासी कर (जुमिन्जेई), प्रति वर्ष",estTag:"अनुमान",estNote:"अनुमान: यस तलब विवरणबाट गरिएको प्रक्षेपण हो। आधिकारिक बिल आएपछि रकम बदलिन सक्छ।",
+hayadeLabel:"🚶 हायादे (चाँडै निस्कने)",hayadeNo:"होइन",hayadeYes:"हो — म चाँडै निस्किएँ",histHayade:" · 🚶 हायादे",sumHayade:" · 🚶 हायादे",
+copyPrevBtn:"📋 अघिल्लो दिन कपी",copyPrevNone:"कपी गर्न अघिल्लो लेखिएको दिन भेटिएन।",
+xlsxBtn:"📊 Excel (.xlsx) निर्यात",xlsxSheetDays:"दिनहरू",xlsxSheetSummary:"सारांश",xlsxColDate:"मिति",xlsxColIn:"प्रवेश",xlsxColOut:"बाहिर",xlsxColBreaks:"विश्राम",xlsxColHours:"घण्टा",xlsxColNormal:"सामान्य",xlsxColOt:"ओभरटाइम",xlsxColNight:"राति",xlsxColOff:"बिदा %",xlsxColYukiu:"युकिउ",xlsxColPay:"दिनको रकम (¥)",xlsxColNote:"टिप्पणी",xlsxSumGross:"कुल तलब (¥)",xlsxSumNet:"खुद (¥)",xlsxSumEstGross:"दिनहरूबाट अनुमानित कुल (¥)",xlsxSumEstNet:"दिनहरूबाट अनुमानित खुद (¥)",xlsxSumBonus:"हालेको बोनस (¥)",xlsxSumDays:"काम गरेका दिन",xlsxSumHours:"महिनाका घण्टा",xlsxMonth:"महिना"
 }
 };
 let LANG=localStorage.getItem(LANG_KEY)||"pt";
@@ -1059,7 +1099,17 @@ function duration(a,b){
   return d;
 }
 function dayDataFor(bases,key){
-  try{return JSON.parse(localStorage.getItem(bases.days+"-"+key)||"null")}catch(e){return null}
+  try{
+    const d=JSON.parse(localStorage.getItem(bases.days+"-"+key)||"null");
+    // V6.2: o "off" pode vir da nuvem/merge como texto ("25") em vez de
+    // número — normaliza aqui, que é o ponto único de leitura dos dias,
+    // pra cálculo, calendário e editor enxergarem o mesmo valor.
+    if(d&&d.off!=null&&typeof d.off!=="number"){
+      const n=Number(d.off);
+      if(Number.isFinite(n))d.off=n; else delete d.off;
+    }
+    return d;
+  }catch(e){return null}
 }
 function dayData(key){return dayDataFor(ACTIVE_BASES,key)}
 function saveData(key,data){localStorage.setItem(STORAGE+"-"+key,JSON.stringify(data))}
@@ -1120,9 +1170,17 @@ function renderHome(){
   const s=monthStats(monthlyKey());
   const prev=monthStats(monthlyKey(new Date(viewDate.getFullYear(),viewDate.getMonth()-1,1)));
   $("homeMonth").textContent=viewDate.toLocaleDateString(LOCALES[LANG],{month:"long",year:"numeric"});
-  $("homeNet").textContent=s.net==null?"—":money(s.net);
-  $("homeNetChange").textContent=(s.net!=null&&prev.net!=null)?`${changeText(s.net,prev.net)} ${t("vsPrevMonth")}`:"";
-  $("homeGross").textContent=s.gross==null?"—":money(s.gross);
+  $("homeNet").textContent=s.displayNet==null?"—":money(s.displayNet);
+  $("homeNetChange").textContent=(s.displayNet!=null&&prev.displayNet!=null)?`${changeText(s.displayNet,prev.displayNet)} ${t("vsPrevMonth")}`:"";
+  const estLine=$("homeEstLine");
+  if(estLine){
+    const parts=[];
+    if(s.hasPayslip&&s.estNet!=null)parts.push(t("estLineDays",{v:money(s.estNet)}));
+    if(s.bonusEntryNet>0)parts.push(t("bonusLine",{v:money(s.bonusEntryNet)}));
+    estLine.textContent=parts.join(" · ");
+    estLine.classList.toggle("hidden",!parts.length);
+  }
+  $("homeGross").textContent=s.displayGross==null?"—":money(s.displayGross);
   $("homeDays").textContent=String(s.days);
   $("homeHours").textContent=fmtHours(s.hours);
   $("homeOvertime").textContent=fmtHours(s.overtime);
@@ -1248,9 +1306,12 @@ function punchOut(){
     rec.lunchOut=rec.breaks.length?rec.breaks[0].out:"";
     rec.lunchIn=rec.breaks.length?rec.breaks[0].in:"";
   }
+  pushUndo(open.key.slice(0,7),open.key);
   localStorage.setItem(STORAGE+"-"+open.key,JSON.stringify(rec));
+  refreshMonthEstimate(open.key.slice(0,7));
   renderCalendar();
   renderDashboard();
+  renderHome();
   renderPunch();
 }
 function punchMain(){
@@ -1282,6 +1343,7 @@ function quickToday(){
     openDay(key);
     return;
   }
+  pushUndo(key.slice(0,7),key);
   localStorage.setItem(STORAGE+"-"+key,JSON.stringify({
     in:std.in,
     out:std.out,
@@ -1290,8 +1352,10 @@ function quickToday(){
     lunchIn:std.breaks.length?std.breaks[0].in:"",
     note:""
   }));
+  refreshMonthEstimate(key.slice(0,7));
   renderCalendar();
   renderDashboard();
+  renderHome();
   renderPunch();
 }
 // Editor do horário padrão (aba Jornada): mesmos cartões de
@@ -2055,7 +2119,12 @@ function openDay(key){
   $("timeIn").value=data.in||"";
   $("timeOut").value=data.out||"";
   $("dayYukiu").value=String(Number(data.yukiu)||0);
-  $("dayOff").value=(typeof data.off==="number")?String(data.off):"";
+  // V6.2: restaura o tipo do dia salvo aceitando número ou texto
+  // numérico ("25") — o seletor mostra sempre o que está salvo.
+  const offNum=Number(data.off);
+  $("dayOff").value=(data.off!=null&&data.off!==""&&Number.isFinite(offNum))?String(offNum):"";
+  const hy=$("dayHayade");
+  if(hy)hy.value=data.hayade?"1":"";
   $("breaksList").innerHTML="";
   const breaks=dayBreaks(data);
   if(breaks.length)breaks.forEach(b=>addBreakRow(b.out||"",b.in||""));
@@ -2093,7 +2162,8 @@ function updateDaySummary(){
   const ykText=yk?t("sumYukiu",{label:ykLabel}):"";
   const dp=c.worked?dayPay(c,dayRateForMonth(selectedKey.slice(0,7),{key:selectedKey,normal:c.normal})):0;
   const payText=dp>0?t("sumDayPay",{v:money(dp)}):"";
-  $("daySummary").textContent=c.worked?`${t("sumWorked",{hours:fmtHours(c.hours)})}${br}${extra}${offText}${night}${nd}${ykText}${payText}`:t("sumFillInOut");
+  const hyText=$("dayHayade")?.value==="1"?t("sumHayade"):"";
+  $("daySummary").textContent=c.worked?`${t("sumWorked",{hours:fmtHours(c.hours)})}${br}${extra}${offText}${night}${nd}${ykText}${hyText}${payText}`:t("sumFillInOut");
 }
 function saveCurrentDay(){
   if(!selectedKey)return;
@@ -2104,11 +2174,44 @@ function saveCurrentDay(){
   const data={in:$("timeIn").value,out:$("timeOut").value,breaks,lunchOut:breaks[0]?.out||"",lunchIn:breaks[0]?.in||"",note:$("dayNote").value.trim(),yukiu};
   const offSel=$("dayOff")?.value;
   if(offSel!==""&&offSel!=null)data.off=Number(offSel);
+  if($("dayHayade")?.value==="1")data.hayade=1;
   if(!yukiu&&(!data.in||!data.out)){alert(t("alertInOut"));return}
+  const mk=selectedKey.slice(0,7);
+  pushUndo(mk,selectedKey);
   saveData(selectedKey,data);
+  // V6.2: o resumo do mês se reescreve sozinho a cada dia salvo.
+  refreshMonthEstimate(mk);
   renderCalendar();
   renderDashboard();
+  renderHome();
   openDay(selectedKey);
+}
+// V6.2: copiar o dia anterior — preenche o editor com os horários do
+// último dia lançado antes deste (o usuário confere e toca em Salvar).
+function copyPreviousDay(){
+  if(!selectedKey)return;
+  const {y,m,d}=parseKey(selectedKey);
+  for(let i=1;i<=62;i++){
+    const dt=new Date(y,m,d-i);
+    const k=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+    const data=dayData(k);
+    if(!data||!data.in||!data.out)continue;
+    $("timeIn").value=data.in||"";
+    $("timeOut").value=data.out||"";
+    $("dayYukiu").value=String(Number(data.yukiu)||0);
+    const offNum=Number(data.off);
+    $("dayOff").value=(data.off!=null&&data.off!==""&&Number.isFinite(offNum))?String(offNum):"";
+    const hy=$("dayHayade");
+    if(hy)hy.value=data.hayade?"1":"";
+    $("breaksList").innerHTML="";
+    const breaks=dayBreaks(data);
+    if(breaks.length)breaks.forEach(b=>addBreakRow(b.out||"",b.in||""));
+    else addBreakRow();
+    $("dayNote").value=data.note||"";
+    updateDaySummary();
+    return;
+  }
+  alert(t("copyPrevNone"));
 }
 function renderHistory(){
   const y=viewDate.getFullYear(),m=viewDate.getMonth(),count=new Date(y,m+1,0).getDate();
@@ -2128,7 +2231,7 @@ function renderHistory(){
     const date=document.createElement("div");date.textContent=String(d).padStart(2,"0")+"/"+String(m+1).padStart(2,"0");
     const times=document.createElement("div");
     const offBadge=typeof data.off==="number"?(data.off===0?t("histOffNormal"):t("histOffPct",{rate:data.off})):"";
-    if(c.worked)times.textContent=`${data.in} → ${data.out}${offBadge}${yk?t("histYukiu",{label:yk===0.5?t("halfDay"):t("fullDay")}):""}${data.note?" · "+data.note:""}`;
+    if(c.worked)times.textContent=`${data.in} → ${data.out}${offBadge}${data.hayade?t("histHayade"):""}${yk?t("histYukiu",{label:yk===0.5?t("halfDay"):t("fullDay")}):""}${data.note?" · "+data.note:""}`;
     else times.textContent=`${t("histYukiuOnly",{label:yk===0.5?t("halfDay"):t("fullDay")})}${data.note?" · "+data.note:""}`;
     const hours=document.createElement("div");hours.className="hours";hours.textContent=c.worked?`${fmtHours(c.hours)} · ${money(dayPay(c,drate))}`:"🏖️";
     row.append(date,times,hours);row.onclick=()=>openDay(key);row.style.cursor="pointer";h.appendChild(row);
@@ -2700,10 +2803,266 @@ function savePayslip(){
     const empInput=$("employerName");
     if(empInput&&empInput.value.trim()!==psEmp){empInput.value=psEmp;localStorage.setItem(SETTINGS_PREFIX+"employerName",psEmp)}
   }
+  // V6.2: salvar leitura nova guarda o estado anterior (Desfazer) e
+  // preserva o cfg do mês e o bônus lançado à parte.
+  pushUndo(key);
+  const prevSnapPs=monthlySnapshot(key);
+  if(prevSnapPs?.cfg)psSnap.cfg=prevSnapPs.cfg;
+  if(prevSnapPs?.bonusEntry)psSnap.bonusEntry=prevSnapPs.bonusEntry;
   saveMonthlySnapshot(key,psSnap);
+  refreshMonthEstimate(key);
   $("payslipPanel").classList.add("hidden");
-  renderPayslipCard();renderDashboard();renderHome();
+  renderPayslipCard();renderBonusCard();renderDashboard();renderHome();
   alert(t("psSavedMsg"));
+  openCompare();
+}
+// ---------- V6.2: comparação holerite × dias lançados ----------
+// Depois de salvar a leitura, o app compara os valores oficiais do
+// holerite com a estimativa dos dias lançados à mão e mostra onde
+// difere (bruto, líquido, dias, extras e noturnas).
+function compareRows(){
+  const key=monthlyKey();
+  const snap=monthlySnapshot(key);
+  if(!snap||snap.source!=="payslip")return null;
+  const agg=monthDayAgg(ACTIVE_BASES,key);
+  const rows=[];
+  const moneyRow=(label,slip,manual)=>{
+    if(slip==null&&manual==null)return;
+    rows.push({label,slip,manual,fmt:"money"});
+  };
+  const numRow=(label,slip,manual,fmt)=>{
+    if(slip==null&&manual==null)return;
+    rows.push({label,slip,manual,fmt});
+  };
+  let estG=snap.estGross??null, estN=snap.estNet??null;
+  if(estN==null){
+    const est=liveEstFor(ACTIVE_BASES,activeEmployee,key,snap);
+    if(est){estG=est.gross;estN=est.net;}
+  }
+  moneyRow(t("cmpGross"),snap.gross,estG);
+  moneyRow(t("cmpNet"),snap.net,estN);
+  numRow(t("cmpDays"),snap.daysWorked!=null?Number(snap.daysWorked):null,agg.days||null,"num");
+  numRow(t("cmpHours"),null,agg.hours||null,"hours");
+  numRow(t("cmpOt"),snap.overtimeHours!=null?Number(snap.overtimeHours):null,agg.overtime||null,"hours");
+  numRow(t("cmpNight"),snap.nightHours!=null?Number(snap.nightHours):null,agg.night||null,"hours");
+  return rows;
+}
+function openCompare(){
+  const panel=$("comparePanel");
+  if(!panel)return;
+  const rows=compareRows();
+  if(!rows){panel.classList.add("hidden");return}
+  const fmtVal=(v,fmt)=>{
+    if(v==null)return "—";
+    if(fmt==="money")return money(v);
+    if(fmt==="hours")return fmtHours(v);
+    return String(Math.round(v*10)/10).replace(".",decSep());
+  };
+  const body=rows.map(r=>{
+    let diff="—";
+    if(r.slip!=null&&r.manual!=null){
+      const d=r.manual-r.slip;
+      const tol=r.fmt==="money"?1:0.01;
+      diff=Math.abs(d)<=tol?t("cmpEqual"):(d>0?"+":"−")+fmtVal(Math.abs(d),r.fmt);
+    }
+    return `<tr><td>${esc(r.label)}</td><td>${fmtVal(r.slip,r.fmt)}</td><td>${fmtVal(r.manual,r.fmt)}</td><td>${diff}</td></tr>`;
+  }).join("");
+  $("compareBody").innerHTML=`<table class="cmpTable"><thead><tr><th></th><th>${esc(t("cmpSlip"))}</th><th>${esc(t("cmpManual"))}</th><th>${esc(t("cmpDiff"))}</th></tr></thead><tbody>${body}</tbody></table><p class="pairHint">${esc(t("cmpNote"))}</p>`;
+  panel.classList.remove("hidden");
+}
+// ---------- V6.2: estimativas de shakai hoken e juminzei ----------
+// Projeções A PARTIR do holerite salvo, sempre rotuladas ESTIMATIVA:
+// shakai = soma das linhas de seguro do holerite (mês e ano);
+// juminzei = linha do holerite × 12 quando ela existe; quando não
+// existe (1º ano), estima pela faixa de renda anual (dedução de
+// salário + dedução básica + seguros, ~10% + taxa por pessoa).
+function salaryIncomeDeduction(g){
+  if(g<=0)return 0;
+  if(g<=1625000)return 550000;
+  if(g<=1800000)return g*0.4-100000;
+  if(g<=3600000)return g*0.3+80000;
+  if(g<=6600000)return g*0.2+440000;
+  if(g<=8500000)return g*0.1+1100000;
+  return 1950000;
+}
+function payslipEstimates(snap){
+  if(!snap||!snap.raiox)return null;
+  const find=id=>{
+    const l=(snap.raiox.deductions||[]).find(x=>x.term===id);
+    return l?Number(l.amount)||0:0;
+  };
+  const shakai=find("healthIns")+find("careIns")+find("pension")+find("employmentIns");
+  if(shakai<=0&&!find("residentTax"))return null;
+  const shakaiYear=shakai*12;
+  const jtMonth=find("residentTax");
+  let jtYear,jtFromSlip=jtMonth>0;
+  if(jtFromSlip)jtYear=jtMonth*12;
+  else{
+    const bonusThis=Number(snap.bonus)||0;
+    const cfg=snap.cfg||null;
+    const extraBonus=(cfg?Number(parseNum(cfg.summerBonus||""))||0:val("summerBonus"))+(cfg?Number(parseNum(cfg.winterBonus||""))||0:val("winterBonus"));
+    const annualGross=Math.max(0,(Number(snap.gross)||0)-bonusThis)*12+extraBonus;
+    const taxable=Math.max(0,annualGross-salaryIncomeDeduction(annualGross)-430000-shakaiYear);
+    jtYear=Math.round(taxable*0.10)+5000;
+  }
+  return {shakai,shakaiYear,jtYear,jtFromSlip};
+}
+function estimatesHtml(snap){
+  const est=payslipEstimates(snap);
+  if(!est)return "";
+  return `<div class="estBox"><h3>${esc(t("estBoxTitle"))} <span class="estTag">${esc(t("estTag"))}</span></h3>
+    <div class="raioxLine"><div class="raioxHead"><span class="raioxName">${esc(t("estShakaiMonth"))}</span><strong>${money(est.shakai)}</strong></div></div>
+    <div class="raioxLine"><div class="raioxHead"><span class="raioxName">${esc(t("estShakaiYear"))}</span><strong>${money(est.shakaiYear)}</strong></div></div>
+    <div class="raioxLine"><div class="raioxHead"><span class="raioxName">${esc(t("estJuminzeiYear"))}</span><strong>${money(est.jtYear)}</strong></div></div>
+    <p class="psDisclaimer">${esc(t("estNote"))}</p></div>`;
+}
+// ---------- V6.2: bônus por caminho próprio ----------
+// O bônus tem demonstrativo próprio: entra por este botão, vai pro
+// campo bonusEntry do mês e soma no total exibido — NUNCA sobrescreve
+// o resumo do salário nem os valores do holerite (a armadilha de
+// dezembro/2026 não se repete).
+function renderBonusCard(){
+  const st=$("bonusStatus"),rm=$("bonusRemove");
+  if(!st)return;
+  const snap=monthlySnapshot(monthlyKey());
+  const be=snap?.bonusEntry;
+  if(be&&Number(be.net)>0){
+    st.textContent=t("bonusLine",{v:money(Number(be.net))});
+    st.classList.remove("hidden");
+    if(rm)rm.classList.remove("hidden");
+  }else{
+    st.classList.add("hidden");
+    if(rm)rm.classList.add("hidden");
+  }
+}
+function saveBonus(){
+  const net=psNum("bonusNet");
+  if(!net){alert(t("bonusNeedValue"));return}
+  const gross=psNum("bonusGross")||net;
+  const key=monthlyKey();
+  pushUndo(key);
+  const snap=monthlySnapshot(key)||{estOnly:true};
+  snap.bonusEntry={net,gross,at:Date.now()};
+  saveMonthlySnapshot(key,snap);
+  refreshMonthEstimate(key);
+  $("bonusPanel").classList.add("hidden");
+  renderBonusCard();renderDashboard();renderHome();
+  alert(t("bonusSavedMsg"));
+}
+function removeBonus(){
+  const key=monthlyKey();
+  const snap=monthlySnapshot(key);
+  if(!snap||!snap.bonusEntry)return;
+  pushUndo(key);
+  delete snap.bonusEntry;
+  saveMonthlySnapshot(key,snap);
+  renderBonusCard();renderDashboard();renderHome();
+}
+// ---------- V6.2: leitura de holerite salva, reaberta e editável ----------
+function openSavedPayslip(){
+  const snap=monthlySnapshot(monthlyKey());
+  if(!snap||!snap.raiox)return;
+  openPayslipReview({
+    gross:snap.gross,net:snap.net,
+    days:snap.daysWorked,otHours:snap.overtimeHours,nightHours:snap.nightHours,
+    earnings:snap.raiox.earnings||[],deductions:snap.raiox.deductions||[]
+  },false);
+}
+// ---------- V6.2: Exportar Excel (.xlsx) ----------
+// XLSX mínimo gerado no aparelho, sem biblioteca externa (funciona
+// offline): um ZIP sem compressão com as partes de planilha. Valores
+// em ienes (¥) — nunca mistura moedas na mesma coluna.
+const CRC_TABLE=(()=>{const tb=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;tb[n]=c>>>0}return tb})();
+function crc32(bytes){
+  let c=0xFFFFFFFF;
+  for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);
+  return (c^0xFFFFFFFF)>>>0;
+}
+function zipStore(files){
+  const enc=new TextEncoder();
+  const chunks=[];const central=[];
+  let offset=0;
+  for(const f of files){
+    const name=enc.encode(f.name);
+    const data=typeof f.data==="string"?enc.encode(f.data):f.data;
+    const crc=crc32(data);
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(8,0,true);
+    lh.setUint32(10,crc,true);lh.setUint32(14,data.length,true);lh.setUint32(18,data.length,true);
+    lh.setUint16(26,name.length,true);
+    chunks.push(new Uint8Array(lh.buffer),name,data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+    ch.setUint32(16,crc,true);ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);
+    ch.setUint16(28,name.length,true);ch.setUint32(42,offset,true);
+    central.push(new Uint8Array(ch.buffer),name);
+    offset+=30+name.length+data.length;
+  }
+  const cdSize=central.reduce((a,c)=>a+c.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);
+  end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,cdSize,true);end.setUint32(16,offset,true);
+  return new Blob([...chunks,...central,new Uint8Array(end.buffer)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+function xlsxEscape(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function sheetXml(rows){
+  const body=rows.map((row,i)=>{
+    const cells=row.map((v,j)=>{
+      const ref=String.fromCharCode(65+j)+(i+1);
+      if(typeof v==="number"&&Number.isFinite(v))return `<c r="${ref}"><v>${Math.round(v*100)/100}</v></c>`;
+      return `<c r="${ref}" t="inlineStr"><is><t>${xlsxEscape(v==null?"":v)}</t></is></c>`;
+    }).join("");
+    return `<row r="${i+1}">${cells}</row>`;
+  }).join("");
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${body}</sheetData></worksheet>`;
+}
+function buildXlsxBlob(dayRows,sumRows){
+  const files=[
+    {name:"[Content_Types].xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`},
+    {name:"_rels/.rels",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+    {name:"xl/workbook.xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${xlsxEscape(t("xlsxSheetDays"))}" sheetId="1" r:id="rId1"/><sheet name="${xlsxEscape(t("xlsxSheetSummary"))}" sheetId="2" r:id="rId2"/></sheets></workbook>`},
+    {name:"xl/_rels/workbook.xml.rels",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/></Relationships>`},
+    {name:"xl/worksheets/sheet1.xml",data:sheetXml(dayRows)},
+    {name:"xl/worksheets/sheet2.xml",data:sheetXml(sumRows)}
+  ];
+  return zipStore(files);
+}
+function exportExcel(){
+  const key=monthlyKey();
+  const [y,m]=key.split("-").map(Number);
+  const count=new Date(y,m,0).getDate();
+  const rate=dayRateForMonth(key);
+  const dayRows=[[t("xlsxColDate"),t("xlsxColIn"),t("xlsxColOut"),t("xlsxColBreaks"),t("xlsxColHours"),t("xlsxColNormal"),t("xlsxColOt"),t("xlsxColNight"),t("xlsxColOff"),t("xlsxColYukiu"),t("xlsxColPay"),t("xlsxColNote")]];
+  for(let d=1;d<=count;d++){
+    const dk=`${key}-${String(d).padStart(2,"0")}`;
+    const data=dayData(dk);
+    if(!data)continue;
+    const c=calcDay(data);
+    const yk=Number(data.yukiu)||0;
+    if(!c.worked&&!yk)continue;
+    const brk=dayBreaks(data).map(b=>`${b.out||""}–${b.in||""}`).join(", ");
+    dayRows.push([dk,data.in||"",data.out||"",brk,Math.round((c.hours||0)*100)/100,Math.round((c.normal||0)*100)/100,Math.round((c.overtime||0)*100)/100,Math.round((c.night||0)*100)/100,c.offRate!=null?c.offRate:"",yk||"",Math.round(dayPay(c,rate)),data.note||""]);
+  }
+  const s=monthStats(key);
+  const sumRows=[
+    [t("xlsxMonth"),monthName(key)],
+    [t("xlsxSumGross"),s.displayGross!=null?Math.round(s.displayGross):""],
+    [t("xlsxSumNet"),s.displayNet!=null?Math.round(s.displayNet):""],
+    [t("xlsxSumEstGross"),s.estGross!=null?Math.round(s.estGross):""],
+    [t("xlsxSumEstNet"),s.estNet!=null?Math.round(s.estNet):""],
+    [t("xlsxSumBonus"),s.bonusEntryNet||0],
+    [t("xlsxSumDays"),s.days],
+    [t("xlsxSumHours"),Math.round(s.hours*100)/100]
+  ];
+  const blob=buildXlsxBlob(dayRows,sumRows);
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=`salario-${key}.xlsx`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
 // ---------- V5.7: Raio-X do mês ----------
 function raioxLineHtml(line){
@@ -2723,6 +3082,7 @@ function openRaiox(){
   let html=`<div class="raioxTotals"><div><span>${esc(t("resGross"))}</span><strong>${money(snap.gross||0)}</strong></div><div><span>${esc(t("resTotalDed"))}</span><strong>${money(snap.deductions||0)}</strong></div><div><span>${esc(t("resNet"))}</span><strong>${money(snap.net||0)}</strong></div></div>`;
   if(snap.raiox.earnings.length){html+=`<h3>${esc(t("psEarnTitle"))}</h3>`+snap.raiox.earnings.map(raioxLineHtml).join("")}
   if(snap.raiox.deductions.length){html+=`<h3>${esc(t("psDedTitle"))}</h3>`+snap.raiox.deductions.map(raioxLineHtml).join("")}
+  html+=estimatesHtml(snap);
   $("raioxBody").innerHTML=html;
   $("raioxPanel").classList.remove("hidden");
   $("raioxPanel").scrollIntoView({behavior:"smooth",block:"start"});
@@ -2734,6 +3094,11 @@ function renderPayslipCard(){
   btn.textContent=t("slipBtn",{month:monthName(key)});
   const snap=monthlySnapshot(key);
   $("raioxBtn").classList.toggle("hidden",!(snap&&snap.raiox));
+  const cb=$("compareBtn");
+  if(cb)cb.classList.toggle("hidden",!(snap&&snap.raiox&&snap.source==="payslip"));
+  const eb=$("psEditBtn");
+  if(eb)eb.classList.toggle("hidden",!(snap&&snap.raiox));
+  if(!(snap&&snap.raiox))$("comparePanel")?.classList.add("hidden");
   const chk=$("slipChecked");
   if(snap&&snap.source==="payslip"&&snap.payslipAt){
     chk.textContent=t("slipChecked",{date:new Date(snap.payslipAt).toLocaleDateString(LOCALES[LANG])})+(snap.employer?" · 🏭 "+snap.employer:"");
@@ -2747,6 +3112,177 @@ function snapshotFor(bases,key){
 function monthlySnapshot(key){return snapshotFor(ACTIVE_BASES,key)}
 function saveMonthlySnapshot(key,data){
   localStorage.setItem(MONTHLY_STORAGE+"-"+key,JSON.stringify(data));
+}
+// ================= V6.2 =================
+// Agregados dos dias lançados de um mês (base de todas as estimativas
+// e da comparação holerite × manual).
+function monthDayAgg(bases,key){
+  const [y,m]=key.split("-").map(Number);
+  const count=new Date(y,m,0).getDate();
+  let normal=0,overtime=0,night=0,nightDays=0,days=0,offWeighted=0,hours=0;
+  for(let d=1;d<=count;d++){
+    const data=dayDataFor(bases,`${key}-${String(d).padStart(2,"0")}`);
+    if(!data)continue;
+    const c=calcDay(data);
+    if(!c.worked)continue;
+    days++;hours+=c.hours;normal+=c.normal;overtime+=c.overtime;night+=c.night;
+    offWeighted+=c.off*(1+(c.offRate||0)/100);
+    if(c.nightDay)nightDays++;
+  }
+  return {normal,overtime,night,nightDays,days,offWeighted,hours};
+}
+// Valores exibidos de um mês a partir do snapshot salvo: o holerite
+// (quando existe) é a verdade; a estimativa dos dias (estGross/estNet)
+// preenche quando não há holerite e aparece AO LADO quando há. O bônus
+// lançado à parte (demonstrativo próprio) soma no exibido sem tocar
+// nos valores do holerite.
+// Estimativa calculada na hora (sem gravar) — usada para exibir a
+// estimativa ao lado do holerite mesmo antes da primeira edição de
+// dia depois da leitura.
+function liveEstFor(bases,emp,key,snap){
+  const [y,m]=key.split("-").map(Number);
+  const agg=monthDayAgg(bases,key);
+  return estimateFor(emp,agg,new Date(y,m-1,1),(snap&&snap.cfg)||null);
+}
+function displayValues(snap){
+  const gross=snap?.gross??null, net=snap?.net??null;
+  const estGross=snap?.estGross??null, estNet=snap?.estNet??null;
+  let displayGross=gross, displayNet=net;
+  if(displayNet==null&&estNet!=null){displayGross=estGross;displayNet=estNet;}
+  const be=snap?.bonusEntry;
+  const bonusEntryNet=(be&&Number(be.net)>0)?Number(be.net):0;
+  const slipHasBonus=(snap?.raiox?.earnings||[]).some(l=>l.term==="bonusPay"&&Number(l.amount)>0);
+  if(bonusEntryNet>0&&!slipHasBonus&&displayNet!=null){
+    displayNet+=bonusEntryNet;
+    if(displayGross!=null)displayGross+=Number(be.gross||be.net)||0;
+  }
+  return {gross,net,estGross,estNet,displayGross,displayNet,hasPayslip:snap?.source==="payslip",bonusEntryNet};
+}
+// Recalcula a estimativa do mês a partir dos dias lançados e grava em
+// campos SEPARADOS (estGross/estNet) do snapshot — nunca toca em
+// gross/net de um holerite salvo. É o que faz o resumo do mês se
+// reescrever sozinho a cada dia salvo/apagado (regra dele, 2026-12-09).
+function refreshMonthEstimate(key){
+  key=key||monthlyKey();
+  const snap=monthlySnapshot(key);
+  const agg=monthDayAgg(ACTIVE_BASES,key);
+  const [y,m]=key.split("-").map(Number);
+  const est=estimateFor(activeEmployee,agg,new Date(y,m-1,1),snap?.cfg||null);
+  if(!snap&&!est)return null;
+  const next=snap?{...snap}:{estOnly:true};
+  if(est&&(agg.days>0||est.fromMonthly)){next.estGross=est.gross;next.estNet=est.net;}
+  else{delete next.estGross;delete next.estNet;}
+  next.estUpdatedAt=Date.now();
+  saveMonthlySnapshot(key,next);
+  return next;
+}
+// ---------- V6.2: Desfazer estilo Excel ----------
+// Antes de cada salvamento que mexe no mês (dia, holerite, bônus,
+// Calcular, configurações do mês), o estado anterior do mês (e do
+// dia, quando é ele que muda) fica guardado. Um toque em Desfazer
+// restaura EXATAMENTE esse estado, sem perguntas. Desfazer de novo
+// refaz (troca), como no Excel.
+function undoKey(){return SETTINGS_PREFIX+"undo"}
+function pushUndo(monthKey,dayKey){
+  try{
+    const rec={monthKey,snap:monthlySnapshot(monthKey),at:Date.now()};
+    if(dayKey){rec.dayKey=dayKey;rec.day=rawDay(dayKey);}
+    localStorage.setItem(undoKey(),JSON.stringify(rec));
+  }catch(e){}
+  renderUndoBtns();
+}
+function undoRecord(){
+  try{return JSON.parse(localStorage.getItem(undoKey())||"null")}catch(e){return null}
+}
+function undoLast(){
+  const rec=undoRecord();
+  if(!rec)return;
+  const cur={monthKey:rec.monthKey,snap:monthlySnapshot(rec.monthKey),at:Date.now()};
+  if(rec.dayKey){cur.dayKey=rec.dayKey;cur.day=rawDay(rec.dayKey);}
+  if(rec.snap)localStorage.setItem(MONTHLY_STORAGE+"-"+rec.monthKey,JSON.stringify(rec.snap));
+  else localStorage.removeItem(MONTHLY_STORAGE+"-"+rec.monthKey);
+  if(rec.dayKey){
+    if(rec.day)localStorage.setItem(STORAGE+"-"+rec.dayKey,JSON.stringify(rec.day));
+    else localStorage.removeItem(STORAGE+"-"+rec.dayKey);
+  }
+  try{localStorage.setItem(undoKey(),JSON.stringify(cur))}catch(e){}
+  renderCalendar();renderDashboard();renderHome();renderPayslipCard();renderBonusCard();renderUndoBtns();
+  if(selectedKey)openDay(selectedKey);
+  alert(t("undoDone"));
+}
+function renderUndoBtns(){
+  const has=!!undoRecord();
+  document.querySelectorAll(".undoBtn").forEach(b=>{b.disabled=!has;b.classList.toggle("disabled",!has)});
+}
+// ---------- V6.2: calculadora individual por mês ----------
+// Cada mês guarda a sua própria configuração da calculadora (salário,
+// valor-hora, adicionais, descontos e bônus) dentro do snapshot do
+// mês (campo cfg). Ao navegar para um mês com cfg salvo, os campos
+// mostram os valores DAQUELE mês; editar um campo atualiza o cfg do
+// mês exibido (e mantém o valor como padrão geral, como antes).
+const CFG_FIELDS=["hourlyRate","monthlySalary","baseHours","nightPercent","nightFixed","mealMonthly","otherAllowance","summerBonus","winterBonus","deduction","employmentInsurance","incomeTax","advanceSalary","utilities","rentDeduction","otherDeduction","offPercent"];
+function captureCfg(){
+  const cfg={mode,deductionMode:$("deductionMode")?.value||"percent",
+    bonusSummerMonth:$("bonusSummerMonth")?.value||"7",bonusWinterMonth:$("bonusWinterMonth")?.value||"12"};
+  CFG_FIELDS.forEach(id=>{const el=$(id);if(el)cfg[id]=el.value;});
+  return cfg;
+}
+function applyCfg(cfg){
+  if(!cfg)return;
+  CFG_FIELDS.forEach(id=>{const el=$(id);if(el&&cfg[id]!=null)el.value=cfg[id];});
+  if(cfg.bonusSummerMonth&&$("bonusSummerMonth"))$("bonusSummerMonth").value=cfg.bonusSummerMonth;
+  if(cfg.bonusWinterMonth&&$("bonusWinterMonth"))$("bonusWinterMonth").value=cfg.bonusWinterMonth;
+  if(cfg.deductionMode&&$("deductionMode")){
+    $("deductionMode").value=cfg.deductionMode;
+    $("detailedDeductions")?.classList.toggle("hidden",cfg.deductionMode!=="detailed");
+  }
+  if(cfg.mode==="monthly"||cfg.mode==="hourly"){
+    mode=cfg.mode;
+    document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.mode===mode));
+    $("hourlyBox")?.classList.toggle("hidden",mode!=="hourly");
+    $("monthlyBox")?.classList.toggle("hidden",mode!=="monthly");
+  }
+}
+function saveMonthCfg(key,cfg){
+  const snap=monthlySnapshot(key);
+  const next=snap?{...snap}:{estOnly:true};
+  next.cfg=cfg;
+  saveMonthlySnapshot(key,next);
+}
+// Os valores "gerais" (padrão) ficam guardados à parte na primeira
+// abertura da V6.2: digitar num mês salva o cfg DAQUELE mês e nunca
+// altera o padrão — é o que torna os meses independentes de verdade.
+function defaultCfg(){
+  const raw=localStorage.getItem(SETTINGS_PREFIX+"cfgDefaults");
+  if(raw){try{return JSON.parse(raw)}catch(e){}}
+  const cfg=captureCfg();
+  try{localStorage.setItem(SETTINGS_PREFIX+"cfgDefaults",JSON.stringify(cfg))}catch(e){}
+  return cfg;
+}
+function applyMonthCfg(){
+  const key=monthlyKey();
+  const snap=monthlySnapshot(key);
+  // Mês com cfg salvo usa o dele; mês sem cfg usa o padrão guardado —
+  // navegar entre meses nunca mistura configurações.
+  applyCfg(snap&&snap.cfg?snap.cfg:defaultCfg());
+  const note=$("calcMonthNote");
+  if(note)note.textContent=t("calcMonthNote",{month:monthName(key)});
+}
+let cfgSyncTimer=null;
+function scheduleMonthCfgSync(){
+  if(cfgSyncTimer)clearTimeout(cfgSyncTimer);
+  cfgSyncTimer=setTimeout(()=>{
+    cfgSyncTimer=null;
+    const key=monthlyKey();
+    const cfg=captureCfg();
+    const snap=monthlySnapshot(key);
+    if(JSON.stringify(snap?.cfg||null)!==JSON.stringify(cfg)){
+      pushUndo(key);
+      saveMonthCfg(key,cfg);
+    }
+    refreshMonthEstimate(key);
+    renderDashboard();renderHome();
+  },500);
 }
 function deductionValues(gross){
   const detailed=$("deductionMode")?.value==="detailed";
@@ -2798,15 +3334,23 @@ function monthStats(key){
     if(c.nightDay)nightDays++;
   }
   const snap=monthlySnapshot(key);
-  let gross=snap?.gross??null, net=snap?.net??null;
+  const dv=displayValues(snap);
+  if(dv.hasPayslip&&dv.estNet==null){
+    const est=liveEstFor(ACTIVE_BASES,activeEmployee,key,snap);
+    if(est){dv.estGross=est.gross;dv.estNet=est.net;}
+  }
+  let {gross,net,displayGross,displayNet}=dv;
   // Se o mês selecionado ainda não tem snapshot, usa o cálculo atualmente
   // exibido na calculadora. Isso evita que o painel fique vazio depois de
   // atualizar o aplicativo, sem alterar os dados históricos já salvos.
-  if(gross==null && key===monthlyKey() && days>0){
+  // V6.2: o cálculo exibido na calculadora só preenche o painel quando
+  // o mês não tem NADA salvo (nem holerite nem estimativa) — com
+  // estimativa gravada, ela (e o bônus) mandam no total exibido.
+  if(gross==null && displayNet==null && key===monthlyKey() && days>0){
     const current=currentCalculatedValues();
-    if(current.gross>0){gross=current.gross;net=current.net;}
+    if(current.gross>0){gross=current.gross;net=current.net;displayGross=gross;displayNet=net;}
   }
-  return {key,days,hours,overtime,night,nightDays,gross,net,employer:snap?.employer||""};
+  return {key,days,hours,overtime,night,nightDays,gross,net,estGross:dv.estGross,estNet:dv.estNet,displayGross,displayNet,hasPayslip:dv.hasPayslip,bonusEntryNet:dv.bonusEntryNet,employer:snap?.employer||""};
 }
 // Estatísticas de um mês para um funcionário qualquer (usado no painel
 // do casal). As horas vêm dos dias dele; bruto/líquido vêm do snapshot
@@ -2820,28 +3364,42 @@ function storedNum(prefix,id){
   const n=Number(parseNum(raw));
   return Number.isFinite(n)?n:0;
 }
-function estimateFor(emp,agg,date){
+function estimateFor(emp,agg,date,cfg){
   const p=employeeBases(emp).settings;
-  const modeE=localStorage.getItem(p+"mode")==="monthly"?"monthly":"hourly";
+  // V6.2: cfg (configuração salva daquele mês) tem prioridade sobre as
+  // configurações gerais do funcionário.
+  const sv=id=>{
+    if(cfg&&cfg[id]!=null&&cfg[id]!==""){
+      if(id==="overtimeHours"&&/h/i.test(String(cfg[id]))){
+        const m=String(cfg[id]).match(/^(\d+)h(?:\s*(\d+)min)?$/i);
+        if(m)return Number(m[1])+(Number(m[2]||0)/60);
+      }
+      const n=Number(parseNum(cfg[id]));
+      return Number.isFinite(n)?n:0;
+    }
+    return storedNum(p,id);
+  };
+  const modeE=cfg?.mode?(cfg.mode==="monthly"?"monthly":"hourly"):(localStorage.getItem(p+"mode")==="monthly"?"monthly":"hourly");
   const rate=modeE==="monthly"
-    ? storedNum(p,"monthlySalary")/Math.max(1,storedNum(p,"baseHours"))
-    : storedNum(p,"hourlyRate");
-  const normal=modeE==="monthly"?storedNum(p,"monthlySalary"):rate*agg.normal;
+    ? sv("monthlySalary")/Math.max(1,sv("baseHours"))
+    : sv("hourlyRate");
+  const normal=modeE==="monthly"?sv("monthlySalary"):rate*agg.normal;
   const overtime=rate*1.25*agg.overtime+(rate*(agg.offWeighted||0));
-  const night=rate*(storedNum(p,"nightPercent")/100)*agg.night+storedNum(p,"nightFixed")*agg.nightDays;
-  const sm=Number(localStorage.getItem(p+"bonusSummerMonth")||7);
-  const wm=Number(localStorage.getItem(p+"bonusWinterMonth")||12);
+  const night=rate*(sv("nightPercent")/100)*agg.night+sv("nightFixed")*agg.nightDays;
+  const sm=Number(cfg?.bonusSummerMonth||localStorage.getItem(p+"bonusSummerMonth")||7);
+  const wm=Number(cfg?.bonusWinterMonth||localStorage.getItem(p+"bonusWinterMonth")||12);
   let bonus=0;
   const mm=date.getMonth()+1;
-  if(mm===sm)bonus+=storedNum(p,"summerBonus");
-  if(mm===wm)bonus+=storedNum(p,"winterBonus");
-  const gross=normal+overtime+night+storedNum(p,"mealMonthly")+storedNum(p,"otherAllowance")+bonus;
+  if(mm===sm)bonus+=sv("summerBonus");
+  if(mm===wm)bonus+=sv("winterBonus");
+  const gross=normal+overtime+night+sv("mealMonthly")+sv("otherAllowance")+bonus;
   if(gross<=0)return null;
   let deductions;
-  if(localStorage.getItem(p+"deductionMode")==="detailed"){
-    deductions=storedNum(p,"employmentInsurance")+storedNum(p,"incomeTax")+storedNum(p,"advanceSalary")+storedNum(p,"utilities")+storedNum(p,"rentDeduction")+storedNum(p,"otherDeduction");
+  const dedMode=cfg?.deductionMode||localStorage.getItem(p+"deductionMode");
+  if(dedMode==="detailed"){
+    deductions=sv("employmentInsurance")+sv("incomeTax")+sv("advanceSalary")+sv("utilities")+sv("rentDeduction")+sv("otherDeduction");
   }else{
-    deductions=gross*(storedNum(p,"deduction")/100);
+    deductions=gross*(sv("deduction")/100);
   }
   return {gross,net:gross-deductions,fromMonthly:modeE==="monthly"};
 }
@@ -2859,14 +3417,18 @@ function monthStatsFor(emp,key){
     offWeighted+=c.off*(1+(c.offRate||0)/100);
     if(c.nightDay)nightDays++;
   }
-  let gross=null,net=null;
   const snap=snapshotFor(bases,key);
-  if(snap){gross=snap.gross??null;net=snap.net??null;}
-  else{
-    const est=estimateFor(emp,{normal,overtime,night,nightDays,offWeighted},new Date(y,m-1,1));
-    if(est&&(days>0||est.fromMonthly)){gross=est.gross;net=est.net;}
+  const dv=displayValues(snap);
+  if(dv.hasPayslip&&dv.estNet==null){
+    const est=liveEstFor(bases,emp,key,snap);
+    if(est){dv.estGross=est.gross;dv.estNet=est.net;}
   }
-  return {key,days,hours,overtime,night,nightDays,gross,net,offWeighted,employer:snap?.employer||""};
+  let gross=dv.gross,net=dv.net,displayGross=dv.displayGross,displayNet=dv.displayNet;
+  if(!snap){
+    const est=estimateFor(emp,{normal,overtime,night,nightDays,offWeighted},new Date(y,m-1,1));
+    if(est&&(days>0||est.fromMonthly)){gross=est.gross;net=est.net;displayGross=gross;displayNet=net;}
+  }
+  return {key,days,hours,overtime,night,nightDays,gross,net,estGross:dv.estGross,estNet:dv.estNet,displayGross,displayNet,hasPayslip:dv.hasPayslip,bonusEntryNet:dv.bonusEntryNet,offWeighted,employer:snap?.employer||""};
 }
 function changeText(current,previous){
   if(current==null||previous==null||previous===0)return "—";
@@ -2911,6 +3473,7 @@ function openMonth(key){
   // passam a mostrar esse mês (dias, entrada/saída e intervalos).
   const [y,m]=key.split("-").map(Number);
   viewDate=new Date(y,m-1,1);
+  applyMonthCfg();
   renderCalendar();
   renderDashboard();
   showScreen("jornada");
@@ -2938,15 +3501,15 @@ function renderDashboard(){
       <div><h2>${t("dashTitle")}</h2><p>${t("dashSubtitle")}</p></div>
     </div>
     <div class="metricGrid">
-      ${renderMetricCard(t("metricGrossMonth"),make("gross","money"),"money")}
-      ${renderMetricCard(t("metricNetMonth"),make("net","money"),"money")}
+      ${renderMetricCard(t("metricGrossMonth"),make("displayGross","money"),"money")}
+      ${renderMetricCard(t("metricNetMonth"),make("displayNet","money"),"money")}
       ${renderMetricCard(t("metricHoursWorked"),make("hours","hours"),"hours")}
       ${renderMetricCard(t("metricOt"),make("overtime","hours"),"hours")}
       ${renderMetricCard(t("metricNight"),make("night","hours"),"hours")}
       ${renderMetricCard(t("metricDaysWorked"),make("days","number"),"number")}
     </div>
-    ${renderChart(t("chartGross"),make("gross","money"),"money")}
-    ${renderChart(t("chartNet"),make("net","money"),"money")}
+    ${renderChart(t("chartGross"),make("displayGross","money"),"money")}
+    ${renderChart(t("chartNet"),make("displayNet","money"),"money")}
     ${renderChart(t("chartHours"),make("hours","hours"),"hours")}
     ${renderChart(t("chartOt"),make("overtime","hours"),"hours")}
     ${renderChart(t("chartNight"),make("night","hours"),"hours")}
@@ -2991,6 +3554,7 @@ function openMonthCalc(key){
   // Calculadora abre nele (holerite e contexto do mês escolhido).
   const [y,m]=key.split("-").map(Number);
   viewDate=new Date(y,m-1,1);
+  applyMonthCfg();
   renderCalendar();
   renderDashboard();
   showScreen("calculadora");
@@ -3008,11 +3572,11 @@ function renderHomeDash(){
     const d=new Date(viewDate.getFullYear(),viewDate.getMonth()-i,1);
     months.push(monthStats(monthlyKey(d)));
   }
-  const max=Math.max(...months.map(x=>x.net||0),1);
+  const max=Math.max(...months.map(x=>x.displayNet||0),1);
   const bars=months.map(x=>{
-    const h=x.net==null?0:Math.max(5,(x.net/max)*100);
+    const h=x.displayNet==null?0:Math.max(5,(x.displayNet/max)*100);
     return `<div class="barItem dashBar" data-dmonth="${x.key}" title="${t("chartNet")}">
-      <div class="barValue">${x.net==null?"—":money(x.net)}</div>
+      <div class="barValue">${x.displayNet==null?"—":money(x.displayNet)}</div>
       <div class="barTrack"><div class="barFill${x.key===key?" now":""}" style="height:${h}%"></div></div>
       <div class="barLabel">${monthName(x.key)}</div>
     </div>`;
@@ -3031,7 +3595,7 @@ function renderHomeDash(){
   }).join("");
   body.innerHTML=`
     <div class="metricGrid dashKpis">
-      <div class="metricCard kpiAccent"><div class="dashKpiLabel">${t("metricNetMonth")}</div><strong>${s.net==null?"—":money(s.net)}</strong><span>${(s.net!=null&&prev.net!=null)?`${changeText(s.net,prev.net)} ${t("vsPrevMonth")}`:monthName(key)}</span></div>
+      <div class="metricCard kpiAccent"><div class="dashKpiLabel">${t("metricNetMonth")}</div><strong>${s.displayNet==null?"—":money(s.displayNet)}</strong><span>${(s.hasPayslip&&s.estNet!=null)?t("estLineDays",{v:money(s.estNet)}):(s.displayNet!=null&&prev.displayNet!=null)?`${changeText(s.displayNet,prev.displayNet)} ${t("vsPrevMonth")}`:monthName(key)}</span></div>
       <div class="metricCard"><div class="dashKpiLabel">${t("metricDaysWorked")}</div><strong>${s.days}</strong><span>${monthName(key)}</span></div>
       <div class="metricCard"><div class="dashKpiLabel">${t("metricOt")}</div><strong>${fmtHours(s.overtime)}</strong><span>${monthName(key)}</span></div>
       <div class="metricCard"><div class="dashKpiLabel">${t("kpiAccumulated")}</div><strong>${comp.total>0?money(comp.total):"—"}</strong><span>${monthName(key)}</span></div>
@@ -3067,7 +3631,7 @@ let coupleCharts=null;
 function pairTap(chartId,key,el){
   const data=coupleCharts; if(!data)return;
   const i=data.months.indexOf(key); if(i<0)return;
-  const field=chartId==="pairGross"?"gross":"net";
+  const field=chartId==="pairGross"?"displayGross":"displayNet";
   const box=$("pd-"+chartId); if(!box)return;
   const parts=data.perEmp.map(({emp,stats})=>{
     const v=stats[i][field];
@@ -3100,12 +3664,13 @@ function renderCouple(){
   }));
   coupleCharts={months,labels,perEmp};
   const sel=perEmp.map(({emp,stats})=>({emp,s:stats[stats.length-1]}));
-  const totalNet=sel.reduce((a,{s})=>a+(s.net||0),0);
-  const missing=sel.filter(({s})=>s.net==null).map(({emp})=>emp.name);
+  const totalNet=sel.reduce((a,{s})=>a+(s.displayNet||0),0);
+  const missing=sel.filter(({s})=>s.displayNet==null).map(({emp})=>emp.name);
   const cards=sel.map(({emp,s})=>`<div class="metricCard">
       <div class="metricTitle"><span class="dot" style="background:${emp.color}"></span> ${esc(emp.name)}${emp.id===activeEmployee.id?t("empActiveSuffix"):""}</div>
-      <strong>${s.net==null?"—":money(s.net)}</strong>
-      <span>${t("coupleCardLine",{gross:s.gross==null?"—":money(s.gross),days:s.days})}</span>
+      <strong>${s.displayNet==null?"—":money(s.displayNet)}</strong>
+      <span>${t("coupleCardLine",{gross:s.displayGross==null?"—":money(s.displayGross),days:s.days})}</span>
+      ${(s.hasPayslip&&s.estNet!=null)?`<span>${t("estLineDays",{v:money(s.estNet)})}</span>`:""}
     </div>`).join("");
   const series=field=>perEmp.map(({emp,stats})=>({
     name:emp.name,color:emp.color,values:stats.map(s=>s[field]),keys:months
@@ -3116,7 +3681,7 @@ function renderCouple(){
     hc.innerHTML=`
       <div class="metricTitle">${t("coupleTotalTitle",{month:monthName(monthlyKey())})}</div>
       <strong class="homeCoupleValue">${money(totalNet)}</strong>
-      <span>${sel.map(({emp,s})=>`${esc(emp.name)} ${s.net==null?"—":money(s.net)}`).join(" + ")}</span>`;
+      <span>${sel.map(({emp,s})=>`${esc(emp.name)} ${s.displayNet==null?"—":money(s.displayNet)}`).join(" + ")}</span>`;
   }
   box.innerHTML=`
     <div class="sectionHead dashboardHead">
@@ -3130,8 +3695,8 @@ function renderCouple(){
         <span>${missing.length?t("coupleNoData",{names:missing.map(esc).join(", ")}):t("coupleSumNote")}</span>
       </div>
     </div>
-    ${renderPairChart(t("chartGross"),labels,series("gross"),"money","pairGross")}
-    ${renderPairChart(t("chartNet"),labels,series("net"),"money","pairNet")}
+    ${renderPairChart(t("chartGross"),labels,series("displayGross"),"money","pairGross")}
+    ${renderPairChart(t("chartNet"),labels,series("displayNet"),"money","pairNet")}
     <div class="dashboardNote">${t("coupleNote",{month:monthName(monthlyKey())})}</div>
     <h4 class="empManageTitle">${t("manageTitle")}</h4>
     ${manage}`;
@@ -3257,6 +3822,7 @@ function calculate(saveSnapshot=false){
   $("net").textContent=money(net);
   $("rateOut").textContent=money(rate);
   if(saveSnapshot){
+    pushUndo(monthlyKey());
     const snapObj={
       gross,net,bonus,mandatoryDeductions:d.mandatory,otherDeductions:d.other,deductions:d.total,updatedAt:Date.now(),
       mode,deductionMode:$("deductionMode")?.value||"percent",
@@ -3265,10 +3831,15 @@ function calculate(saveSnapshot=false){
       offHours:val("offHours"),
       offPercent:val("offPercent"),
       nightHours:val("nightHours"),
-      nightDays:val("nightDays")
+      nightDays:val("nightDays"),
+      // V6.2: a configuração usada neste cálculo fica salva como o cfg
+      // do mês (calculadora individual por mês) e a estimativa dos dias
+      // acompanha o valor calculado.
+      cfg:captureCfg(),estGross:gross,estNet:net,estUpdatedAt:Date.now()
     };
     const prevSnap=monthlySnapshot(monthlyKey());
-    if(prevSnap&&prevSnap.raiox){snapObj.raiox=prevSnap.raiox;snapObj.payslipAt=prevSnap.payslipAt;if(prevSnap.daysWorked!=null)snapObj.daysWorked=prevSnap.daysWorked}
+    if(prevSnap&&prevSnap.raiox){snapObj.raiox=prevSnap.raiox;snapObj.payslipAt=prevSnap.payslipAt;if(prevSnap.daysWorked!=null)snapObj.daysWorked=prevSnap.daysWorked;if(prevSnap.source)snapObj.source=prevSnap.source}
+    if(prevSnap&&prevSnap.bonusEntry)snapObj.bonusEntry=prevSnap.bonusEntry;
     const empName=(prevSnap&&prevSnap.employer)||($("employerName")?.value||"").trim();
     if(empName)snapObj.employer=empName;
     saveMonthlySnapshot(monthlyKey(),snapObj);
@@ -3283,10 +3854,12 @@ document.querySelectorAll(".tab").forEach(btn=>btn.onclick=()=>{
   $("hourlyBox").classList.toggle("hidden",mode!=="hourly");
   $("monthlyBox").classList.toggle("hidden",mode!=="monthly");
   calculate();
+  scheduleMonthCfgSync();
 });
 $("deductionMode").onchange=()=>{
   $("detailedDeductions").classList.toggle("hidden",$("deductionMode").value!=="detailed");
   calculate();
+  scheduleMonthCfgSync();
 };
 // Configurações da calculadora salvas por funcionário. Para o
 // funcionário principal o prefixo é o histórico "msj-", então os
@@ -3296,13 +3869,13 @@ SETTINGS_FIELDS.forEach(id=>{
   const el=$(id); if(!el)return;
   const saved=localStorage.getItem(SETTINGS_PREFIX+id);
   if(saved!=null)el.value=saved;
-  el.addEventListener("input",()=>localStorage.setItem(SETTINGS_PREFIX+id,el.value));
+  el.addEventListener("input",()=>{localStorage.setItem(SETTINGS_PREFIX+id,el.value);scheduleMonthCfgSync();});
 });
 ["bonusSummerMonth","bonusWinterMonth"].forEach(id=>{
   const el=$(id); if(!el)return;
   const saved=localStorage.getItem(SETTINGS_PREFIX+id);
   if(saved)el.value=saved;
-  el.onchange=()=>{localStorage.setItem(SETTINGS_PREFIX+id,el.value);calculate()};
+  el.onchange=()=>{localStorage.setItem(SETTINGS_PREFIX+id,el.value);calculate();scheduleMonthCfgSync()};
 });
 (()=>{
   const el=$("deductionMode");
@@ -3329,6 +3902,19 @@ $("psAddEarn").onclick=()=>{$("psEarnLines").appendChild(psLineRow({label:"",amo
 $("psAddDed").onclick=()=>{$("psDedLines").appendChild(psLineRow({label:"",amount:"",term:""},"ded"));updatePsCheck()};
 $("raioxBtn").onclick=openRaiox;
 $("raioxClose").onclick=()=>$("raioxPanel").classList.add("hidden");
+// ---------- V6.2: ligações dos recursos novos ----------
+document.querySelectorAll(".undoBtn").forEach(b=>b.onclick=undoLast);
+$("copyPrevDay")?.addEventListener("click",copyPreviousDay);
+$("dayHayade")?.addEventListener("change",updateDaySummary);
+$("xlsxBtn")?.addEventListener("click",exportExcel);
+$("bonusBtn")?.addEventListener("click",()=>{$("bonusPanel").classList.remove("hidden");$("bonusPanel").scrollIntoView({behavior:"smooth",block:"nearest"})});
+$("bonusCancel")?.addEventListener("click",()=>$("bonusPanel").classList.add("hidden"));
+$("bonusSave")?.addEventListener("click",saveBonus);
+$("bonusRemove")?.addEventListener("click",removeBonus);
+$("compareBtn")?.addEventListener("click",()=>{openCompare();$("comparePanel")?.scrollIntoView({behavior:"smooth",block:"nearest"})});
+$("compareClose")?.addEventListener("click",()=>$("comparePanel").classList.add("hidden"));
+$("psEditBtn")?.addEventListener("click",openSavedPayslip);
+renderBonusCard();
 ["psGross","psNet"].forEach(id=>$(id).addEventListener("input",updatePsCheck));
 renderPayslipCard();
 document.querySelectorAll("input").forEach(i=>i.addEventListener("input",()=>{if(i.closest(".card")&&i.id!=="dayNote")calculate();if(i.id.startsWith("time"))updateDaySummary()}));
@@ -3336,8 +3922,8 @@ $("addBreak").onclick=()=>addBreakRow();
 $("dayYukiu").onchange=updateDaySummary;
 $("dayOff").onchange=updateDaySummary;
 $("yukiuTotal").addEventListener("input",renderYukiu);
-$("prevMonth").onclick=()=>{viewDate.setMonth(viewDate.getMonth()-1);renderCalendar();renderDashboard()};
-$("nextMonth").onclick=()=>{viewDate.setMonth(viewDate.getMonth()+1);renderCalendar();renderDashboard()};
+$("prevMonth").onclick=()=>{viewDate.setMonth(viewDate.getMonth()-1);applyMonthCfg();renderCalendar();renderDashboard()};
+$("nextMonth").onclick=()=>{viewDate.setMonth(viewDate.getMonth()+1);applyMonthCfg();renderCalendar();renderDashboard()};
 $("saveDay").onclick=saveCurrentDay;
 $("deleteDay").onclick=()=>{
   if(selectedKey&&dayData(selectedKey)){
@@ -3346,7 +3932,10 @@ $("deleteDay").onclick=()=>{
     const pd=parseKey(selectedKey);
     const dateLabel=new Date(pd.y,pd.m,pd.d).toLocaleDateString(LOCALES[LANG],{day:"2-digit",month:"2-digit",year:"numeric"});
     if(!confirm(t("confirmDeleteDay",{date:dateLabel})))return;
-    deleteData(selectedKey);renderCalendar();renderDashboard();openDay(selectedKey);
+    pushUndo(selectedKey.slice(0,7),selectedKey);
+    deleteData(selectedKey);
+    refreshMonthEstimate(selectedKey.slice(0,7));
+    renderCalendar();renderDashboard();renderHome();openDay(selectedKey);
   }
 };
 $("closeEditor").onclick=()=>{$("dayEditor").classList.add("hidden");selectedKey=null};
@@ -3397,7 +3986,11 @@ $("addStdBreak").onclick=()=>addStdBreakRow();
 $("stdIn").addEventListener("change",saveStdSchedule);
 $("stdOut").addEventListener("change",saveStdSchedule);
 loadStdScheduleUI();
-showScreen(localStorage.getItem(SCREEN_KEY)||"inicio");
+// V6.2: atalho do ícone (manifest) pode pedir uma tela na URL
+// (?screen=jornada) — ele vence a última tela lembrada.
+showScreen(new URLSearchParams(location.search).get("screen")||localStorage.getItem(SCREEN_KEY)||"inicio");
+applyMonthCfg();
 calculate();renderCalendar();renderDashboard();
+renderUndoBtns();
 
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{}));
