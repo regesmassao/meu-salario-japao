@@ -347,3 +347,6 @@ body{transition:background-color .25s ease,color .25s ease}
 .homeCardDetail strong{font-size:17px}
 .homeCardDetail p{margin:6px 0 0;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.homeCard{transition:none}}
+
+/* V6.3.2: indicador de sincronização no topo */
+.syncStatus{margin:2px 0 0;font-size:12px;font-weight:600;color:var(--muted)}
