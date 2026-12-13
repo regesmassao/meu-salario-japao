@@ -1,17 +1,68 @@
 {
-  "name":"Meu Salário Japão 🇯🇵",
-  "short_name":"Meu Salário Japão",
-  "start_url":"./",
-  "display":"standalone",
-  "background_color":"#F7F3EA",
-  "theme_color":"#091835",
-  "lang":"pt-BR",
-  "icons":[
-    {"src":"IMG_6765.png","sizes":"192x192","type":"image/png"},
-    {"src":"IMG_6766.png","sizes":"512x512","type":"image/png"},
-    {"src":"IMG_6766.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  "name": "Meu Salário Japão 🇯🇵",
+  "short_name": "Meu Salário Japão",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F7F3EA",
+  "theme_color": "#091835",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "IMG_6765.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "IMG_6766.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "IMG_6766.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
-  "shortcuts":[
-    {"name":"Jornada","short_name":"Jornada","description":"Abrir direto na jornada (dias e ponto)","url":"./index.html?screen=jornada","icons":[{"src":"IMG_6765.png","sizes":"192x192","type":"image/png"}]}
+  "shortcuts": [
+    {
+      "name": "Ponto",
+      "short_name": "Ponto",
+      "description": "Abrir direto no ponto de hoje",
+      "url": "./index.html?screen=inicio&focus=ponto",
+      "icons": [
+        {
+          "src": "IMG_6765.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Calendário",
+      "short_name": "Calendário",
+      "description": "Calendário da fábrica e jornada",
+      "url": "./index.html?screen=jornada",
+      "icons": [
+        {
+          "src": "IMG_6765.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Calculadora",
+      "short_name": "Calculadora",
+      "description": "Abrir direto na calculadora",
+      "url": "./index.html?screen=calculadora",
+      "icons": [
+        {
+          "src": "IMG_6765.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

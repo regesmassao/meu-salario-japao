@@ -1171,6 +1171,7 @@ function renderHome(){
   const prev=monthStats(monthlyKey(new Date(viewDate.getFullYear(),viewDate.getMonth()-1,1)));
   $("homeMonth").textContent=viewDate.toLocaleDateString(LOCALES[LANG],{month:"long",year:"numeric"});
   $("homeNet").textContent=s.displayNet==null?"—":money(s.displayNet);
+  $("homeNetChange").className="heroChange "+((s.displayNet!=null&&prev.displayNet!=null)?(s.displayNet>=prev.displayNet?"trendUp":"trendDown"):"");
   $("homeNetChange").textContent=(s.displayNet!=null&&prev.displayNet!=null)?`${changeText(s.displayNet,prev.displayNet)} ${t("vsPrevMonth")}`:"";
   const estLine=$("homeEstLine");
   if(estLine){
@@ -1184,13 +1185,9 @@ function renderHome(){
   $("homeDays").textContent=String(s.days);
   $("homeHours").textContent=fmtHours(s.hours);
   $("homeOvertime").textContent=fmtHours(s.overtime);
-  const total=val("yukiuTotal");
-  const used=yukiuUsedFor(ACTIVE_BASES);
-  $("homeYukiuLeft").textContent=total>0?fmtDays(total-used):"—";
-  $("homeYukiuText").textContent=total>0
-    ? t("homeYukiuUsedOf",{used:fmtDays(used),total:fmtDays(total)})
-    : t("homeYukiuRegister");
-  $("homeYukiuBar").style.width=total>0?`${Math.min(100,(used/total)*100)}%`:"0%";
+  const ml=$("homeMetricsLine");
+  if(ml)ml.textContent=`💴 ${s.displayGross==null?"—":money(s.displayGross)} · 📅 ${s.days} dias · ⏱️ ${fmtHours(s.hours)} · ➕ ${fmtHours(s.overtime)} ▾`;
+  renderMiniCal();
   renderPunch();
   renderBackupReminder();
   renderHomeDash();
@@ -1577,7 +1574,7 @@ function importBackupFile(file){
 // deste aparelho (criado se ainda não existir), remapeando os
 // prefixos — no celular da outra pessoa, ela é a funcionária
 // principal; aqui, os dias dela vão para o prefixo próprio dela.
-const MERGE_SETTING_FIELDS=["hourlyRate","monthlySalary","baseHours","nightPercent","nightFixed","mealMonthly","otherAllowance","summerBonus","winterBonus","deduction","employmentInsurance","incomeTax","advanceSalary","utilities","rentDeduction","otherDeduction","yukiuTotal","offHours","offPercent","mode","deductionMode","bonusSummerMonth","bonusWinterMonth","stdIn","stdOut","stdBreaks"];
+const MERGE_SETTING_FIELDS=["hourlyRate","monthlySalary","baseHours","nightPercent","nightFixed","mealMonthly","otherAllowance","summerBonus","winterBonus","deduction","employmentInsurance","incomeTax","advanceSalary","utilities","rentDeduction","otherDeduction","yukiuTotal","offHours","offPercent","mode","deductionMode","bonusSummerMonth","bonusWinterMonth","stdIn","stdOut","stdBreaks","factoryCal"];
 function mergeNormName(s){return String(s||"").trim().toLocaleLowerCase("pt-BR")}
 function planMerge(backup){
   if(!backup||typeof backup!=="object"||!backup.data||typeof backup.data!=="object")throw new Error("invalid backup");
@@ -2071,7 +2068,10 @@ function renderCalendar(){
     else if(d>count){d=d-count;mm=m+1;other=true;if(mm>11){mm=0;yy++}}
     const key=keyFor(yy,mm,d), data=dayData(key);
     const b=document.createElement("button");
-    b.textContent=d;
+    const ft=factoryType(key);
+    b.innerHTML=d+'<small class="daySym">'+factorySymbol(key,data)+'</small>';
+    b.classList.add("fc-"+ft);
+    if(factoryPlanned().includes(key))b.classList.add("yukiuPlanDay");
     if(other)b.classList.add("other");
     const today=new Date();
     if(yy===today.getFullYear()&&mm===today.getMonth()&&d===today.getDate())b.classList.add("today");
@@ -2131,6 +2131,7 @@ function openDay(key){
   else addBreakRow();
   $("dayNote").value=data.note||"";
   $("dayEditor").classList.remove("hidden");
+  updatePlanBtn();
   updateDaySummary();
   $("dayEditor").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
@@ -3474,6 +3475,7 @@ function openMonth(key){
   const [y,m]=key.split("-").map(Number);
   viewDate=new Date(y,m-1,1);
   applyMonthCfg();
+if(new URLSearchParams(location.search).get("focus")==="ponto")setTimeout(()=>document.querySelector(".punchCard")?.scrollIntoView({behavior:"smooth"}),300);
   renderCalendar();
   renderDashboard();
   showScreen("jornada");
@@ -3986,6 +3988,152 @@ $("addStdBreak").onclick=()=>addStdBreakRow();
 $("stdIn").addEventListener("change",saveStdSchedule);
 $("stdOut").addEventListener("change",saveStdSchedule);
 loadStdScheduleUI();
+
+// ---------- V6.3: calendário da fábrica + app enxuto ----------
+// Dado novo, por funcionário, sem tocar nos registros existentes:
+// settings "factoryCal" = {pattern:[7 tipos Dom..Sáb], months:{"AAAA-MM":{dia:tipo}}, planned:[chaves yukiu pretendido]}
+// Tipos: work | off | holiday. Yukiu de verdade continua no registro do dia.
+function factoryCal(){
+  try{const c=JSON.parse(localStorage.getItem(SETTINGS_PREFIX+"factoryCal")||"null");
+    if(c&&Array.isArray(c.pattern))return {pattern:c.pattern,months:c.months||{},planned:c.planned||[]};}catch(e){}
+  return {pattern:["off","work","work","work","work","work","off"],months:{},planned:[]};
+}
+function saveFactoryCal(c){localStorage.setItem(SETTINGS_PREFIX+"factoryCal",JSON.stringify(c))}
+function jpHoliday(y,m,d){ // m 0-11; feriados nacionais fixos + segundas-feiras + equinócios 2026/2027
+  const fixed={"1-1":1,"2-11":1,"2-23":1,"4-29":1,"5-3":1,"5-4":1,"5-5":1,"8-11":1,"11-3":1,"11-23":1};
+  if(fixed[(m+1)+"-"+d])return true;
+  const dow=new Date(y,m,d).getDay(), nth=Math.ceil(d/7);
+  if(dow===1&&((m===0&&nth===2)||(m===6&&nth===3)||(m===8&&nth===3)||(m===9&&nth===2)))return true;
+  if(m===8&&d===22&&y===2026)return true; //国民の休日 2026
+  const eq={2026:["3-20","9-23"],2027:["3-21","9-23"]}[y]||[];
+  return eq.includes((m+1)+"-"+d);
+}
+function factoryType(key){
+  const {y,m,d}=parseKey(key), c=factoryCal();
+  const ex=(c.months[key.slice(0,7)]||{})[d];
+  if(ex)return ex;
+  if(jpHoliday(y,m,d))return "holiday";
+  return c.pattern[new Date(y,m,d).getDay()]||"work";
+}
+function factoryPlanned(){return factoryCal().planned||[]}
+function factorySymbol(key,data){
+  if(data&&Number(data.yukiu)>0)return "🏖️";
+  if(factoryPlanned().includes(key))return "☆";
+  const ft=factoryType(key);
+  return ft==="holiday"?"祝":ft==="off"?"F":"T";
+}
+function renderMiniCal(){
+  const grid=$("miniCalGrid"); if(!grid)return;
+  const y=viewDate.getFullYear(),m=viewDate.getMonth();
+  const first=new Date(y,m,1).getDay(), count=new Date(y,m+1,0).getDate();
+  grid.innerHTML="";
+  for(let i=0;i<first;i++){const s=document.createElement("span");grid.appendChild(s)}
+  const today=todayKey();
+  for(let d=1;d<=count;d++){
+    const key=keyFor(y,m,d), data=dayData(key);
+    const b=document.createElement("button"); b.type="button";
+    b.innerHTML=d+'<small class="daySym">'+factorySymbol(key,data)+'</small>';
+    b.className="fc-"+factoryType(key)+(key===today?" today":"")+(data&&Number(data.yukiu)>0?" yukiuDay":"")+(factoryPlanned().includes(key)?" yukiuPlanDay":"");
+    b.setAttribute("aria-label",key+" "+factoryType(key));
+    b.onclick=()=>{showScreen("jornada");openDay(key)};
+    grid.appendChild(b);
+  }
+  const total=val("yukiuTotal"), used=yukiuUsedFor(ACTIVE_BASES), planned=factoryPlanned().length;
+  const line=$("miniYukiuLine");
+  if(line)line.textContent=total>0?`🏖️ Yukiu: restam ${fmtDays(total-used-planned)} dia(s) (${fmtDays(used)} usado(s)${planned?`, ${planned} pretendido(s)`:""} de ${fmtDays(total)})`:"🏖️ Cadastre o total de yukiu na aba Jornada para ver o saldo aqui.";
+  renderFactoryPattern();
+}
+function renderFactoryPattern(){
+  const box=$("factoryPattern"); if(!box||box.children.length)return;
+  const names=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"], c=factoryCal();
+  names.forEach((n,i)=>{
+    const lab=document.createElement("label"); lab.textContent=n+" ";
+    const sel=document.createElement("select");
+    [["work","Trabalho"],["off","Folga"],["holiday","Feriado"]].forEach(([v,txt])=>{const o=document.createElement("option");o.value=v;o.textContent=txt;sel.appendChild(o)});
+    sel.value=c.pattern[i]||"work";
+    sel.onchange=()=>{const cc=factoryCal();cc.pattern[i]=sel.value;saveFactoryCal(cc);renderMiniCal();renderCalendar();renderHome()};
+    lab.appendChild(sel); box.appendChild(lab);
+  });
+}
+function factorySetDay(type){
+  if(!selectedKey)return;
+  const c=factoryCal(), mk=selectedKey.slice(0,7), d=parseKey(selectedKey).d;
+  c.months[mk]=c.months[mk]||{};
+  if(type)c.months[mk][d]=type; else delete c.months[mk][d];
+  saveFactoryCal(c); renderCalendar(); renderMiniCal();
+}
+function toggleYukiuPlan(){
+  if(!selectedKey)return;
+  const c=factoryCal();
+  c.planned=c.planned.includes(selectedKey)?c.planned.filter(k=>k!==selectedKey):[...c.planned,selectedKey];
+  saveFactoryCal(c); renderCalendar(); renderMiniCal(); updatePlanBtn();
+}
+function updatePlanBtn(){
+  const b=$("yukiuPlanBtn"); if(!b)return;
+  b.textContent=factoryPlanned().includes(selectedKey)?"★ Yukiu pretendido — tocar para desmarcar":"☆ Pretendo yukiu neste dia";
+}
+function wrapDetails(el,title){
+  if(!el||el.dataset.wrapped)return null;
+  const det=document.createElement("details"); det.className="accGroup";
+  const sum=document.createElement("summary"); sum.textContent=title; det.appendChild(sum);
+  el.parentNode.insertBefore(det,el); det.appendChild(el); el.dataset.wrapped="1";
+  return det;
+}
+function moveInto(details,el){if(details&&el)details.appendChild(el)}
+function initV63(){
+  // Início: toggles
+  const tog=(btnId,boxId)=>{const b=$(btnId),x=$(boxId);if(b&&x)b.onclick=()=>x.classList.toggle("hidden")};
+  tog("homeMetricsLine","homeMetricsDetail"); tog("homeDashToggle","homeDash");
+  tog("monthlyDashToggle","monthlyDashboard"); tog("historyToggle","history");
+  const fs=$("factorySetupBtn"); if(fs)fs.onclick=()=>$("factorySetup").classList.toggle("hidden");
+  const cp=$("factoryCopyPrev");
+  if(cp)cp.onclick=()=>{
+    const c=factoryCal(), cur=monthlyKey();
+    const prev=monthlyKey(new Date(viewDate.getFullYear(),viewDate.getMonth()-1,1));
+    c.months[cur]={...(c.months[prev]||{})}; saveFactoryCal(c);
+    renderCalendar(); renderMiniCal();
+    alert("Exceções copiadas do mês anterior. Confira os dias e ajuste tocando neles.");
+  };
+  const fd=(id,type)=>{const b=$(id);if(b)b.onclick=()=>factorySetDay(type)};
+  fd("factoryDayWork","work"); fd("factoryDayOff","off"); fd("factoryDayHoliday","holiday"); fd("factoryDayClear",null);
+  const yp=$("yukiuPlanBtn"); if(yp)yp.onclick=toggleYukiuPlan;
+  // Calculadora: 3 abas recolhíveis (move os campos, ids intactos)
+  const calcCard=document.querySelector("#screen-calculadora .card");
+  if(calcCard&&!calcCard.dataset.v63){
+    calcCard.dataset.v63="1";
+    const result=calcCard.querySelector(".result");
+    const mk=(title,ids)=>{
+      const det=document.createElement("details"); det.className="accGroup";
+      const sum=document.createElement("summary"); sum.textContent=title; det.appendChild(sum);
+      const grid=document.createElement("div"); grid.className="grid"; det.appendChild(grid);
+      ids.forEach(id=>{const el=$(id);const lab=el?el.closest("label"):null;if(lab)grid.appendChild(lab)});
+      calcCard.insertBefore(det,result); return det;
+    };
+    const meu=mk("💴 Meu salário",[]);
+    ["hourlyBox","monthlyBox"].forEach(id=>{const el=$(id);if(el)meu.appendChild(el)});
+    mk("➕ Adicionais",["normalHours","overtimeHours","offHours","offPercent","nightPercent","nightHours","nightFixed","nightDays","mealMonthly","otherAllowance","summerBonus","bonusSummerMonth","winterBonus","bonusWinterMonth"]);
+    const desc=mk("🧾 Descontos",["deductionMode","deduction"]);
+    const dd=$("detailedDeductions"); if(dd)desc.appendChild(dd);
+    // sobra da grade antiga (vazia) sai da frente
+    calcCard.querySelectorAll(":scope > .grid").forEach(g=>{if(!g.children.length)g.remove()});
+  }
+  // Jornada: yukiu + horário padrão em grupo fechado
+  const yukiuBox=document.querySelector("#screen-jornada .yukiuBox:not(.stdBox)");
+  const stdBox=document.querySelector("#screen-jornada .stdBox");
+  const jd=wrapDetails(yukiuBox,"🏖️ Yukiu e horário padrão");
+  moveInto(jd,stdBox);
+  // Casal: resumo anual recolhível
+  wrapDetails($("annualCard"),"📆 Resumo anual");
+  // Ajustes: grupos fechados; chave fora da vista
+  document.querySelectorAll("#screen-ajustes .card").forEach(card=>{
+    const h=card.querySelector("h2"); if(!h)return;
+    if(/Backup|Nuvem|Salro Link/.test(h.textContent))wrapDetails(card,h.textContent.trim());
+  });
+  const dk=$("driveKey"); if(dk)dk.type="password";
+  renderMiniCal();
+}
+
+initV63();
 // V6.2: atalho do ícone (manifest) pode pedir uma tela na URL
 // (?screen=jornada) — ele vence a última tela lembrada.
 showScreen(new URLSearchParams(location.search).get("screen")||localStorage.getItem(SCREEN_KEY)||"inicio");
