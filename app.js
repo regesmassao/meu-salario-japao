@@ -245,6 +245,7 @@ driveSaved:"✔️ Link e chave salvos neste aparelho.",
 driveUpBtn:"⬆️ Enviar backup pra nuvem",
 driveDownBtn:"⬇️ Baixar da nuvem e juntar",
 driveSyncLine:"Envio: {up} · Baixa: {down}",
+syncOk:"☁️ Sincronizado{when}",syncPending:"☁️ Pendente — vai enviar sozinho",syncBusy:"☁️ Sincronizando…",
 driveNever:"nunca",
 driveNeedConfig:"Primeiro cole o link do script e a chave secreta, e toque em Salvar.",
 driveSending:"Enviando pra nuvem…",
@@ -657,6 +658,7 @@ driveSaved:"✔️ Link and key saved on this device.",
 driveUpBtn:"⬆️ Send backup to the cloud",
 driveDownBtn:"⬇️ Download from cloud and merge",
 driveSyncLine:"Sent: {up} · Downloaded: {down}",
+syncOk:"☁️ Synced{when}",syncPending:"☁️ Pending — will send automatically",syncBusy:"☁️ Syncing…",
 driveNever:"never",
 driveNeedConfig:"First paste the script link and the secret key, then tap Save.",
 driveSending:"Sending to the cloud…",
@@ -1500,7 +1502,7 @@ const BACKUP_PREFIX="msj-";
 // sincronização são DESTE aparelho — nunca entram no backup (a chave
 // secreta não pode viajar dentro de um arquivo exportado) e nunca
 // são tocadas pelas importações.
-const DRIVE_KEYS=["msj-driveUrl","msj-driveKey","msj-driveLastUp","msj-driveLastDown","msj-driveRemoteAt"];
+const DRIVE_KEYS=["msj-driveUrl","msj-driveKey","msj-driveLastUp","msj-driveLastDown","msj-driveRemoteAt","msj-driveDirty","msj-driveDirtyKeys"];
 // Chaves que são DESTE aparelho e nunca viajam em backup (V6.1.3):
 // além das da nuvem, o funcionário ativo, o dono do aparelho e o
 // idioma — importar o backup de outro celular não pode trocar quem
@@ -1601,9 +1603,16 @@ function planMerge(backup){
   }
   return plan;
 }
-function applyMerge(backup){
+function applyMerge(backup,opts){
   const data=backup.data;
   const plan=planMerge(backup);
+  /* V6.3.2: na junção AUTOMÁTICA, chave alterada neste aparelho e
+     ainda não enviada (pendência) nunca é sobrescrita pela cópia
+     da nuvem — o dado local mais novo vence e sobe em seguida.
+     Vale também pra exclusão local: a chave excluída está na
+     pendência, então a nuvem não ressuscita o dia. A junção
+     manual confirmada segue como sempre (a cópia do arquivo vale). */
+  const protect=(opts&&opts.protectDirty)?driveDirtyKeys():new Set();
   let created=0,totalDays=0;
   for(const item of plan){
     let target=employees.find(e=>mergeNormName(e.name)===mergeNormName(item.emp.name));
@@ -1613,11 +1622,11 @@ function applyMerge(backup){
       created++;
     }
     const tb=employeeBases(target);
-    item.days.forEach(k=>localStorage.setItem(tb.days+k.slice(item.bases.days.length),String(data[k])));
-    item.months.forEach(k=>localStorage.setItem(tb.months+k.slice(item.bases.months.length),String(data[k])));
+    item.days.forEach(k=>{const tk=tb.days+k.slice(item.bases.days.length);if(!protect.has(tk))localStorage.setItem(tk,String(data[k]));});
+    item.months.forEach(k=>{const tk=tb.months+k.slice(item.bases.months.length);if(!protect.has(tk))localStorage.setItem(tk,String(data[k]));});
     MERGE_SETTING_FIELDS.forEach(f=>{
       const v=data[item.bases.settings+f];
-      if(v!=null)localStorage.setItem(tb.settings+f,String(v));
+      if(v!=null&&!protect.has(tb.settings+f))localStorage.setItem(tb.settings+f,String(v));
     });
     totalDays+=item.days.length;
   }
@@ -1675,11 +1684,34 @@ function driveFmtWhen(ts){
 }
 function driveRenderSync(){
   const el=$("driveSync");
-  if(!el)return;
-  el.textContent=t("driveSyncLine",{
+  if(el)el.textContent=t("driveSyncLine",{
     up:driveFmtWhen(localStorage.getItem("msj-driveLastUp")),
     down:driveFmtWhen(localStorage.getItem("msj-driveLastDown"))
   });
+  renderSyncStatus();
+}
+/* V6.3.2: indicador visível no topo, em todas as telas — o dono
+   vê sem abrir Ajustes se está sincronizado ou pendente. Sem
+   nuvem configurada, some (sem poluição visual). */
+function renderSyncStatus(){
+  let el=$("syncStatus");
+  if(!el&&document.querySelector){
+    const host=document.querySelector("header.top")||document.querySelector("main");
+    if(!host)return;
+    el=document.createElement("p");el.id="syncStatus";el.className="syncStatus";
+    host.appendChild(el);
+  }
+  if(!el)return;
+  if(!autoSyncConfigured()){el.textContent="";el.classList.add("hidden");return;}
+  el.classList.remove("hidden");
+  if(typeof autoSyncRunning!=="undefined"&&autoSyncRunning)el.textContent=t("syncBusy");
+  else if(driveIsDirty())el.textContent=t("syncPending");
+  else{
+    const up=Number(localStorage.getItem("msj-driveLastUp")||0);
+    const down=Number(localStorage.getItem("msj-driveLastDown")||0);
+    const last=Math.max(up,down);
+    el.textContent=t("syncOk",{when:last>0?" · "+new Date(last).toLocaleTimeString(LOCALES[LANG],{hour:"2-digit",minute:"2-digit"}):""});
+  }
 }
 function driveSaveConfig(){
   localStorage.setItem("msj-driveUrl",String($("driveUrl").value||"").trim());
@@ -1788,6 +1820,7 @@ async function driveUpload(){
     });
     localStorage.setItem("msj-driveLastUp",String(Date.now()));
     if(r.updatedAt)localStorage.setItem("msj-driveRemoteAt",String(r.updatedAt));
+    clearDriveDirty();
     driveSetStatus(t("driveUpDone",{days:countBackupDays(backup.data)}));
     driveRenderSync();
     renderBackupReminder();
@@ -1859,7 +1892,7 @@ async function driveCheckOnOpen(){
   const known=String(localStorage.getItem("msj-driveRemoteAt")||"");
   if(String(r.updatedAt)!==known)driveShowNotice(r.updatedAt);
 }
-// ---------- Sincronização automática (V6.1.6) ----------
+// ---------- Sincronização automática (V6.1.6; V6.3.2: pendência persistente, volta ao app, merge protegido, indicador) ----------
 // Mesmo desenho aprovado no Recibos v1.23, adaptado ao modelo
 // deste app: aqui o "registro" é a chave msj-* do localStorage e
 // a junção é a do próprio app (applyMerge — por funcionário, pelo
@@ -1884,6 +1917,36 @@ let autoSyncReady=false;        // true depois do sync de abertura
 let autoSyncApplyingRemote=false; // true enquanto aplica a nuvem
 let autoSyncRunning=false;
 let autoSyncTimer=null;
+let autoSyncLastPullAt=0;       // V6.3.2: throttle da volta ao app
+let autoSyncRetryTimer=null;
+let autoSyncRetryCount=0;
+/* V6.3.2 — pendência persistente (mesma rede de segurança do
+   Recibos v1.25, que faltava aqui): toda gravação local marca
+   msj-driveDirty + as chaves alteradas. Se a subida agendada
+   morrer (iOS suspende, rede cai, app fechado antes dos 4s), a
+   marca fica: abertura/volta tentam de novo e a junção da nuvem
+   protege essas chaves de sobrescrita. */
+function driveDirtyKeys(){
+  try{const a=JSON.parse(localStorage.getItem("msj-driveDirtyKeys")||"[]");return new Set(Array.isArray(a)?a:[]);}
+  catch(e){return new Set();}
+}
+function driveIsDirty(){try{return !!localStorage.getItem("msj-driveDirty");}catch(e){return false;}}
+function markDriveDirty(key){
+  try{
+    localStorage.setItem("msj-driveDirty","1");
+    if(key){const set=driveDirtyKeys();set.add(key);localStorage.setItem("msj-driveDirtyKeys",JSON.stringify([...set]));}
+  }catch(e){}
+  renderSyncStatus();
+}
+function clearDriveDirty(){
+  try{localStorage.removeItem("msj-driveDirty");localStorage.removeItem("msj-driveDirtyKeys");}catch(e){}
+  renderSyncStatus();
+}
+function scheduleAutoSyncRetry(){
+  if(autoSyncRetryTimer||autoSyncRetryCount>=5)return;
+  autoSyncRetryTimer=setTimeout(()=>{autoSyncRetryTimer=null;
+    if(driveIsDirty()&&autoSyncReady&&autoSyncConfigured())autoSyncPush();},20000);
+}
 // Chaves que NÃO disparam subida: as deste aparelho (nuvem, dono,
 // funcionário ativo, idioma), a tela atual, o tema e a marca do
 // backup manual — nenhuma delas é dado de salário.
@@ -1906,12 +1969,13 @@ function backupDigest(){
 function autoSyncApply(backup){
   const before=backupDigest();
   autoSyncApplyingRemote=true;
-  try{ applyMerge(backup); }finally{ autoSyncApplyingRemote=false; }
+  try{ applyMerge(backup,{protectDirty:true}); }finally{ autoSyncApplyingRemote=false; }
   return backupDigest()!==before;
 }
 /* Baixa e junta. Resolve true se algo entrou/atualizou. Silencioso. */
 async function autoSyncPull(){
   if(!autoSyncConfigured())return false;
+  autoSyncLastPullAt=Date.now();
   try{
     const r=await driveReadRemote();
     if(!r.exists||!r.data||!autoSyncValidBackup(r.data))return false;
@@ -1926,7 +1990,7 @@ async function autoSyncPull(){
 /* Sobe o estado atual, com a leitura de conferência antes. */
 async function autoSyncPush(){
   if(!autoSyncConfigured()||autoSyncRunning)return false;
-  autoSyncRunning=true;
+  autoSyncRunning=true;renderSyncStatus();
   try{
     const r=await driveReadRemote();
     const known=String(localStorage.getItem("msj-driveRemoteAt")||"");
@@ -1935,6 +1999,7 @@ async function autoSyncPush(){
       // A nuvem andou (outro aparelho): junta antes de subir.
       autoSyncApply(r.data);
     }
+    const sentDigest=backupDigest();
     const w=await driveFetchJson(driveApiUrl("write"),{
       method:"POST",
       headers:{"Content-Type":"text/plain;charset=utf-8"},
@@ -1942,13 +2007,18 @@ async function autoSyncPush(){
     });
     localStorage.setItem("msj-driveLastUp",String(Date.now()));
     if(w&&w.updatedAt)localStorage.setItem("msj-driveRemoteAt",String(w.updatedAt));
+    autoSyncRetryCount=0;
+    /* Quita a pendência só se o que subiu é o estado atual; se
+       algo mudou DURANTE a subida, agenda outra em seguida. */
+    if(backupDigest()===sentDigest)clearDriveDirty();else scheduleAutoSync();
     driveRenderSync();
     driveHideNotice();
     return true;
   }catch(e){
+    autoSyncRetryCount++;scheduleAutoSyncRetry();
     return false;
   }finally{
-    autoSyncRunning=false;
+    autoSyncRunning=false;renderSyncStatus();
   }
 }
 function scheduleAutoSync(){
@@ -1958,21 +2028,38 @@ function scheduleAutoSync(){
 }
 /* Sobe já, se houver subida agendada (app indo pro fundo). */
 function flushAutoSync(){
-  if(!autoSyncTimer)return;
-  clearTimeout(autoSyncTimer);
-  autoSyncTimer=null;
-  autoSyncPush();
+  if(autoSyncTimer){clearTimeout(autoSyncTimer);autoSyncTimer=null;autoSyncPush();return;}
+  /* V6.3.2: pendência sem timer (gravação antes do sync de
+     abertura terminar) também sobe ao esconder o app. */
+  if(autoSyncReady&&driveIsDirty()&&autoSyncConfigured())autoSyncPush();
 }
 /* Abertura do app (e logo após salvar link+chave): baixa e junta,
    e só então libera as subidas automáticas. Se a junção trouxe
    algo novo, recarrega uma vez pra todas as telas e campos
    nascerem já com os dados juntados. */
 async function autoSyncOnOpen(){
-  if(!autoSyncConfigured()){autoSyncReady=true;return false;}
+  if(!autoSyncConfigured()){autoSyncReady=true;renderSyncStatus();return false;}
   const changed=await autoSyncPull();
   autoSyncReady=true;
-  if(changed){ try{ location.reload(); }catch(e){} }
+  renderSyncStatus();
+  if(changed){ try{ location.reload(); }catch(e){} return changed; }
+  /* V6.3.2: abertura também EMPURRA o que só existe neste
+     aparelho (pendência de subida interrompida). */
+  if(driveIsDirty())scheduleAutoSync();
   return changed;
+}
+/* V6.3.2: voltar ao app também sincroniza (antes só a abertura
+   fria puxava). Pendência tem prioridade (o push relê e junta a
+   nuvem antes de postar); sem pendência, puxa no máximo 1×/min.
+   Se algo novo entrou, recarrega uma vez — mesmo desfecho da
+   abertura, pra todas as telas nascerem com o dado juntado. */
+async function autoSyncOnReturn(){
+  if(!autoSyncReady||autoSyncApplyingRemote||!autoSyncConfigured())return;
+  if(driveIsDirty()){scheduleAutoSync();return;}
+  if(autoSyncRunning)return;
+  if(Date.now()-autoSyncLastPullAt<60000)return;
+  const changed=await autoSyncPull();
+  if(changed){ try{ location.reload(); }catch(e){} }
 }
 /* Gancho único de gravação: TODOS os dados do app moram no
    localStorage (dias, meses e configurações passam por setItem/
@@ -1987,14 +2074,29 @@ async function autoSyncOnOpen(){
   if(!proto||!proto.setItem||!proto.removeItem)return;
   const origSet=proto.setItem,origRemove=proto.removeItem;
   const touch=k=>{
-    if(typeof k==="string"&&k.startsWith(BACKUP_PREFIX)&&!AUTOSYNC_IGNORE.has(k))scheduleAutoSync();
+    if(typeof k!=="string"||!k.startsWith(BACKUP_PREFIX)||AUTOSYNC_IGNORE.has(k))return;
+    if(autoSyncApplyingRemote)return;
+    markDriveDirty(k);
+    scheduleAutoSync();
   };
-  proto.setItem=function(k,v){ const r=origSet.call(this,k,v); try{ touch(k); }catch(e){} return r; };
-  proto.removeItem=function(k){ const r=origRemove.call(this,k); try{ touch(k); }catch(e){} return r; };
+  proto.setItem=function(k,v){
+    const old=typeof k==="string"?this.getItem(k):null;
+    const r=origSet.call(this,k,v);
+    try{ if(old!==String(v))touch(k); }catch(e){}
+    return r;
+  };
+  proto.removeItem=function(k){
+    const old=typeof k==="string"?this.getItem(k):null;
+    const r=origRemove.call(this,k);
+    try{ if(old!==null)touch(k); }catch(e){}
+    return r;
+  };
 })();
 document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState==="hidden")flushAutoSync();
+  else autoSyncOnReturn();
 });
+window.addEventListener("focus",autoSyncOnReturn);
 function keyFor(y,m,d){return `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`}
 function parseKey(key){const [y,m,d]=key.split("-").map(Number);return {y,m:m-1,d}}
 
