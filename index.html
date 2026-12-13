@@ -38,7 +38,20 @@
     <button id="punchBtn" class="primary punchBtn" type="button">🟢 Registrar entrada</button>
     <button id="punchStd" class="punchStdBtn hidden" type="button" data-i18n="punchStdBtn">Lançar o dia pelo horário padrão</button>
   </div>
-  <div class="metricGrid homeStats">
+    <div class="card miniCalCard" id="miniCalCard">
+    <div class="miniCalHead"><strong>📅 Calendário da fábrica</strong><button id="factorySetupBtn" class="smallBtn" type="button">Montar calendário</button></div>
+    <div class="week miniWeek"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+    <div id="miniCalGrid" class="miniDays"></div>
+    <p id="miniYukiuLine" class="miniYukiuLine"></p>
+    <div id="factorySetup" class="hidden">
+      <p class="yukiuNote">1) Escolha o padrão da semana. 2) Toque num dia do calendário grande (aba Jornada) segurando? Não: use os botões abaixo para marcar exceção do dia aberto no editor. Feriados do Japão já vêm em vermelho.</p>
+      <div id="factoryPattern" class="factoryPattern"></div>
+      <div class="actions"><button id="factoryCopyPrev" class="psBtn2" type="button">📋 Copiar exceções do mês anterior</button></div>
+      <p class="yukiuNote">Legenda: <b>T</b> trabalho · <b>F</b> folga · <b style="color:#dc2626">祝 feriado</b> · <b>🏖️ yukiu</b> · <b>☆ yukiu pretendido</b>. Toque num dia para abrir o editor.</p>
+    </div>
+  </div>
+  <button id="homeMetricsLine" class="widgetLine" type="button"></button>
+  <div class="metricGrid homeStats hidden" id="homeMetricsDetail">
     <div class="metricCard">
       <div class="metricTitle" data-i18n="metricGross">💴 Bruto</div>
       <strong id="homeGross">—</strong>
@@ -56,13 +69,9 @@
       <strong id="homeOvertime">—</strong>
     </div>
   </div>
-  <div class="card yukiuHome">
-    <div class="yukiuHomeHead"><span data-i18n="yukiuTitle">🏖️ Yukiu</span><span class="yukiuHomeLeft"><span data-i18n="yukiuLeftWord">restam</span> <strong id="homeYukiuLeft">—</strong></span></div>
-    <div class="yukiuProgress"><div id="homeYukiuBar"></div></div>
-    <p id="homeYukiuText" class="yukiuHomeText"></p>
-  </div>
 
-  <section id="homeDash" class="card dashboard homeDash">
+  <button id="homeDashToggle" class="widgetLine" type="button">✦ Ver painel do mês ▾</button>
+  <section id="homeDash" class="card dashboard homeDash hidden">
     <div class="sectionHead dashboardHead">
       <div>
         <h2><span class="spark">✦</span> <span data-i18n="homeDashTitle">Painel do mês</span></h2>
@@ -72,7 +81,8 @@
     <div id="homeDashBody"></div>
   </section>
 
-  <section id="monthlyDashboard" class="card dashboard">
+  <button id="monthlyDashToggle" class="widgetLine" type="button">📈 Ver evolução mensal ▾</button>
+  <section id="monthlyDashboard" class="card dashboard hidden">
     <div class="sectionHead dashboardHead">
       <div>
         <h2 data-i18n="dashTitle">📈 Evolução mensal</h2>
@@ -81,7 +91,6 @@
     </div>
   </section>
 
-  <div class="card homeCouple" id="homeCouple"></div>
 
   <div id="homeBackupAlert" class="backupAlert hidden">
     <span id="homeBackupText"></span>
@@ -289,6 +298,13 @@
     </div>
     <div id="breaksList"></div>
     <label><span data-i18n="noteLabel">Observação (opcional)</span><input id="dayNote" type="text" maxlength="100" data-i18n-ph="notePlaceholder" placeholder="Ex.: turno noturno"></label>
+    <div class="actions factoryDayBtns">
+      <button id="factoryDayWork" class="psBtn2" type="button">Marcar: trabalho</button>
+      <button id="factoryDayOff" class="psBtn2" type="button">Marcar: folga</button>
+      <button id="factoryDayHoliday" class="psBtn2" type="button">Marcar: feriado</button>
+      <button id="factoryDayClear" class="psBtn2" type="button">Voltar ao padrão</button>
+      <button id="yukiuPlanBtn" class="psBtn2" type="button">☆ Pretendo yukiu neste dia</button>
+    </div>
     <div id="daySummary" class="daySummary"></div>
     <div class="actions">
       <button id="saveDay" class="primary" data-i18n="saveDayBtn">💾 Salvar dia</button>
@@ -305,7 +321,8 @@
     <button id="xlsxBtn" class="psBtn2" type="button" data-i18n="xlsxBtn">📊 Exportar Excel (.xlsx)</button>
     <button id="undoBtnJornada" class="psBtn2 undoBtn" type="button" data-i18n="undoBtn">↩️ Desfazer última alteração</button>
   </div>
-  <div id="history" class="history"></div>
+  <button id="historyToggle" class="widgetLine" type="button">📋 Ver histórico do mês ▾</button>
+  <div id="history" class="history hidden"></div>
 </section>
 </section>
 
@@ -421,7 +438,7 @@
   <p class="backupReminder" data-i18n="linkWarn">⚠️ O texto contém a chave da ponte — ela é uma senha. Cole só no seu próprio assistente, nunca em grupos ou com outras pessoas.</p>
 </section>
 
-<footer>Meu Salário Japão 🇯🇵 — V6.2<br><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></footer>
+<footer>Meu Salário Japão 🇯🇵 — V6.3<br><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></footer>
 </section>
 </main>
 
