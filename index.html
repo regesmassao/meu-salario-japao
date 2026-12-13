@@ -50,27 +50,19 @@
       <p class="yukiuNote">Legenda: <b>T</b> trabalho · <b>F</b> folga · <b style="color:#dc2626">祝 feriado</b> · <b>🏖️ yukiu</b> · <b>☆ yukiu pretendido</b>. Toque num dia para abrir o editor.</p>
     </div>
   </div>
-  <button id="homeMetricsLine" class="widgetLine" type="button"></button>
-  <div class="metricGrid homeStats hidden" id="homeMetricsDetail">
-    <div class="metricCard">
-      <div class="metricTitle" data-i18n="metricGross">💴 Bruto</div>
-      <strong id="homeGross">—</strong>
-    </div>
-    <div class="metricCard">
-      <div class="metricTitle" data-i18n="metricDays">📅 Dias trabalhados</div>
-      <strong id="homeDays">—</strong>
-    </div>
-    <div class="metricCard">
-      <div class="metricTitle" data-i18n="metricHours">⏱️ Horas</div>
-      <strong id="homeHours">—</strong>
-    </div>
-    <div class="metricCard">
-      <div class="metricTitle" data-i18n="metricOvertime">➕ Extras</div>
-      <strong id="homeOvertime">—</strong>
-    </div>
+  <div class="homeGrid" id="homeGrid">
+    <button class="homeCard" id="cardGross" type="button"><span class="hcIcon">💴</span><span class="hcLabel" id="lblGross">Bruto</span><strong id="homeGross">—</strong><span class="hcHint">Toque para ver</span></button>
+    <button class="homeCard" id="cardDays" type="button"><span class="hcIcon">📅</span><span class="hcLabel" id="lblDays">Dias trabalhados</span><strong id="homeDays">—</strong><span class="hcHint">Toque para ver</span></button>
+    <button class="homeCard" id="cardHours" type="button"><span class="hcIcon">⏱️</span><span class="hcLabel" id="lblHours">Horas</span><strong id="homeHours">—</strong><span class="hcHint">Toque para ver</span></button>
+    <button class="homeCard" id="cardOvertime" type="button"><span class="hcIcon">➕</span><span class="hcLabel" id="lblOvertime">Extras</span><strong id="homeOvertime">—</strong><span class="hcHint">Toque para ver</span></button>
+    <button class="homeCard" id="homeDashToggle" type="button"><span class="hcIcon">✦</span><span class="hcLabel">Painel do mês</span><strong id="painelCardValue">Ver detalhes</strong><span class="hcHint">Toque para abrir</span></button>
+    <button class="homeCard" id="monthlyDashToggle" type="button"><span class="hcIcon">📈</span><span class="hcLabel">Evolução mensal</span><strong id="evoluCardValue">—</strong><span class="hcHint">Toque para abrir</span></button>
+  </div>
+  <div id="homeCardDetail" class="card homeCardDetail hidden">
+    <strong id="homeCardDetailTitle"></strong>
+    <p id="homeCardDetailText"></p>
   </div>
 
-  <button id="homeDashToggle" class="widgetLine" type="button">✦ Ver painel do mês ▾</button>
   <section id="homeDash" class="card dashboard homeDash hidden">
     <div class="sectionHead dashboardHead">
       <div>
@@ -81,7 +73,6 @@
     <div id="homeDashBody"></div>
   </section>
 
-  <button id="monthlyDashToggle" class="widgetLine" type="button">📈 Ver evolução mensal ▾</button>
   <section id="monthlyDashboard" class="card dashboard hidden">
     <div class="sectionHead dashboardHead">
       <div>
@@ -438,7 +429,7 @@
   <p class="backupReminder" data-i18n="linkWarn">⚠️ O texto contém a chave da ponte — ela é uma senha. Cole só no seu próprio assistente, nunca em grupos ou com outras pessoas.</p>
 </section>
 
-<footer>Meu Salário Japão 🇯🇵 — V6.3<br><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></footer>
+<footer>Meu Salário Japão 🇯🇵 — V6.3.1<br><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></footer>
 </section>
 </main>
 

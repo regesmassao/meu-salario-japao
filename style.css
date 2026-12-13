@@ -332,3 +332,18 @@ body{transition:background-color .25s ease,color .25s ease}
 .days button.today{outline:2px solid var(--salro-accent,#CD9264);outline-offset:1px}
 .factoryDayBtns{flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){.widgetLine{transition:none}}
+
+/* V6.3.1: cards da Início em grade de 2 colunas, tamanhos iguais,
+   ícone em cima e rótulo embaixo (padrão Recibos), toque abre o detalhe */
+.homeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.homeCard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:124px;padding:16px 10px;background:var(--card);border:1px solid rgba(9,24,53,.09);border-radius:20px;box-shadow:var(--shadow);color:var(--ink);cursor:pointer;text-align:center;font-variant-numeric:tabular-nums;transition:transform .12s ease}
+.dark .homeCard{background:linear-gradient(165deg,rgba(251,229,191,.055),rgba(27,42,74,.94) 42%);border-color:rgba(251,229,191,.15)}
+.homeCard:active{transform:scale(.98)}
+.homeCard.open{outline:2px solid var(--salro-accent,#CD9264);outline-offset:-2px}
+.hcIcon{font-size:30px;line-height:1.15}
+.hcLabel{font-size:14px;font-weight:700;color:var(--muted)}
+.homeCard strong{display:block;font-size:20px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hcHint{font-size:11.5px;font-weight:600;color:var(--muted)}
+.homeCardDetail strong{font-size:17px}
+.homeCardDetail p{margin:6px 0 0;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.homeCard{transition:none}}

@@ -1165,6 +1165,7 @@ function showScreen(name){
 // Resumo do mês exibido (mesmo mês do calendário): líquido em
 // destaque, bruto/dias/horas/extras, saldo de yukiu e — no cartão
 // preenchido por renderCouple — o total do casal.
+let homeStatsCache=null;
 function renderHome(){
   if(!$("homeNet"))return;
   const s=monthStats(monthlyKey());
@@ -1185,8 +1186,13 @@ function renderHome(){
   $("homeDays").textContent=String(s.days);
   $("homeHours").textContent=fmtHours(s.hours);
   $("homeOvertime").textContent=fmtHours(s.overtime);
-  const ml=$("homeMetricsLine");
-  if(ml)ml.textContent=`💴 ${s.displayGross==null?"—":money(s.displayGross)} · 📅 ${s.days} dias · ⏱️ ${fmtHours(s.hours)} · ➕ ${fmtHours(s.overtime)} ▾`;
+  homeStatsCache=s;
+  const stripIcon=x=>String(x).replace(/^[^A-Za-zÀ-ÿ\u3040-\u30ff\u4e00-\u9fff]+/,"");
+  [["lblGross","metricGross"],["lblDays","metricDays"],["lblHours","metricHours"],["lblOvertime","metricOvertime"]].forEach(([id,k])=>{const el=$(id);if(el)el.textContent=stripIcon(t(k))});
+  const ev=$("evoluCardValue");
+  if(ev){const has=s.displayNet!=null&&prev.displayNet!=null;
+    ev.textContent=has?changeText(s.displayNet,prev.displayNet):"—";
+    ev.className=has?(s.displayNet>=prev.displayNet?"trendUp":"trendDown"):"";}
   renderMiniCal();
   renderPunch();
   renderBackupReminder();
@@ -3989,7 +3995,7 @@ $("stdIn").addEventListener("change",saveStdSchedule);
 $("stdOut").addEventListener("change",saveStdSchedule);
 loadStdScheduleUI();
 
-// ---------- V6.3: calendário da fábrica + app enxuto ----------
+// ---------- V6.3/V6.3.1: calendário da fábrica + app enxuto + cards em grade ----------
 // Dado novo, por funcionário, sem tocar nos registros existentes:
 // settings "factoryCal" = {pattern:[7 tipos Dom..Sáb], months:{"AAAA-MM":{dia:tipo}}, planned:[chaves yukiu pretendido]}
 // Tipos: work | off | holiday. Yukiu de verdade continua no registro do dia.
@@ -4082,9 +4088,32 @@ function wrapDetails(el,title){
 function moveInto(details,el){if(details&&el)details.appendChild(el)}
 function initV63(){
   // Início: toggles
-  const tog=(btnId,boxId)=>{const b=$(btnId),x=$(boxId);if(b&&x)b.onclick=()=>x.classList.toggle("hidden")};
-  tog("homeMetricsLine","homeMetricsDetail"); tog("homeDashToggle","homeDash");
+  const tog=(btnId,boxId)=>{const b=$(btnId),x=$(boxId);if(b&&x)b.onclick=()=>{x.classList.toggle("hidden");b.classList.toggle("open",!x.classList.contains("hidden"))}};
+  tog("homeDashToggle","homeDash");
   tog("monthlyDashToggle","monthlyDashboard"); tog("historyToggle","history");
+  // V6.3.1: toque num card de métrica abre o detalhe dele (toque de novo fecha)
+  const detail=(kind,title,text)=>{
+    const box=$("homeCardDetail"); if(!box)return;
+    const was=box.dataset.kind===kind&&!box.classList.contains("hidden");
+    document.querySelectorAll(".homeCard").forEach(c=>c.classList.remove("open"));
+    if(was){box.classList.add("hidden");box.dataset.kind="";return}
+    box.dataset.kind=kind;
+    $("homeCardDetailTitle").textContent=title;
+    $("homeCardDetailText").textContent=text;
+    box.classList.remove("hidden");
+    const card=$({gross:"cardGross",days:"cardDays",hours:"cardHours",overtime:"cardOvertime"}[kind]);
+    if(card)card.classList.add("open");
+  };
+  const wire=(id,kind,fn)=>{const b=$(id);if(b)b.onclick=()=>{const s=homeStatsCache||monthStats(monthlyKey());const[title,text]=fn(s);detail(kind,title,text)}};
+  wire("cardGross","gross",s=>["💴 Bruto do mês: "+(s.displayGross==null?"—":money(s.displayGross)),
+    s.hasPayslip?"Este é o valor do holerite, do jeito que veio no papel. O líquido (o que cai na conta) é o número grande no topo da tela."
+      :"ESTIMATIVA calculada pelos dias que você lançou. Quando o holerite chegar, o valor do papel é o que vale — leia o holerite na aba Calculadora."]);
+  wire("cardDays","days",s=>["📅 Dias trabalhados: "+s.days,
+    "Dias lançados neste mês na aba Jornada. Toque num dia do calendário da fábrica, aqui em cima, para ver ou corrigir o lançamento daquele dia."]);
+  wire("cardHours","hours",s=>["⏱️ Horas do mês: "+fmtHours(s.hours),
+    "Soma das horas trabalhadas nos dias lançados, já descontando os intervalos."]);
+  wire("cardOvertime","overtime",s=>["➕ Horas extras: "+fmtHours(s.overtime),
+    "Horas além da jornada normal nos dias lançados. As extras entram no cálculo do bruto e do líquido do mês."]);
   const fs=$("factorySetupBtn"); if(fs)fs.onclick=()=>$("factorySetup").classList.toggle("hidden");
   const cp=$("factoryCopyPrev");
   if(cp)cp.onclick=()=>{
