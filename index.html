@@ -48,6 +48,14 @@
       <p class="yukiuNote">1) Escolha o padrão da semana. 2) Toque num dia do calendário grande (aba Jornada) segurando? Não: use os botões abaixo para marcar exceção do dia aberto no editor. Feriados do Japão já vêm em vermelho.</p>
       <div id="factoryPattern" class="factoryPattern"></div>
       <div class="actions"><button id="factoryCopyPrev" class="psBtn2" type="button">📋 Copiar exceções do mês anterior</button></div>
+      <div class="actions"><button id="factoryImport2027Btn" class="psBtn2" type="button">📥 Importar calendário 2027 (123 folgas)</button><button id="factoryImportUndoBtn" class="psBtn2 hidden" type="button">↩️ Desfazer importação</button></div>
+      <div id="factoryImport2027" class="hidden">
+        <p class="yukiuNote"><b>Confira mês a mês antes de salvar.</b> Azul com <b>F</b> = folga · <b>T</b> = trabalho. Toque num dia para trocar. Nada entra no seu calendário até você tocar em <b>Salvar calendário 2027</b>. Período do papel: 21/12/2026 a 20/12/2027 · 123 folgas · 242 dias de trabalho. Os dias 12 e 13/08/2027 (yukiu planejado da empresa) entram marcados com ☆.</p>
+        <div id="factoryImportMonths"></div>
+        <label class="calImportProv"><input type="checkbox" id="factoryImportProv"> Incluir 21 a 31/12/2027 (no papel está marcado como provisório; folgas 25, 26, 30 e 31)</label>
+        <p class="yukiuNote" id="factoryImportSummary"></p>
+        <div class="actions"><button id="factoryImportSaveBtn" class="primary" type="button">✅ Salvar calendário 2027</button><button id="factoryImportCancelBtn" class="psBtn2" type="button">Cancelar</button></div>
+      </div>
       <p class="yukiuNote">Legenda: <b>T</b> trabalho · <b>F</b> folga · <b style="color:#dc2626">祝 feriado</b> · <b>🏖️ yukiu</b> · <b>☆ yukiu pretendido</b>. Toque num dia para abrir o editor.</p>
     </div>
   </div>
@@ -430,7 +438,7 @@
   <p class="backupReminder" data-i18n="linkWarn">⚠️ O texto contém a chave da ponte — ela é uma senha. Cole só no seu próprio assistente, nunca em grupos ou com outras pessoas.</p>
 </section>
 
-<footer>Meu Salário Japão 🇯🇵 — V6.3.2<br><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></footer>
+<footer>Meu Salário Japão 🇯🇵 — V6.4<br><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></footer>
 </section>
 </main>
 
