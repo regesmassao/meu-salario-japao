@@ -350,3 +350,14 @@ body{transition:background-color .25s ease,color .25s ease}
 
 /* V6.3.2: indicador de sincronização no topo */
 .syncStatus{margin:2px 0 0;font-size:12px;font-weight:600;color:var(--muted)}
+
+/* V6.4: revisão da importação do calendário da fábrica */
+.calImportMonth{margin:14px 0}
+.calImportMonth h4{margin:0 0 6px;font-size:16px}
+.calImportGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.calImportGrid button{min-height:44px;border:1.5px solid transparent;background:var(--field);border-radius:12px;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.calImportGrid button.impOff{background:#2563eb;color:#fff}
+.calImportGrid button.impProv{outline:2px dashed var(--salro-accent,#CD9264);outline-offset:-2px}
+.calImportProv{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:15px;line-height:1.45}
+.calImportProv input{width:24px;height:24px;flex:none;margin-top:1px}
+@media (prefers-reduced-motion:reduce){.calImportGrid button{transition:none}}

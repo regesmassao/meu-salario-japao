@@ -4180,6 +4180,106 @@ function updatePlanBtn(){
   const b=$("yukiuPlanBtn"); if(!b)return;
   b.textContent=factoryPlanned().includes(selectedKey)?"★ Yukiu pretendido — tocar para desmarcar":"☆ Pretendo yukiu neste dia";
 }
+// ---------- V6.4: importação do calendário da fábrica 2027 ----------
+// Folgas transcritas da foto do papel e conferidas contra os totais
+// impressos (123 folgas, 21/12/2026–20/12/2027). A revisão mês a mês
+// é obrigatória: nada é salvo sem o toque em "Salvar calendário 2027".
+const FACTORY_CAL_2027_OFF={"2026-12":[26,27,30,31],"2027-01":[1,2,3,4,9,10,11,16,17,23,24,30,31],"2027-02":[6,7,11,13,14,20,21,23,27,28],"2027-03":[6,7,13,14,20,21,22,27,28],"2027-04":[3,4,10,11,17,18,24,25,29],"2027-05":[1,2,3,4,5,8,9,15,16,22,23,29,30],"2027-06":[5,6,12,13,19,20,26,27],"2027-07":[3,4,10,11,17,18,19,24,25,31],"2027-08":[1,7,8,11,14,15,21,22,28,29],"2027-09":[4,5,11,12,18,19,20,23,25,26],"2027-10":[2,3,9,10,11,16,17,23,24,30,31],"2027-11":[3,6,7,13,14,20,21,23,27,28],"2027-12":[4,5,11,12,18,19]};
+const FACTORY_CAL_2027_PROV_OFF=[25,26,30,31]; // 21–31/12/2027, provisório no papel
+const FACTORY_CAL_2027_PLANNED=["2027-08-12","2027-08-13"]; // yukiu planejado da empresa
+let factoryImportState=null; // {"AAAA-MM":{dia:"off"|"work"}} só na revisão
+function factoryImportRange(mk){
+  if(mk==="2026-12")return[21,31];
+  if(mk==="2027-12")return[1,20];
+  const[y,m]=mk.split("-").map(Number);
+  return[1,new Date(y,m,0).getDate()];
+}
+function factoryImportOpen(){
+  factoryImportState={};
+  Object.entries(FACTORY_CAL_2027_OFF).forEach(([mk,offs])=>{
+    const[a,b]=factoryImportRange(mk); factoryImportState[mk]={};
+    for(let d=a;d<=b;d++)factoryImportState[mk][d]=offs.includes(d)?"off":"work";
+  });
+  $("factoryImport2027").classList.remove("hidden");
+  renderFactoryImport();
+  $("factoryImport2027").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function factoryImportCounts(){
+  let off=0,work=0;
+  Object.values(factoryImportState||{}).forEach(mo=>Object.values(mo).forEach(t=>t==="off"?off++:work++));
+  return{off,work};
+}
+function renderFactoryImport(){
+  const box=$("factoryImportMonths"); if(!box||!factoryImportState)return;
+  const names=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  box.innerHTML="";
+  Object.keys(factoryImportState).sort().forEach(mk=>{
+    const[y,m]=mk.split("-").map(Number);
+    const mo=factoryImportState[mk];
+    const offs=Object.values(mo).filter(t=>t==="off").length;
+    const sec=document.createElement("div"); sec.className="calImportMonth";
+    const h=document.createElement("h4");
+    h.textContent=`${names[m-1]} de ${y} — ${offs} folga(s)`;
+    sec.appendChild(h);
+    const grid=document.createElement("div"); grid.className="calImportGrid";
+    const first=new Date(y,m-1,1).getDay();
+    for(let i=0;i<first;i++)grid.appendChild(document.createElement("span"));
+    const dim=new Date(y,m,0).getDate();
+    for(let d=1;d<=dim;d++){
+      const b=document.createElement("button"); b.type="button";
+      if(!(d in mo)){b.textContent=d;b.disabled=true;b.style.opacity=".25";grid.appendChild(b);continue}
+      const off=mo[d]==="off";
+      b.innerHTML=d+'<small class="daySym">'+(off?"F":"T")+"</small>";
+      b.className=off?"impOff":"";
+      b.setAttribute("aria-label",`${d}/${m}/${y} ${off?"folga":"trabalho"} — toque para trocar`);
+      b.onclick=()=>{factoryImportState[mk][d]=off?"work":"off";renderFactoryImport()};
+      grid.appendChild(b);
+    }
+    sec.appendChild(grid); box.appendChild(sec);
+  });
+  const c=factoryImportCounts();
+  $("factoryImportSummary").textContent=`Na revisão agora: ${c.off} folga(s) e ${c.work} dia(s) de trabalho. No papel são 123 folgas e 242 dias de trabalho — se você não trocou nenhum dia, os números têm que bater.`;
+}
+function factoryImportSave(){
+  if(!factoryImportState)return;
+  const c=factoryImportCounts();
+  const prov=$("factoryImportProv")&&$("factoryImportProv").checked;
+  if(!confirm(`Salvar o calendário 2027 com ${c.off} folgas e ${c.work} dias de trabalho${prov?", incluindo o trecho provisório de 21 a 31/12/2027":""}?\n\nSeus dias já lançados não são apagados. Dá para desfazer depois pelo botão "Desfazer importação".`))return;
+  // guarda o calendário anterior inteiro para o desfazer
+  const prev=localStorage.getItem(SETTINGS_PREFIX+"factoryCal");
+  if(prev)localStorage.setItem(SETTINGS_PREFIX+"factoryCalAntesImport2027",prev);
+  else localStorage.removeItem(SETTINGS_PREFIX+"factoryCalAntesImport2027");
+  const cal=factoryCal();
+  Object.entries(factoryImportState).forEach(([mk,mo])=>{
+    cal.months[mk]=cal.months[mk]||{};
+    Object.entries(mo).forEach(([d,t])=>{cal.months[mk][d]=t});
+  });
+  if(prov){
+    cal.months["2027-12"]=cal.months["2027-12"]||{};
+    for(let d=21;d<=31;d++)cal.months["2027-12"][d]=FACTORY_CAL_2027_PROV_OFF.includes(d)?"off":"work";
+  }
+  FACTORY_CAL_2027_PLANNED.forEach(k=>{if(!cal.planned.includes(k))cal.planned.push(k)});
+  saveFactoryCal(cal);
+  factoryImportState=null;
+  $("factoryImport2027").classList.add("hidden");
+  updateFactoryImportUndoBtn();
+  renderMiniCal(); renderCalendar(); renderHome();
+  alert("Calendário 2027 salvo ✅ Confira um mês no calendário aqui em cima — por exemplo maio/2027, com a Golden Week de folga de 1 a 5.");
+}
+function updateFactoryImportUndoBtn(){
+  const b=$("factoryImportUndoBtn"); if(!b)return;
+  b.classList.toggle("hidden",!localStorage.getItem(SETTINGS_PREFIX+"factoryCalAntesImport2027"));
+}
+function factoryImportUndo(){
+  const prev=localStorage.getItem(SETTINGS_PREFIX+"factoryCalAntesImport2027");
+  if(!prev)return;
+  if(!confirm("Desfazer a importação e voltar o calendário da fábrica para como estava antes?"))return;
+  localStorage.setItem(SETTINGS_PREFIX+"factoryCal",prev);
+  localStorage.removeItem(SETTINGS_PREFIX+"factoryCalAntesImport2027");
+  updateFactoryImportUndoBtn();
+  renderMiniCal(); renderCalendar(); renderHome();
+  alert("Importação desfeita. O calendário voltou para como estava antes.");
+}
 function wrapDetails(el,title){
   if(!el||el.dataset.wrapped)return null;
   const det=document.createElement("details"); det.className="accGroup";
@@ -4228,6 +4328,11 @@ function initV63(){
   const fd=(id,type)=>{const b=$(id);if(b)b.onclick=()=>factorySetDay(type)};
   fd("factoryDayWork","work"); fd("factoryDayOff","off"); fd("factoryDayHoliday","holiday"); fd("factoryDayClear",null);
   const yp=$("yukiuPlanBtn"); if(yp)yp.onclick=toggleYukiuPlan;
+  const fib=$("factoryImport2027Btn"); if(fib)fib.onclick=factoryImportOpen;
+  const fis=$("factoryImportSaveBtn"); if(fis)fis.onclick=factoryImportSave;
+  const fic=$("factoryImportCancelBtn"); if(fic)fic.onclick=()=>{factoryImportState=null;$("factoryImport2027").classList.add("hidden")};
+  const fiu=$("factoryImportUndoBtn"); if(fiu)fiu.onclick=factoryImportUndo;
+  updateFactoryImportUndoBtn();
   // Calculadora: 3 abas recolhíveis (move os campos, ids intactos)
   const calcCard=document.querySelector("#screen-calculadora .card");
   if(calcCard&&!calcCard.dataset.v63){
