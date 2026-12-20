@@ -533,3 +533,11 @@ body.calcOn .result.expanded>div{display:flex}
   .decisionBox.folding{transition:none}
   .decisionBtns button{transition:none}
 }
+
+/* V6.6.1 — período do ciclo escrito onde o mês/total aparece */
+.periodLine{display:block;font-size:12px;color:var(--texto-secundario);font-weight:700;margin-top:2px;text-transform:none}
+.homeHead .periodLine{margin-top:1px}
+.monthNavLabel{display:flex;flex-direction:column;align-items:center;min-width:112px}
+.monthNavLabel #monthLabel{font-weight:800;font-size:13px;text-align:center}
+.monthNavLabel .periodLine{margin-top:0;text-align:center}
+#historyPeriod{margin:2px 0 8px}

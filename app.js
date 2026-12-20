@@ -13,7 +13,7 @@ const val=id=>{
 };
 let mode="hourly";
 let viewDate=new Date();
-viewDate.setDate(1);
+viewDate.setDate(1); // ajustado pro período de hoje logo abaixo (V6.6.1)
 let selectedKey=null;
 // ---------- Funcionários ----------
 // Cada funcionário tem seus próprios dias, meses e configurações.
@@ -50,6 +50,83 @@ const ACTIVE_BASES=employeeBases(activeEmployee);
 const STORAGE=ACTIVE_BASES.days;
 const MONTHLY_STORAGE=ACTIVE_BASES.months;
 const SETTINGS_PREFIX=ACTIVE_BASES.settings;
+// ---------- V6.6.1: início e fechamento do ciclo editáveis ----------
+// Correção dele (2026-12-20), mesmo mecanismo do Recibos 1.34.1:
+// cada pessoa começa e fecha o seu mês num dia diferente — quem é
+// autônomo também. Os dois dias moram em ⚙️ Ajustes e andam LIGADOS
+// (início = dia seguinte ao fechamento: começa 16, fecha 15), porque
+// é isso que garante o ano inteiro sem buraco e sem dobra: cada dia
+// lançado cai em exatamente um período. Padrão sem configuração =
+// o ciclo dele: fecha dia 15 (começa dia 16). Quem vive pelo mês do
+// calendário escolhe isso no botão do cartão (fica gravado "0").
+// A chave do período continua "AAAA-MM" = mês em que o ciclo FECHA,
+// então holerite, bônus, gráficos e navegação seguem a mesma régua
+// sem trocar de formato e sem mover nenhum registro: os dias já
+// lançados ficam onde estão, só o agrupamento dos totais muda.
+// Mês curto: fechamento 31 em fevereiro fecha no último dia do mês
+// e o período seguinte começa no dia seguinte. A configuração é por
+// funcionário (prefixo dele) e viaja no backup/sync como as outras
+// configurações — cada um com o seu ciclo.
+const CYCLE_DEFAULT_CLOSE=15;
+function cycleStartDayForClose(D){return D>=31?1:D+1}
+function cycleCloseDayForStart(S){return S<=1?31:S-1}
+function cycleCloseDayFor(settingsPrefix){
+  try{
+    const raw=localStorage.getItem(settingsPrefix+"cycleCloseDay");
+    if(raw==null)return CYCLE_DEFAULT_CLOSE;
+    if(raw==="0")return null; // mês do calendário, escolha explícita
+    const n=parseInt(raw,10);
+    return (n>=1&&n<=31)?n:CYCLE_DEFAULT_CLOSE;
+  }catch(e){return CYCLE_DEFAULT_CLOSE}
+}
+function cycleCloseDay(){return cycleCloseDayFor(SETTINGS_PREFIX)}
+function cycleStartDay(){
+  const D=cycleCloseDay();
+  return D?cycleStartDayForClose(D):null;
+}
+function cycleLastDay(y,m){return new Date(y,m+1,0).getDate()}
+function cycleClosingDay(y,m,D){return Math.min(D,cycleLastDay(y,m))}
+// Período (início/fim inclusivos, como Date) da chave "AAAA-MM".
+// D omitido = ciclo do funcionário ativo; D null = calendário.
+function periodRange(key,D){
+  const [y,m]=key.split("-").map(Number);
+  if(D===undefined)D=cycleCloseDay();
+  if(!D)return {start:new Date(y,m-1,1),end:new Date(y,m-1,cycleLastDay(y,m-1))};
+  const end=new Date(y,m-1,cycleClosingDay(y,m-1,D));
+  const prev=new Date(y,m-2,1);
+  const start=new Date(prev.getFullYear(),prev.getMonth(),cycleClosingDay(prev.getFullYear(),prev.getMonth(),D)+1);
+  return {start,end};
+}
+function periodDayKeys(key,D){
+  const {start,end}=periodRange(key,D);
+  const keys=[];
+  for(let d=new Date(start);d<=end&&keys.length<62;d.setDate(d.getDate()+1))
+    keys.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`);
+  return keys;
+}
+// Chave do período ("AAAA-MM", mês do fechamento) de um dia lançado.
+function periodKeyOf(dayKey,D){
+  if(D===undefined)D=cycleCloseDay();
+  if(!D)return dayKey.slice(0,7);
+  const [y,m,d]=dayKey.split("-").map(Number);
+  if(d<=cycleClosingDay(y,m-1,D))return dayKey.slice(0,7);
+  const nd=new Date(y,m,1);
+  return `${nd.getFullYear()}-${String(nd.getMonth()+1).padStart(2,"0")}`;
+}
+// "16 nov – 15 dez" no idioma da tela (com ano quando cruza o ano).
+function periodLabel(key,D){
+  const {start,end}=periodRange(key,D);
+  const cross=start.getFullYear()!==end.getFullYear();
+  const fmt=dt=>dt.toLocaleDateString(LOCALES[LANG],{day:"numeric",month:"short",...(cross?{year:"numeric"}:{})}).replace(/\./g,"").replace(" de "," ");
+  return `${fmt(start)} – ${fmt(end)}`;
+}
+// O app abre no período de HOJE (quem fecha dia 15, no dia 20 já está
+// no período que fecha dia 15 do mês que vem) — igual ao Recibos.
+function viewPeriodOf(dayKey){
+  const [y,m]=periodKeyOf(dayKey).split("-").map(Number);
+  viewDate=new Date(y,m-1,1);
+}
+{const n=new Date();viewPeriodOf(`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 // ---------- Idiomas (V5.6) ----------
@@ -64,6 +141,18 @@ const LOCALES={pt:"pt-BR",ja:"ja-JP",en:"en-US",vi:"vi-VN",ne:"ne-NP"};
 const I18N={
 pt:{
 appSubtitle:"Calculadora e controle de jornada",
+cycleTitle:"🗓️ Início e fechamento do seu ciclo",
+cycleDesc:"Cada pessoa começa e fecha o mês num dia diferente — quem é autônomo também. Se o seu ciclo fecha, por exemplo, no dia 15, o seu mês de verdade começa no dia 16 e fecha no dia 15 do mês seguinte — não do dia 1 ao último dia do calendário. Escolha aqui os dois dias: o dia de início e o dia de fechamento. Mexeu num, o outro acompanha sozinho, pra nenhum dia ficar de fora nem entrar duas vezes. Os totais do app (Início, Jornada, Calculadora, Casal e Excel) somam nesse período, e o período aparece escrito na tela onde o total aparece. Se o dia não existir no mês (dia 31 em fevereiro), o ciclo fecha no último dia do mês e o seguinte começa no dia seguinte. Os dias que você já lançou não são apagados nem movidos: só muda o agrupamento dos totais. Os valores de holerite já salvos também não mudam.",
+cycleStartLbl:"🗓️ Dia de início do seu mês (1 a 31)",
+cycleCloseLbl:"🗓️ Dia de fechamento do seu mês (1 a 31)",
+cycleSaveBtn:"Salvar início e fechamento",
+cycleCalendarBtn:"Usar o mês do calendário (dia 1 ao último dia)",
+cycleExample:"Exemplo: começando no dia {start} e fechando no dia {close}, o período de agora vai de {range}. Um dia trabalhado no dia de início já entra no período novo.",
+cycleExampleCalendar:"Mês do calendário: o período de agora vai de {range}.",
+cycleSavedMsg:"Pronto ✔ Seu mês agora começa no dia {start} e fecha no dia {close}. Os totais já somam nesse período ({range}).",
+cycleCalendarMsg:"Pronto ✔ Voltou pro mês do calendário: do dia 1 ao último dia do mês ({range}).",
+cycleInvalidMsg:"Digite dias de 1 a 31 — o início é sempre o dia seguinte ao fechamento (ex.: começa 16, fecha 15).",
+cycleNote:"Vale para o funcionário ativo ({name}): cada pessoa pode ter o seu ciclo. Sem mexer aqui, o padrão é começar dia 16 e fechar dia 15.",
 copyrightLine:"© 2026 Reges Massao da Costa — Todos os direitos reservados",
 employerNameLbl:"🏭 Empresa atual",
 employerNamePh:"Nome da empresa onde você trabalha agora",
@@ -189,7 +278,7 @@ metricGrossMonth:"💴 Bruto mensal",metricNetMonth:"💰 Líquido mensal",metri
 metricOt:"➕ Horas extras",metricNight:"🌙 Horas noturnas",metricDaysWorked:"📅 Dias trabalhados",
 chartGross:"💴 Bruto por mês",chartNet:"💰 Líquido por mês",chartHours:"⏱️ Horas trabalhadas por mês",
 chartOt:"➕ Horas extras por mês",chartNight:"🌙 Horas noturnas por mês",chartDays:"📅 Dias trabalhados por mês",
-dashNote:"Mostrando os últimos 6 meses até <strong>{month}</strong>. As horas e dias vêm do calendário. Bruto e líquido usam o valor salvo em cada mês; no mês selecionado, se ainda não houver histórico salvo, o painel usa o cálculo atual da calculadora. <strong>Toque em um mês em qualquer gráfico</strong> para abrir os dias dele no controle de jornada (entrada, saída e intervalos).",
+dashNote:"Mostrando os últimos 6 meses até <strong>{month}</strong>. As horas e dias vêm dos dias lançados em cada período do ciclo. Bruto e líquido usam o valor salvo em cada mês; no mês selecionado, se ainda não houver histórico salvo, o painel usa o cálculo atual da calculadora. <strong>Toque em um mês em qualquer gráfico</strong> para abrir os dias dele no controle de jornada (entrada, saída e intervalos).",
 coupleTitle:"👥 Funcionários — visão do casal",coupleSubtitle:"Líquido de cada funcionário no mês selecionado e o total dos dois juntos.",
 empActiveSuffix:" (ativo)",empActiveBadge:"ativo",
 coupleCardLine:"bruto {gross} · {days} dia(s) no mês",
@@ -207,7 +296,7 @@ annualTitle:"📆 Resumo anual",annualSubtitle:"Totais do ano por funcionário �
 annGross:"💴 Bruto no ano",annNet:"💰 Líquido no ano",annDays:"📅 Dias trabalhados",annHours:"⏱️ Horas",annOt:"➕ Extras",annYukiu:"🏖️ Yukiu usado",
 annYukiuVal:"{v} dia(s)",
 annCoupleTotal:"💑 Total do casal em {year} (líquido)",annCoupleGross:"Bruto somado: {gross}",
-annNote:"Bruto e líquido somam o valor salvo de cada mês (ou a estimativa das configurações, quando o mês ainda não foi salvo na calculadora). Dias, horas e yukiu vêm dos dias registrados no calendário.",
+annNote:"Bruto e líquido somam o valor salvo de cada período do ciclo de cada funcionário (ou a estimativa das configurações, quando o período ainda não foi salvo na calculadora). Dias e horas somam os 12 períodos que fecham no ano; o yukiu conta o ano do calendário.",
 activeEmployeeLabel:"👤 Funcionário ativo",
 ownerLabel:"📱 Este aparelho é de",
 ownerNone:"— sem dono definido —",
@@ -1213,6 +1302,7 @@ function renderHome(){
   const s=monthStats(monthlyKey());
   const prev=monthStats(monthlyKey(new Date(viewDate.getFullYear(),viewDate.getMonth()-1,1)));
   $("homeMonth").textContent=viewDate.toLocaleDateString(LOCALES[LANG],{month:"long",year:"numeric"});
+  const hp=$("homePeriod"); if(hp)hp.textContent=periodLabel(monthlyKey());
   $("homeNet").textContent=s.displayNet==null?"—":money(s.displayNet);
   $("homeNet").classList.toggle("moneyNeg",s.displayNet!=null&&s.displayNet<0);
   renderHomeSlip(s);
@@ -1415,7 +1505,7 @@ function decisionFixDay(){
   const key=decisionKey||(pendingOpenDay()||{}).key;
   if(!key){renderDecision();return;}
   const {y,m}=parseKey(key);
-  viewDate=new Date(y,m,1);
+  viewPeriodOf(key);
   renderCalendar();
   renderDashboard();
   showScreen("jornada");
@@ -1494,9 +1584,9 @@ function punchOut(){
     rec.lunchOut=rec.breaks.length?rec.breaks[0].out:"";
     rec.lunchIn=rec.breaks.length?rec.breaks[0].in:"";
   }
-  pushUndo(open.key.slice(0,7),open.key);
+  pushUndo(periodKeyOf(open.key),open.key);
   localStorage.setItem(STORAGE+"-"+open.key,JSON.stringify(rec));
-  refreshMonthEstimate(open.key.slice(0,7));
+  refreshMonthEstimate(periodKeyOf(open.key));
   renderCalendar();
   renderDashboard();
   renderHome();
@@ -1508,7 +1598,7 @@ function punchMain(){
   if(dayData(key)){
     // Dia já fechado (ou yukiu): abre no editor pra ajustar.
     const now=new Date();
-    viewDate=new Date(now.getFullYear(),now.getMonth(),1);
+    viewPeriodOf(todayKey());
     renderCalendar();
     renderDashboard();
     showScreen("jornada");
@@ -1524,14 +1614,14 @@ function quickToday(){
   // Já registrado (fechado ou com o ponto em aberto), ou ainda sem
   // horário padrão: abre o dia no editor — nunca sobrescreve.
   if(dayData(key)||rawDay(key)||!std.in||!std.out){
-    viewDate=new Date(now.getFullYear(),now.getMonth(),1);
+    viewPeriodOf(todayKey());
     renderCalendar();
     renderDashboard();
     showScreen("jornada");
     openDay(key);
     return;
   }
-  pushUndo(key.slice(0,7),key);
+  pushUndo(periodKeyOf(key),key);
   localStorage.setItem(STORAGE+"-"+key,JSON.stringify({
     in:std.in,
     out:std.out,
@@ -1540,7 +1630,7 @@ function quickToday(){
     lunchIn:std.breaks.length?std.breaks[0].in:"",
     note:""
   }));
-  refreshMonthEstimate(key.slice(0,7));
+  refreshMonthEstimate(periodKeyOf(key));
   renderCalendar();
   renderDashboard();
   renderHome();
@@ -2344,6 +2434,7 @@ function fmtHoursShort(h){
 }
 function monthLabel(){
   $("monthLabel").textContent=viewDate.toLocaleDateString(LOCALES[LANG],{month:"long",year:"numeric"});
+  const mp=$("monthPeriod"); if(mp)mp.textContent=periodLabel(monthlyKey());
 }
 // Tipo do dia pro quadradinho colorido (V6.5): falta e yukiu são
 // marcação explícita do usuário — nunca inferidos de dia sem registro.
@@ -2470,7 +2561,7 @@ function updateDaySummary(){
   const night=c.night?t("sumNight",{hours:fmtHours(c.night)}):"";
   const nd=c.nightDay?t("sumNightDay"):"";
   const ykText=yk?t("sumYukiu",{label:ykLabel}):"";
-  const dp=c.worked?dayPay(c,dayRateForMonth(selectedKey.slice(0,7),{key:selectedKey,normal:c.normal})):0;
+  const dp=c.worked?dayPay(c,dayRateForMonth(periodKeyOf(selectedKey),{key:selectedKey,normal:c.normal})):0;
   const payText=dp>0?t("sumDayPay",{v:money(dp)}):"";
   const hyText=$("dayHayade")?.value==="1"?t("sumHayade"):"";
   $("daySummary").textContent=c.worked?`${t("sumWorked",{hours:fmtHours(c.hours)})}${br}${extra}${offText}${night}${nd}${ykText}${hyText}${payText}`:t("sumFillInOut");
@@ -2487,7 +2578,7 @@ function saveCurrentDay(){
   if($("dayHayade")?.value==="1")data.hayade=1;
   if($("dayAbsence")?.value==="1")data.absence=1;
   if(!yukiu&&!data.absence&&(!data.in||!data.out)){alert(t("alertInOut"));return}
-  const mk=selectedKey.slice(0,7);
+  const mk=periodKeyOf(selectedKey);
   pushUndo(mk,selectedKey);
   saveData(selectedKey,data);
   // V6.2: o resumo do mês se reescreve sozinho a cada dia salvo.
@@ -2527,12 +2618,15 @@ function copyPreviousDay(){
   alert(t("copyPrevNone"));
 }
 function renderHistory(){
-  const y=viewDate.getFullYear(),m=viewDate.getMonth(),count=new Date(y,m+1,0).getDate();
+  // V6.6.1: histórico e totais somam o PERÍODO do ciclo (ex.: 16 nov –
+  // 15 dez), não o mês do calendário. O calendário acima continua
+  // sendo o mês do calendário, pra tocar e lançar cada dia.
   const h=$("history");h.innerHTML="";
   let total=0,normalTotal=0,overtimeTotal=0,nightTotal=0,nightDays=0,days=0,rows=0,yukiuMonth=0,offTotal=0,offWeighted=0,earnedTotal=0;
   const drate=dayRateForMonth(monthlyKey());
-  for(let d=1;d<=count;d++){
-    const key=keyFor(y,m,d),data=dayData(key);
+  const hp=$("historyPeriod"); if(hp)hp.textContent=periodLabel(monthlyKey());
+  for(const key of periodDayKeys(monthlyKey())){
+    const data=dayData(key);
     if(!data)continue;
     const c=calcDay(data);
     const yk=Number(data.yukiu)||0;
@@ -2542,7 +2636,7 @@ function renderHistory(){
     if(c.worked){days++;total+=c.hours;normalTotal+=c.normal;overtimeTotal+=c.overtime;nightTotal+=c.night;if(c.nightDay)nightDays++;offTotal+=c.off;offWeighted+=c.off*(1+(c.offRate||0)/100);earnedTotal+=dayPay(c,drate);}
     rows++;
     const row=document.createElement("div");row.className="row";
-    const date=document.createElement("div");date.textContent=String(d).padStart(2,"0")+"/"+String(m+1).padStart(2,"0");
+    const date=document.createElement("div");date.textContent=key.slice(8,10)+"/"+key.slice(5,7);
     const times=document.createElement("div");
     const offBadge=typeof data.off==="number"?(data.off===0?t("histOffNormal"):t("histOffPct",{rate:data.off})):"";
     if(c.worked)times.textContent=`${data.in} → ${data.out}${offBadge}${data.hayade?t("histHayade"):""}${yk?t("histYukiu",{label:yk===0.5?t("halfDay"):t("fullDay")}):""}${data.note?" · "+data.note:""}`;
@@ -2604,11 +2698,9 @@ function dayRateForMonth(monthKeyStr,extra){
   if(mode!=="monthly"||r>0)return r;
   const salary=monthBaseSalary(monthKeyStr);
   if(!salary)return 0;
-  const [y,m]=monthKeyStr.split("-").map(Number);
-  const count=new Date(y,m,0).getDate();
   let normal=0,worked=0;
-  for(let d=1;d<=count;d++){
-    const data=dayData(monthKeyStr+"-"+String(d).padStart(2,"0"));
+  for(const dk of periodDayKeys(monthKeyStr)){
+    const data=dayData(dk);
     if(!data)continue;
     const c=calcDay(data);
     if(!c.worked)continue;
@@ -3347,12 +3439,9 @@ function buildXlsxBlob(dayRows,sumRows){
 }
 function exportExcel(){
   const key=monthlyKey();
-  const [y,m]=key.split("-").map(Number);
-  const count=new Date(y,m,0).getDate();
   const rate=dayRateForMonth(key);
   const dayRows=[[t("xlsxColDate"),t("xlsxColIn"),t("xlsxColOut"),t("xlsxColBreaks"),t("xlsxColHours"),t("xlsxColNormal"),t("xlsxColOt"),t("xlsxColNight"),t("xlsxColOff"),t("xlsxColYukiu"),t("xlsxColPay"),t("xlsxColNote")]];
-  for(let d=1;d<=count;d++){
-    const dk=`${key}-${String(d).padStart(2,"0")}`;
+  for(const dk of periodDayKeys(key)){
     const data=dayData(dk);
     if(!data)continue;
     const c=calcDay(data);
@@ -3366,7 +3455,7 @@ function exportExcel(){
   const pctCell=(parte,todo)=>(parte!=null&&todo)?{pct:parte/todo}:"";
   const dedTotal=(s.displayGross!=null&&s.displayNet!=null)?s.displayGross-s.displayNet:null;
   const sumRows=[
-    [t("xlsxMonth"),monthName(key),t("xlsxPctGross")],
+    [t("xlsxMonth"),monthName(key)+" ("+periodLabel(key)+")",t("xlsxPctGross")],
     [t("xlsxSumGross"),s.displayGross!=null?Math.round(s.displayGross):"",pctCell(s.displayGross,s.displayGross)],
     [t("xlsxSumDed"),dedTotal!=null?Math.round(dedTotal):"",pctCell(dedTotal,s.displayGross)],
     [t("xlsxSumNet"),s.displayNet!=null?Math.round(s.displayNet):"",pctCell(s.displayNet,s.displayGross)],
@@ -3445,11 +3534,9 @@ function saveMonthlySnapshot(key,data){
 // Agregados dos dias lançados de um mês (base de todas as estimativas
 // e da comparação holerite × manual).
 function monthDayAgg(bases,key){
-  const [y,m]=key.split("-").map(Number);
-  const count=new Date(y,m,0).getDate();
   let normal=0,overtime=0,night=0,nightDays=0,days=0,offWeighted=0,hours=0;
-  for(let d=1;d<=count;d++){
-    const data=dayDataFor(bases,`${key}-${String(d).padStart(2,"0")}`);
+  for(const dk of periodDayKeys(key,cycleCloseDayFor(bases.settings))){
+    const data=dayDataFor(bases,dk);
     if(!data)continue;
     const c=calcDay(data);
     if(!c.worked)continue;
@@ -3490,19 +3577,39 @@ function displayValues(snap){
 // campos SEPARADOS (estGross/estNet) do snapshot — nunca toca em
 // gross/net de um holerite salvo. É o que faz o resumo do mês se
 // reescrever sozinho a cada dia salvo/apagado (regra dele, 2026-12-09).
-function refreshMonthEstimate(key){
-  key=key||monthlyKey();
-  const snap=monthlySnapshot(key);
-  const agg=monthDayAgg(ACTIVE_BASES,key);
+function refreshEstimateFor(emp,key){
+  const bases=employeeBases(emp);
+  const snap=snapshotFor(bases,key);
+  const agg=monthDayAgg(bases,key);
   const [y,m]=key.split("-").map(Number);
-  const est=estimateFor(activeEmployee,agg,new Date(y,m-1,1),snap?.cfg||null);
+  const est=estimateFor(emp,agg,new Date(y,m-1,1),snap?.cfg||null);
   if(!snap&&!est)return null;
   const next=snap?{...snap}:{estOnly:true};
   if(est&&(agg.days>0||est.fromMonthly)){next.estGross=est.gross;next.estNet=est.net;}
   else{delete next.estGross;delete next.estNet;}
   next.estUpdatedAt=Date.now();
-  saveMonthlySnapshot(key,next);
+  localStorage.setItem(bases.months+"-"+key,JSON.stringify(next));
   return next;
+}
+function refreshMonthEstimate(key){
+  return refreshEstimateFor(activeEmployee,key||monthlyKey());
+}
+// V6.6.1: quando o ciclo muda (ou na primeira abertura com o padrão
+// fecha-dia-15), as estimativas gravadas foram somadas pelo
+// agrupamento antigo — recalcula TODAS a partir dos dias lançados,
+// período a período. Só os campos de estimativa (estGross/estNet)
+// são reescritos: holerite salvo, bônus, cfg e dias ficam intactos.
+function refreshAllEstimatesFor(emp){
+  const bases=employeeBases(emp);
+  const D=cycleCloseDayFor(bases.settings);
+  const keys=new Set();
+  const mPrefix=bases.months+"-", dPrefix=bases.days+"-";
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i); if(!k)continue;
+    if(k.startsWith(mPrefix)&&/^\d{4}-\d{2}$/.test(k.slice(mPrefix.length)))keys.add(k.slice(mPrefix.length));
+    else if(k.startsWith(dPrefix)&&/^\d{4}-\d{2}-\d{2}$/.test(k.slice(dPrefix.length)))keys.add(periodKeyOf(k.slice(dPrefix.length),D));
+  }
+  keys.forEach(key=>refreshEstimateFor(emp,key));
 }
 // ---------- V6.2: Desfazer estilo Excel ----------
 // Antes de cada salvamento que mexe no mês (dia, holerite, bônus,
@@ -3594,7 +3701,7 @@ function applyMonthCfg(){
   // navegar entre meses nunca mistura configurações.
   applyCfg(snap&&snap.cfg?snap.cfg:defaultCfg());
   const note=$("calcMonthNote");
-  if(note)note.textContent=t("calcMonthNote",{month:monthName(key)});
+  if(note)note.textContent=t("calcMonthNote",{month:monthName(key)})+" · "+periodLabel(key);
 }
 let cfgSyncTimer=null;
 function scheduleMonthCfgSync(){
@@ -3650,11 +3757,9 @@ function currentCalculatedValues(){
   return {gross,net:gross-d.total,mandatory:d.mandatory,otherDeductions:d.other,deductions:d.total,bonus,off};
 }
 function monthStats(key){
-  const [y,m]=key.split("-").map(Number);
-  const count=new Date(y,m,0).getDate();
   let hours=0,overtime=0,night=0,nightDays=0,days=0;
-  for(let d=1;d<=count;d++){
-    const data=dayData(`${key}-${String(d).padStart(2,"0")}`);
+  for(const dk of periodDayKeys(key)){
+    const data=dayData(dk);
     if(!data)continue;
     const c=calcDay(data);
     if(!c.worked)continue;
@@ -3734,10 +3839,9 @@ function estimateFor(emp,agg,date,cfg){
 function monthStatsFor(emp,key){
   const bases=employeeBases(emp);
   const [y,m]=key.split("-").map(Number);
-  const count=new Date(y,m,0).getDate();
   let hours=0,normal=0,overtime=0,night=0,nightDays=0,days=0,offWeighted=0;
-  for(let d=1;d<=count;d++){
-    const data=dayDataFor(bases,`${key}-${String(d).padStart(2,"0")}`);
+  for(const dk of periodDayKeys(key,cycleCloseDayFor(bases.settings))){
+    const data=dayDataFor(bases,dk);
     if(!data)continue;
     const c=calcDay(data);
     if(!c.worked)continue;
@@ -3843,7 +3947,7 @@ function renderDashboard(){
     ${renderChart(t("chartOt"),make("overtime","hours"),"hours")}
     ${renderChart(t("chartNight"),make("night","hours"),"hours")}
     ${renderChart(t("chartDays"),make("days","number"),"number")}
-    <div class="dashboardNote">${t("dashNote",{month:monthName(monthlyKey())})}</div>`;
+    <div class="dashboardNote">${t("dashNote",{month:monthName(monthlyKey())})} · ${periodLabel(monthlyKey())}</div>`;
   dash.querySelectorAll("[data-month]").forEach(el=>{
     el.onclick=()=>openMonth(el.dataset.month);
   });
@@ -3861,12 +3965,10 @@ function renderDashboard(){
 // noturno) — o total é a soma dos dayPay, igual ao "Acumulado do
 // mês" da Jornada. Nada de lógica nova de cálculo: só agregação.
 function monthComposition(key){
-  const [y,m]=key.split("-").map(Number);
-  const count=new Date(y,m,0).getDate();
   const rate=dayRateForMonth(key);
   let base=0,overtime=0,off=0,night=0,total=0;
-  for(let d=1;d<=count;d++){
-    const data=dayData(`${key}-${String(d).padStart(2,"0")}`);
+  for(const dk of periodDayKeys(key)){
+    const data=dayData(dk);
     if(!data)continue;
     const c=calcDay(data);
     if(!c.worked)continue;
@@ -4027,7 +4129,7 @@ function renderCouple(){
     </div>
     ${renderPairChart(t("chartGross"),labels,series("displayGross"),"money","pairGross")}
     ${renderPairChart(t("chartNet"),labels,series("displayNet"),"money","pairNet")}
-    <div class="dashboardNote">${t("coupleNote",{month:monthName(monthlyKey())})}</div>
+    <div class="dashboardNote">${t("coupleNote",{month:monthName(monthlyKey())})} · ${periodLabel(monthlyKey())}</div>
     <h4 class="empManageTitle">${t("manageTitle")}</h4>
     ${manage}`;
   box.querySelectorAll("[data-chart]").forEach(el=>{
@@ -4240,12 +4342,75 @@ $("psAddEarn").onclick=()=>{$("psEarnLines").appendChild(psLineRow({label:"",amo
 $("psAddDed").onclick=()=>{$("psDedLines").appendChild(psLineRow({label:"",amount:"",term:""},"ded"));updatePsCheck()};
 $("raioxBtn").onclick=openRaiox;
 $("raioxClose").onclick=()=>$("raioxPanel").classList.add("hidden");
+
+// ---------- V6.6.1: cartão do ciclo em ⚙️ Ajustes ----------
+function renderCycleCard(source){
+  const startEl=$("cycleStartDay"), closeEl=$("cycleCloseDay"), ex=$("cycleExample");
+  if(!startEl||!closeEl)return;
+  // Campo que a pessoa mexeu manda; o outro acompanha na hora.
+  if(source==="start"){
+    const sv=parseInt(startEl.value,10);
+    if(sv>=1&&sv<=31)closeEl.value=cycleCloseDayForStart(sv);
+    else if(!String(startEl.value).trim())closeEl.value="";
+  }else if(source==="close"){
+    const cv=parseInt(closeEl.value,10);
+    if(cv>=1&&cv<=31)startEl.value=cycleStartDayForClose(cv);
+    else if(!String(closeEl.value).trim())startEl.value="";
+  }
+  if(!ex)return;
+  const v=parseInt(closeEl.value,10);
+  if(!(v>=1&&v<=31)){
+    ex.textContent=t("cycleExampleCalendar",{range:periodLabel(periodKeyOf(todayKey(),null),null)});
+    return;
+  }
+  ex.textContent=t("cycleExample",{start:cycleStartDayForClose(v),close:v,range:periodLabel(periodKeyOf(todayKey(),v),v)});
+}
+function fillCycleCard(){
+  const startEl=$("cycleStartDay"), closeEl=$("cycleCloseDay");
+  if(!startEl||!closeEl)return;
+  const D=cycleCloseDay();
+  closeEl.value=D||"";
+  startEl.value=D?cycleStartDayForClose(D):"";
+  const note=$("cycleNote");
+  if(note)note.textContent=t("cycleNote",{name:activeEmployee.name});
+  renderCycleCard();
+}
+function applyCycleChoice(D){
+  // D = dia de fechamento (1–31) ou null = mês do calendário.
+  try{
+    localStorage.setItem(SETTINGS_PREFIX+"cycleCloseDay",D?String(D):"0");
+    localStorage.setItem(SETTINGS_PREFIX+"cycleStartDay",D?String(cycleStartDayForClose(D)):"1");
+  }catch(e){}
+  refreshAllEstimatesFor(activeEmployee);
+  viewPeriodOf(todayKey());
+  fillCycleCard();
+  applyMonthCfg();renderCalendar();renderDashboard();renderHome();
+  alert(D?t("cycleSavedMsg",{start:cycleStartDayForClose(D),close:D,range:periodLabel(monthlyKey())})
+         :t("cycleCalendarMsg",{range:periodLabel(monthlyKey())}));
+}
+function saveCycleFromCard(){
+  const rawClose=String($("cycleCloseDay")?.value||"").trim();
+  const rawStart=String($("cycleStartDay")?.value||"").trim();
+  if(!rawClose&&!rawStart){applyCycleChoice(null);return}
+  const v=parseInt(rawClose,10), sv=parseInt(rawStart,10);
+  const closeOk=v>=1&&v<=31&&String(v)===rawClose.replace(/^0+/,"");
+  const startOk=sv>=1&&sv<=31&&String(sv)===rawStart.replace(/^0+/,"");
+  if((rawClose&&!closeOk)||(rawStart&&!startOk)||(closeOk&&startOk&&cycleCloseDayForStart(sv)!==v)){
+    alert(t("cycleInvalidMsg"));return;
+  }
+  applyCycleChoice(closeOk?v:cycleCloseDayForStart(sv));
+}
 // ---------- V6.2: ligações dos recursos novos ----------
 document.querySelectorAll(".undoBtn").forEach(b=>b.onclick=undoLast);
 $("copyPrevDay")?.addEventListener("click",copyPreviousDay);
 $("dayHayade")?.addEventListener("change",updateDaySummary);
 $("dayAbsence")?.addEventListener("change",updateDaySummary);
 $("xlsxBtn")?.addEventListener("click",exportExcel);
+$("cycleStartDay")?.addEventListener("input",()=>renderCycleCard("start"));
+$("cycleCloseDay")?.addEventListener("input",()=>renderCycleCard("close"));
+$("cycleSaveBtn")?.addEventListener("click",saveCycleFromCard);
+$("cycleCalendarBtn")?.addEventListener("click",()=>applyCycleChoice(null));
+fillCycleCard();
 $("bonusBtn")?.addEventListener("click",()=>{$("bonusPanel").classList.remove("hidden");$("bonusPanel").scrollIntoView({behavior:"smooth",block:"nearest"})});
 $("bonusCancel")?.addEventListener("click",()=>$("bonusPanel").classList.add("hidden"));
 $("bonusSave")?.addEventListener("click",saveBonus);
@@ -4271,9 +4436,9 @@ $("deleteDay").onclick=()=>{
     const pd=parseKey(selectedKey);
     const dateLabel=new Date(pd.y,pd.m,pd.d).toLocaleDateString(LOCALES[LANG],{day:"2-digit",month:"2-digit",year:"numeric"});
     if(!confirm(t("confirmDeleteDay",{date:dateLabel})))return;
-    pushUndo(selectedKey.slice(0,7),selectedKey);
+    pushUndo(periodKeyOf(selectedKey),selectedKey);
     deleteData(selectedKey);
-    refreshMonthEstimate(selectedKey.slice(0,7));
+    refreshMonthEstimate(periodKeyOf(selectedKey));
     renderCalendar();renderDashboard();renderHome();openDay(selectedKey);
   }
 };
@@ -4637,6 +4802,19 @@ function initV63(){
   renderMiniCal();
 }
 
+// V6.6.1, primeira abertura: funcionário sem ciclo gravado ganha o
+// padrão (começa 16, fecha 15) gravado e as estimativas recalculadas
+// pelo novo agrupamento — uma vez só. Nada é apagado nem movido.
+employees.forEach(emp=>{
+  const p=employeeBases(emp).settings;
+  if(localStorage.getItem(p+"cycleCloseDay")==null){
+    try{
+      localStorage.setItem(p+"cycleCloseDay",String(CYCLE_DEFAULT_CLOSE));
+      localStorage.setItem(p+"cycleStartDay",String(cycleStartDayForClose(CYCLE_DEFAULT_CLOSE)));
+    }catch(e){}
+    refreshAllEstimatesFor(emp);
+  }
+});
 initV63();
 // V6.2: atalho do ícone (manifest) pode pedir uma tela na URL
 // (?screen=jornada) — ele vence a última tela lembrada.
