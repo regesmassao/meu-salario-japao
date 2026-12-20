@@ -44,7 +44,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
 
 <main>
 <section class="screen active" data-screen="inicio" id="screen-inicio">
-  <div class="homeHead"><span id="homeMonth"></span></div>
+  <div class="homeHead"><span id="homeMonth"></span><span id="homePeriod" class="periodLine"></span></div>
   <div class="heroNet">
     <span data-i18n="homeNetMonth">Líquido do mês</span>
     <strong id="homeNet">—</strong>
@@ -265,7 +265,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
     </div>
     <div class="monthNav">
       <button id="prevMonth" class="smallBtn" data-i18n-aria="prevMonth" aria-label="Mês anterior">‹</button>
-      <span id="monthLabel"></span>
+      <span class="monthNavLabel"><span id="monthLabel"></span><span id="monthPeriod" class="periodLine"></span></span>
       <button id="nextMonth" class="smallBtn" data-i18n-aria="nextMonth" aria-label="Próximo mês">›</button>
     </div>
   </div>
@@ -363,6 +363,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
     <h3 data-i18n="historyTitle">📋 Histórico do mês</h3>
     <span id="monthTotals"></span>
   </div>
+  <p id="historyPeriod" class="periodLine"></p>
   <div class="actions">
     <button id="xlsxBtn" class="psBtn2" type="button" data-i18n="xlsxBtn">📊 Exportar Excel (.xlsx)</button>
     <button id="undoBtnJornada" class="psBtn2 undoBtn" type="button" data-i18n="undoBtn">↩️ Desfazer última alteração</button>
@@ -408,6 +409,25 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
   <label class="employeeLabel"><span data-i18n="employerNameLbl">🏭 Empresa atual</span>
     <input id="employerName" type="text" data-i18n-ph="employerNamePh" placeholder="Nome da empresa onde você trabalha agora">
   </label>
+</section>
+
+<section class="card" id="cycleCard">
+  <div class="sectionHead">
+    <div>
+      <h2 data-i18n="cycleTitle">🗓️ Início e fechamento do seu ciclo</h2>
+      <p data-i18n="cycleDesc">Cada pessoa começa e fecha o mês num dia diferente — quem é autônomo também. Se o seu ciclo fecha, por exemplo, no dia 15, o seu mês de verdade começa no dia 16 e fecha no dia 15 do mês seguinte — não do dia 1 ao último dia do calendário. Escolha aqui os dois dias: o dia de início e o dia de fechamento. Mexeu num, o outro acompanha sozinho, pra nenhum dia ficar de fora nem entrar duas vezes. Os totais do app (Início, Jornada, Calculadora, Casal e Excel) somam nesse período, e o período aparece escrito na tela onde o total aparece. Se o dia não existir no mês (dia 31 em fevereiro), o ciclo fecha no último dia do mês e o seguinte começa no dia seguinte. Os dias que você já lançou não são apagados nem movidos: só muda o agrupamento dos totais. Os valores de holerite já salvos também não mudam.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <label><span data-i18n="cycleStartLbl">🗓️ Dia de início do seu mês (1 a 31)</span><input id="cycleStartDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="Ex.: 16"></label>
+    <label><span data-i18n="cycleCloseLbl">🗓️ Dia de fechamento do seu mês (1 a 31)</span><input id="cycleCloseDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="Ex.: 15"></label>
+  </div>
+  <p class="yukiuNote" id="cycleExample"></p>
+  <div class="actions">
+    <button id="cycleSaveBtn" class="primary" type="button" data-i18n="cycleSaveBtn">Salvar início e fechamento</button>
+    <button id="cycleCalendarBtn" class="psBtn2" type="button" data-i18n="cycleCalendarBtn">Usar o mês do calendário (dia 1 ao último dia)</button>
+  </div>
+  <p class="yukiuNote" id="cycleNote"></p>
 </section>
 
 <section class="card">
@@ -487,7 +507,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
 <footer class="salroFooter">
   <img src="icon-192.png" alt="" width="54" height="54">
   <p class="footerPhrase">Valorizando cada momento.</p>
-  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.6</p>
+  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.6.1</p>
   <p class="footerCopy"><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></p>
 </footer>
 </section>
