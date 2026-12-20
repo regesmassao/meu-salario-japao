@@ -111,6 +111,7 @@ closeEditor:"Fechar",
 navHome:"Início",navCalc:"Calculadora",navWork:"Jornada",navCouple:"Casal",navSettings:"Ajustes",
 homeNetMonth:"Líquido do mês",
 punchTitle:"⏰ Ponto de hoje",
+punchThumbHint:"👇 O botão do ponto fica fixo embaixo, perto do polegar.",
 punchStdBtn:"Lançar o dia pelo horário padrão",
 metricGross:"💴 Bruto",metricDays:"📅 Dias trabalhados",metricHours:"⏱️ Horas",metricOvertime:"➕ Extras",
 yukiuTitle:"🏖️ Yukiu",yukiuLeftWord:"restam",
@@ -130,6 +131,10 @@ punchClosedBtn:"✏️ Hoje fechado — tocar pra editar",
 punchClosedStatus:"✔️ {in} → {out} · {hours} trabalhadas{ot}.",
 punchClosedOt:" · {hours} de hora extra",
 punchIdleStatus:"Toque ao chegar: a entrada fica gravada com a hora do relógio e os intervalos do padrão entram automaticamente.",
+decisionQuestion:"O dia {date} ficou sem saída (entrada às {time}). Quer corrigir esse dia?",
+decisionFix:"✏️ Corrigir esse dia",
+decisionLater:"Deixar pra depois",
+decisionNote:"Corrigir abre o dia no editor, pra você pôr a saída certa. Nada é apagado e nenhum horário é inventado.",
 calcTitle:"💴 Calculadora salarial",
 modeHourly:"💴 Por hora",modeMonthly:"👔 Mensal / Seishain",
 hourlyRate:"Valor por hora (¥)",monthlySalary:"Salário mensal (¥)",baseHours:"Horas-base / mês",
@@ -266,8 +271,9 @@ compareBtn:"⚖️ Comparar holerite × meus dias",compareTitle:"⚖️ Holerite
 psEditBtn:"✏️ Editar leitura salva",
 estBoxTitle:"📊 Estimativas a partir deste holerite",estShakaiMonth:"Seguros sociais (saúde + pensão + desemprego), por mês",estShakaiYear:"Seguros sociais, por ano",estJuminzeiYear:"Imposto de residência (juminzei), por ano",estTag:"ESTIMATIVA",estNote:"ESTIMATIVA: são projeções feitas a partir deste holerite. Os valores podem mudar quando a cobrança oficial chegar.",
 hayadeLabel:"🚶 Hayade (saída antecipada)",hayadeNo:"Não",hayadeYes:"Sim — saí mais cedo",histHayade:" · 🚶 hayade",sumHayade:" · 🚶 hayade",
+slipTapHint:"Toque numa linha para ver o detalhe",slipGrossDetail:"Bruto é o salário inteiro, antes dos descontos. É dele que saem todas as porcentagens desta folha.",slipNetDetail:"Líquido é o que cai na conta, depois dos descontos. É o número grande no topo da tela.",slipDedDetail:"Desconto é a parte do bruto que não cai na conta. A porcentagem mostra quanto do bruto ele representa.",slipEstNote:"ESTIMATIVA pelos dias lançados — pode mudar quando o holerite chegar. O papel da empresa é sempre a verdade.",slipEmpty:"Ainda sem valores neste mês. Lance os dias na aba Jornada ou leia o holerite na aba Calculadora.",calcWinGross:"💴 Bruto",calcWinOvertime:"➕ Horas extras",calcWinNight:"🌙 Adicional noturno",calcWinDeductions:"🧾 Descontos",calcWinHint:"Toque numa janelinha para editar só ela. O resultado fica fixo embaixo, perto do polegar.",calcResultHint:"Resultado — toque para ver todas as linhas",dayAbsenceLabel:"🚫 Falta neste dia",absenceNo:"Não",absenceYes:"Sim — faltei",punchAbsenceBtn:"✏️ Hoje é falta — tocar pra ver",punchAbsenceStatus:"Falta lançada hoje. Toque no botão para ver ou corrigir o dia.",editorAbsenceSummary:"🚫 Falta neste dia — sem horas trabalhadas.",histAbsence:"🚫 falta",legendWork:"Trabalho",legendOff:"Folga",legendYukiu:"Yukiu",legendAbsence:"Falta",legendOffWorked:"Folga trabalhada",coupleHousePct:"{pct} do total da casa",
 copyPrevBtn:"📋 Copiar dia anterior",copyPrevNone:"Não encontrei nenhum dia anterior lançado para copiar.",
-xlsxBtn:"📊 Exportar Excel (.xlsx)",xlsxSheetDays:"Dias",xlsxSheetSummary:"Resumo",xlsxColDate:"Data",xlsxColIn:"Entrada",xlsxColOut:"Saída",xlsxColBreaks:"Intervalos",xlsxColHours:"Horas",xlsxColNormal:"Normais",xlsxColOt:"Extras",xlsxColNight:"Noturnas",xlsxColOff:"Folga %",xlsxColYukiu:"Yukiu",xlsxColPay:"Valor do dia (¥)",xlsxColNote:"Observação",xlsxSumGross:"Bruto (¥)",xlsxSumNet:"Líquido (¥)",xlsxSumEstGross:"Bruto estimado pelos dias (¥)",xlsxSumEstNet:"Líquido estimado pelos dias (¥)",xlsxSumBonus:"Bônus lançado (¥)",xlsxSumDays:"Dias trabalhados",xlsxSumHours:"Horas no mês",xlsxMonth:"Mês"
+xlsxBtn:"📊 Exportar Excel (.xlsx)",xlsxSheetDays:"Dias",xlsxSheetSummary:"Resumo",xlsxColDate:"Data",xlsxColIn:"Entrada",xlsxColOut:"Saída",xlsxColBreaks:"Intervalos",xlsxColHours:"Horas",xlsxColNormal:"Normais",xlsxColOt:"Extras",xlsxColNight:"Noturnas",xlsxColOff:"Folga %",xlsxColYukiu:"Yukiu",xlsxColPay:"Valor do dia (¥)",xlsxColNote:"Observação",xlsxSumGross:"Bruto (¥)",xlsxSumNet:"Líquido (¥)",xlsxSumEstGross:"Bruto estimado pelos dias (¥)",xlsxSumEstNet:"Líquido estimado pelos dias (¥)",xlsxSumBonus:"Bônus lançado (¥)",xlsxSumDays:"Dias trabalhados",xlsxSumHours:"Horas no mês",xlsxMonth:"Mês",pctOfGross:"{pct} do bruto",xlsxPctGross:"% do bruto",xlsxSumDed:"Descontos (¥)"
 },
 ja:{
 appSubtitle:"給与計算と勤務管理",
@@ -318,6 +324,7 @@ closeEditor:"閉じる",
 navHome:"ホーム",navCalc:"給与計算",navWork:"勤務",navCouple:"カップル",navSettings:"設定",
 homeNetMonth:"今月の手取り",
 punchTitle:"⏰ 今日の打刻",
+punchThumbHint:"👇 打刻ボタンは下に固定されています。親指の近くです。",
 punchStdBtn:"標準スケジュールで今日を入力",
 metricGross:"💴 総支給",metricDays:"📅 出勤日数",metricHours:"⏱️ 時間",metricOvertime:"➕ 残業",
 yukiuTitle:"🏖️ 有給",yukiuLeftWord:"残り",
@@ -331,6 +338,7 @@ punchOutBtn:"🔴 退勤を記録 · 現在 {time}",
 punchInBtn:"🟢 出勤を記録 · 現在 {time}",
 punchOpenToday:"🟢 {time} に出勤を記録しました — 勤務中です。標準の休憩は退勤を押したときに自動で入ります。",
 punchOpenYesterday:"🟢 昨日の {time} の出勤がまだ開いています — 退勤を押してその日を閉じてください。",
+decisionQuestion:"{date} は退勤が未記録です（出勤 {time}）。この日を直しますか？",decisionFix:"✏️ この日を直す",decisionLater:"あとで",decisionNote:"直すを押すとその日の編集が開きます。データは消えず、時刻が勝手に入ることもありません。",
 punchYukiuBtn:"✏️ 今日は有給 — タップして表示",
 punchYukiuStatus:"今日は有給 {days} 日が入力済みです。",
 punchClosedBtn:"✏️ 今日は確定済み — タップして編集",
@@ -472,8 +480,9 @@ compareBtn:"⚖️ 明細と記録を比べる",compareTitle:"⚖️ 給与明�
 psEditBtn:"✏️ 保存した読み取りを編集",
 estBoxTitle:"📊 この明細からの見積もり",estShakaiMonth:"社会保険（健康・年金・雇用）、月額",estShakaiYear:"社会保険、年額",estJuminzeiYear:"住民税、年額",estTag:"見積もり",estNote:"見積もり：この明細からの推定です。正式な請求が届くと金額が変わることがあります。",
 hayadeLabel:"🚶 早帰り（ハヤデ）",hayadeNo:"いいえ",hayadeYes:"はい — 早く帰りました",histHayade:" · 🚶 早帰り",sumHayade:" · 🚶 早帰り",
+slipTapHint:"行をタップすると詳細が見られます",slipGrossDetail:"総支給は控除前の給与全体です。このシートの割合はすべて総支給に対するものです。",slipNetDetail:"手取りは控除後に口座に入る金額です。画面上部の大きな数字です。",slipDedDetail:"控除は総支給のうち口座に入らない分です。割合は総支給に占める分を示します。",slipEstNote:"勤務日の記録からの推定です — 明細が届くと変わることがあります。会社の明細が常に正しい値です。",slipEmpty:"今月の金額はまだありません。勤務タブで日を記録するか、計算タブで明細を読み取ってください。",calcWinGross:"💴 総支給",calcWinOvertime:"➕ 残業",calcWinNight:"🌙 深夜手当",calcWinDeductions:"🧾 控除",calcWinHint:"窓をタップして、その部分だけ編集できます。結果は下に固定表示されます。",calcResultHint:"結果 — タップして全行を見る",dayAbsenceLabel:"🚫 この日の欠勤",absenceNo:"いいえ",absenceYes:"はい — 欠勤しました",punchAbsenceBtn:"✏️ 今日は欠勤 — タップして見る",punchAbsenceStatus:"今日は欠勤が記録されています。ボタンをタップして確認・修正できます。",editorAbsenceSummary:"🚫 この日は欠勤 — 勤務時間はありません。",histAbsence:"🚫 欠勤",legendWork:"仕事",legendOff:"休み",legendYukiu:"有給",legendAbsence:"欠勤",legendOffWorked:"休日出勤",coupleHousePct:"家の合計の{pct}",
 copyPrevBtn:"📋 前の日をコピー",copyPrevNone:"コピーできる過去の勤務記録が見つかりませんでした。",
-xlsxBtn:"📊 Excel (.xlsx) を書き出す",xlsxSheetDays:"日別",xlsxSheetSummary:"概要",xlsxColDate:"日付",xlsxColIn:"出勤",xlsxColOut:"退勤",xlsxColBreaks:"休憩",xlsxColHours:"時間",xlsxColNormal:"通常",xlsxColOt:"残業",xlsxColNight:"深夜",xlsxColOff:"休日出勤 %",xlsxColYukiu:"有給",xlsxColPay:"その日の金額 (¥)",xlsxColNote:"メモ",xlsxSumGross:"総支給 (¥)",xlsxSumNet:"手取り (¥)",xlsxSumEstGross:"記録からの総支給見積もり (¥)",xlsxSumEstNet:"記録からの手取り見積もり (¥)",xlsxSumBonus:"入力したボーナス (¥)",xlsxSumDays:"勤務日数",xlsxSumHours:"月の総時間",xlsxMonth:"月"
+xlsxBtn:"📊 Excel (.xlsx) を書き出す",xlsxSheetDays:"日別",xlsxSheetSummary:"概要",xlsxColDate:"日付",xlsxColIn:"出勤",xlsxColOut:"退勤",xlsxColBreaks:"休憩",xlsxColHours:"時間",xlsxColNormal:"通常",xlsxColOt:"残業",xlsxColNight:"深夜",xlsxColOff:"休日出勤 %",xlsxColYukiu:"有給",xlsxColPay:"その日の金額 (¥)",xlsxColNote:"メモ",xlsxSumGross:"総支給 (¥)",xlsxSumNet:"手取り (¥)",xlsxSumEstGross:"記録からの総支給見積もり (¥)",xlsxSumEstNet:"記録からの手取り見積もり (¥)",xlsxSumBonus:"入力したボーナス (¥)",xlsxSumDays:"勤務日数",xlsxSumHours:"月の総時間",xlsxMonth:"月",pctOfGross:"総支給の{pct}",xlsxPctGross:"総支給に対する%",xlsxSumDed:"控除 (¥)"
 },
 en:{
 appSubtitle:"Salary calculator & work log",
@@ -524,6 +533,7 @@ closeEditor:"Close",
 navHome:"Home",navCalc:"Calculator",navWork:"Work log",navCouple:"Couple",navSettings:"Settings",
 homeNetMonth:"Net pay this month",
 punchTitle:"⏰ Today's time clock",
+punchThumbHint:"👇 The clock button stays fixed at the bottom, near your thumb.",
 punchStdBtn:"Fill today from the standard schedule",
 metricGross:"💴 Gross",metricDays:"📅 Days worked",metricHours:"⏱️ Hours",metricOvertime:"➕ Overtime",
 yukiuTitle:"🏖️ Yukiu (paid leave)",yukiuLeftWord:"left",
@@ -537,6 +547,7 @@ punchOutBtn:"🔴 Clock out · now {time}",
 punchInBtn:"🟢 Clock in · now {time}",
 punchOpenToday:"🟢 Clocked in at {time} — you are working. The standard breaks are added automatically when you clock out.",
 punchOpenYesterday:"🟢 Yesterday's clock-in at {time} is still open — clock out to close that day.",
+decisionQuestion:"The day {date} has no clock-out (clocked in at {time}). Fix that day?",decisionFix:"✏️ Fix that day",decisionLater:"Later",decisionNote:"Fix opens that day in the editor so you can enter the right clock-out. Nothing is deleted and no time is invented.",
 punchYukiuBtn:"✏️ Today is yukiu — tap to view",
 punchYukiuStatus:"Yukiu of {days} day(s) already recorded today.",
 punchClosedBtn:"✏️ Today is closed — tap to edit",
@@ -679,8 +690,9 @@ compareBtn:"⚖️ Compare payslip × my days",compareTitle:"⚖️ Payslip × m
 psEditBtn:"✏️ Edit saved reading",
 estBoxTitle:"📊 Estimates from this payslip",estShakaiMonth:"Social insurance (health + pension + employment), per month",estShakaiYear:"Social insurance, per year",estJuminzeiYear:"Resident tax (juminzei), per year",estTag:"ESTIMATE",estNote:"ESTIMATE: projections made from this payslip. Amounts may change when the official bill arrives.",
 hayadeLabel:"🚶 Hayade (leaving early)",hayadeNo:"No",hayadeYes:"Yes — I left early",histHayade:" · 🚶 hayade",sumHayade:" · 🚶 hayade",
+slipTapHint:"Tap a line to see its detail",slipGrossDetail:"Gross is the whole salary, before deductions. Every percentage on this sheet comes from it.",slipNetDetail:"Net is what lands in your account, after deductions. It is the big number at the top.",slipDedDetail:"A deduction is the part of the gross that does not land in your account. The percentage shows how much of the gross it is.",slipEstNote:"ESTIMATE from the days you recorded — it can change when the payslip arrives. The company's paper is always the truth.",slipEmpty:"No amounts this month yet. Record days in the Work tab or read the payslip in the Calculator tab.",calcWinGross:"💴 Gross",calcWinOvertime:"➕ Overtime",calcWinNight:"🌙 Night allowance",calcWinDeductions:"🧾 Deductions",calcWinHint:"Tap a window to edit only that part. The result stays fixed at the bottom, near your thumb.",calcResultHint:"Result — tap to see every line",dayAbsenceLabel:"🚫 Absence on this day",absenceNo:"No",absenceYes:"Yes — I was absent",punchAbsenceBtn:"✏️ Today is an absence — tap to view",punchAbsenceStatus:"Absence recorded today. Tap the button to view or fix the day.",editorAbsenceSummary:"🚫 Absence on this day — no hours worked.",histAbsence:"🚫 absence",legendWork:"Work",legendOff:"Day off",legendYukiu:"Yukiu",legendAbsence:"Absence",legendOffWorked:"Worked day off",coupleHousePct:"{pct} of the house total",
 copyPrevBtn:"📋 Copy previous day",copyPrevNone:"No earlier logged day found to copy.",
-xlsxBtn:"📊 Export Excel (.xlsx)",xlsxSheetDays:"Days",xlsxSheetSummary:"Summary",xlsxColDate:"Date",xlsxColIn:"In",xlsxColOut:"Out",xlsxColBreaks:"Breaks",xlsxColHours:"Hours",xlsxColNormal:"Normal",xlsxColOt:"Overtime",xlsxColNight:"Night",xlsxColOff:"Day-off %",xlsxColYukiu:"Yukiu",xlsxColPay:"Day pay (¥)",xlsxColNote:"Note",xlsxSumGross:"Gross (¥)",xlsxSumNet:"Net (¥)",xlsxSumEstGross:"Estimated gross from days (¥)",xlsxSumEstNet:"Estimated net from days (¥)",xlsxSumBonus:"Bonus added (¥)",xlsxSumDays:"Days worked",xlsxSumHours:"Hours in month",xlsxMonth:"Month"
+xlsxBtn:"📊 Export Excel (.xlsx)",xlsxSheetDays:"Days",xlsxSheetSummary:"Summary",xlsxColDate:"Date",xlsxColIn:"In",xlsxColOut:"Out",xlsxColBreaks:"Breaks",xlsxColHours:"Hours",xlsxColNormal:"Normal",xlsxColOt:"Overtime",xlsxColNight:"Night",xlsxColOff:"Day-off %",xlsxColYukiu:"Yukiu",xlsxColPay:"Day pay (¥)",xlsxColNote:"Note",xlsxSumGross:"Gross (¥)",xlsxSumNet:"Net (¥)",xlsxSumEstGross:"Estimated gross from days (¥)",xlsxSumEstNet:"Estimated net from days (¥)",xlsxSumBonus:"Bonus added (¥)",xlsxSumDays:"Days worked",xlsxSumHours:"Hours in month",xlsxMonth:"Month",pctOfGross:"{pct} of gross",xlsxPctGross:"% of gross",xlsxSumDed:"Deductions (¥)"
 },
 vi:{
 appSubtitle:"Tính lương & quản lý giờ làm",
@@ -731,6 +743,7 @@ closeEditor:"Đóng",
 navHome:"Trang chủ",navCalc:"Tính lương",navWork:"Giờ làm",navCouple:"Cặp đôi",navSettings:"Cài đặt",
 homeNetMonth:"Lương thực nhận tháng này",
 punchTitle:"⏰ Chấm công hôm nay",
+punchThumbHint:"👇 Nút chấm công cố định ở dưới, gần ngón tay cái.",
 punchStdBtn:"Nhập hôm nay theo giờ chuẩn",
 metricGross:"💴 Tổng lương",metricDays:"📅 Ngày đã làm",metricHours:"⏱️ Giờ",metricOvertime:"➕ Tăng ca",
 yukiuTitle:"🏖️ Yukiu (nghỉ có lương)",yukiuLeftWord:"còn lại",
@@ -744,6 +757,7 @@ punchOutBtn:"🔴 Ghi giờ ra · bây giờ {time}",
 punchInBtn:"🟢 Ghi giờ vào · bây giờ {time}",
 punchOpenToday:"🟢 Đã ghi giờ vào lúc {time} — bạn đang làm việc. Các giờ nghỉ chuẩn sẽ tự động được cộng khi bạn ghi giờ ra.",
 punchOpenYesterday:"🟢 Giờ vào của hôm qua lúc {time} vẫn đang mở — hãy ghi giờ ra để đóng ngày đó.",
+decisionQuestion:"Ngày {date} chưa có giờ ra (giờ vào {time}). Sửa ngày đó không?",decisionFix:"✏️ Sửa ngày đó",decisionLater:"Để sau",decisionNote:"Sửa sẽ mở ngày đó để chỉnh giờ ra đúng. Không có gì bị xóa và không giờ nào bị bịa ra.",
 punchYukiuBtn:"✏️ Hôm nay là yukiu — chạm để xem",
 punchYukiuStatus:"Hôm nay đã nhập yukiu {days} ngày.",
 punchClosedBtn:"✏️ Hôm nay đã đóng — chạm để sửa",
@@ -873,8 +887,9 @@ compareBtn:"⚖️ So bảng lương × ngày đã ghi",compareTitle:"⚖️ B�
 psEditBtn:"✏️ Sửa bản đọc đã lưu",
 estBoxTitle:"📊 Ước tính từ bảng lương này",estShakaiMonth:"Bảo hiểm xã hội (y tế + hưu trí + thất nghiệp), mỗi tháng",estShakaiYear:"Bảo hiểm xã hội, mỗi năm",estJuminzeiYear:"Thuế cư trú (juminzei), mỗi năm",estTag:"ƯỚC TÍNH",estNote:"ƯỚC TÍNH: dự đoán từ bảng lương này. Số tiền có thể thay đổi khi có hóa đơn chính thức.",
 hayadeLabel:"🚶 Hayade (về sớm)",hayadeNo:"Không",hayadeYes:"Có — tôi về sớm",histHayade:" · 🚶 hayade",sumHayade:" · 🚶 hayade",
+slipTapHint:"Chạm vào một dòng để xem chi tiết",slipGrossDetail:"Lương gộp là toàn bộ lương, trước khấu trừ. Mọi tỷ lệ trên tờ này đều tính từ đó.",slipNetDetail:"Thực nhận là số tiền vào tài khoản, sau khấu trừ. Đó là con số lớn ở trên cùng.",slipDedDetail:"Khấu trừ là phần lương gộp không vào tài khoản. Tỷ lệ cho thấy nó chiếm bao nhiêu phần lương gộp.",slipEstNote:"ƯỚC TÍNH từ các ngày đã ghi — có thể thay đổi khi bảng lương đến. Giấy của công ty luôn là sự thật.",slipEmpty:"Tháng này chưa có số tiền. Ghi các ngày ở tab Lịch làm hoặc đọc bảng lương ở tab Máy tính.",calcWinGross:"💴 Lương gộp",calcWinOvertime:"➕ Tăng ca",calcWinNight:"🌙 Phụ cấp đêm",calcWinDeductions:"🧾 Khấu trừ",calcWinHint:"Chạm vào một ô để sửa riêng phần đó. Kết quả cố định ở dưới, gần ngón cái.",calcResultHint:"Kết quả — chạm để xem mọi dòng",dayAbsenceLabel:"🚫 Nghỉ không phép ngày này",absenceNo:"Không",absenceYes:"Có — tôi đã nghỉ",punchAbsenceBtn:"✏️ Hôm nay nghỉ — chạm để xem",punchAbsenceStatus:"Hôm nay đã ghi nghỉ. Chạm nút để xem hoặc sửa ngày.",editorAbsenceSummary:"🚫 Ngày này nghỉ — không có giờ làm.",histAbsence:"🚫 nghỉ",legendWork:"Đi làm",legendOff:"Ngày nghỉ",legendYukiu:"Yukiu",legendAbsence:"Nghỉ không phép",legendOffWorked:"Làm ngày nghỉ",coupleHousePct:"{pct} tổng của nhà",
 copyPrevBtn:"📋 Sao chép ngày trước",copyPrevNone:"Không tìm thấy ngày đã ghi trước đó để sao chép.",
-xlsxBtn:"📊 Xuất Excel (.xlsx)",xlsxSheetDays:"Ngày",xlsxSheetSummary:"Tóm tắt",xlsxColDate:"Ngày",xlsxColIn:"Vào",xlsxColOut:"Ra",xlsxColBreaks:"Nghỉ giải lao",xlsxColHours:"Giờ",xlsxColNormal:"Thường",xlsxColOt:"Tăng ca",xlsxColNight:"Đêm",xlsxColOff:"Ngày nghỉ %",xlsxColYukiu:"Yukiu",xlsxColPay:"Tiền ngày (¥)",xlsxColNote:"Ghi chú",xlsxSumGross:"Tổng lương (¥)",xlsxSumNet:"Thực nhận (¥)",xlsxSumEstGross:"Tổng ước tính từ ngày ghi (¥)",xlsxSumEstNet:"Thực nhận ước tính từ ngày ghi (¥)",xlsxSumBonus:"Thưởng đã nhập (¥)",xlsxSumDays:"Ngày làm",xlsxSumHours:"Giờ trong tháng",xlsxMonth:"Tháng"
+xlsxBtn:"📊 Xuất Excel (.xlsx)",xlsxSheetDays:"Ngày",xlsxSheetSummary:"Tóm tắt",xlsxColDate:"Ngày",xlsxColIn:"Vào",xlsxColOut:"Ra",xlsxColBreaks:"Nghỉ giải lao",xlsxColHours:"Giờ",xlsxColNormal:"Thường",xlsxColOt:"Tăng ca",xlsxColNight:"Đêm",xlsxColOff:"Ngày nghỉ %",xlsxColYukiu:"Yukiu",xlsxColPay:"Tiền ngày (¥)",xlsxColNote:"Ghi chú",xlsxSumGross:"Tổng lương (¥)",xlsxSumNet:"Thực nhận (¥)",xlsxSumEstGross:"Tổng ước tính từ ngày ghi (¥)",xlsxSumEstNet:"Thực nhận ước tính từ ngày ghi (¥)",xlsxSumBonus:"Thưởng đã nhập (¥)",xlsxSumDays:"Ngày làm",xlsxSumHours:"Giờ trong tháng",xlsxMonth:"Tháng",pctOfGross:"{pct} lương gộp",xlsxPctGross:"% lương gộp",xlsxSumDed:"Khấu trừ (¥)"
 },
 ne:{
 appSubtitle:"तलब क्याल्कुलेटर र कामको रेकर्ड",
@@ -925,6 +940,7 @@ closeEditor:"बन्द गर्नुहोस्",
 navHome:"गृहपृष्ठ",navCalc:"क्याल्कुलेटर",navWork:"कामको रेकर्ड",navCouple:"जोडी",navSettings:"सेटिङ",
 homeNetMonth:"यो महिनाको खुद तलब",
 punchTitle:"⏰ आजको हाजिरी",
+punchThumbHint:"👇 हाजिरी बटन तल固定 छ, बुढी औंला नजिक।",
 punchStdBtn:"मानक समयबाट आजको दिन भर्नुहोस्",
 metricGross:"💴 कुल तलब",metricDays:"📅 काम गरेको दिन",metricHours:"⏱️ घण्टा",metricOvertime:"➕ ओभरटाइम",
 yukiuTitle:"🏖️ युक्यु (सशुल्क बिदा)",yukiuLeftWord:"बाँकी",
@@ -938,6 +954,7 @@ punchOutBtn:"🔴 काम सकियो · अहिले {time}",
 punchInBtn:"🟢 काम सुरु · अहिले {time}",
 punchOpenToday:"🟢 {time} मा काम सुरु भयो — तपाईं काम गर्दै हुनुहुन्छ। काम सकिँदा मानक विश्रामहरू स्वतः थपिन्छन्।",
 punchOpenYesterday:"🟢 हिजोको {time} को काम सुरु अझै खुला छ — त्यो दिन बन्द गर्न काम सकिएको थिच्नुहोस्।",
+decisionQuestion:"{date} मा काम सकिएको समय छैन (सुरु {time})। त्यो दिन सच्याउने?",decisionFix:"✏️ त्यो दिन सच्याउनुहोस्",decisionLater:"पछि",decisionNote:"सच्याउनुहोस् थिच्दा त्यो दिन खुल्छ। केही मेटिँदैन र कुनै समय बनाइँदैन।",
 punchYukiuBtn:"✏️ आज युक्यु हो — हेर्न छुनुहोस्",
 punchYukiuStatus:"आज युक्यु {days} दिन पहिले नै दर्ता भइसकेको छ।",
 punchClosedBtn:"✏️ आज बन्द भइसक्यो — सम्पादन गर्न छुनुहोस्",
@@ -1067,8 +1084,9 @@ compareBtn:"⚖️ तलब विवरण × मेरा दिनहरू"
 psEditBtn:"✏️ बचत गरिएको पठन सम्पादन",
 estBoxTitle:"📊 यस तलब विवरणबाट अनुमान",estShakaiMonth:"सामाजिक बीमा (स्वास्थ्य + पेन्सन + रोजगार), प्रति महिना",estShakaiYear:"सामाजिक बीमा, प्रति वर्ष",estJuminzeiYear:"निवासी कर (जुमिन्जेई), प्रति वर्ष",estTag:"अनुमान",estNote:"अनुमान: यस तलब विवरणबाट गरिएको प्रक्षेपण हो। आधिकारिक बिल आएपछि रकम बदलिन सक्छ।",
 hayadeLabel:"🚶 हायादे (चाँडै निस्कने)",hayadeNo:"होइन",hayadeYes:"हो — म चाँडै निस्किएँ",histHayade:" · 🚶 हायादे",sumHayade:" · 🚶 हायादे",
+slipTapHint:"विवरण हेर्न लाइन छुनुहोस्",slipGrossDetail:"कुल तलब भनेको कटौतीअघिको पूरा तलब हो। यस पानाका सबै प्रतिशत त्यसैबाट आउँछन्।",slipNetDetail:"खुद भनेको कटौतीपछि खातामा आउने रकम हो। यो माथिको ठूलो संख्या हो।",slipDedDetail:"कटौती भनेको कुल तलबको खातामा नआउने भाग हो। प्रतिशतले कुल तलबको कति भाग हो देखाउँछ।",slipEstNote:"रेकर्ड गरिएका दिनहरूबाट अनुमान — तलब पर्ची आएपछि बदलिन सक्छ। कम्पनीको कागज नै सधैं सत्य हो।",slipEmpty:"यस महिना अझै रकम छैन। कार्य तालिकामा दिनहरू रेकर्ड गर्नुहोस् वा क्यालकुलेटरमा पर्ची पढ्नुहोस्।",calcWinGross:"💴 कुल तलब",calcWinOvertime:"➕ ओभरटाइम",calcWinNight:"🌙 रात्रि भत्ता",calcWinDeductions:"🧾 कटौती",calcWinHint:"त्यो भाग मात्र सम्पादन गर्न झ्याल छुनुहोस्। नतिजा तल, बूढीऔंला नजिकै स्थिर रहन्छ।",calcResultHint:"नतिजा — सबै लाइन हेर्न छुनुहोस्",dayAbsenceLabel:"🚫 यस दिन अनुपस्थिति",absenceNo:"होइन",absenceYes:"हो — म अनुपस्थित थिएँ",punchAbsenceBtn:"✏️ आज अनुपस्थिति — हेर्न छुनुहोस्",punchAbsenceStatus:"आज अनुपस्थिति रेकर्ड भएको छ। दिन हेर्न वा सच्याउन बटन छुनुहोस्।",editorAbsenceSummary:"🚫 यस दिन अनुपस्थिति — काम गरेको घण्टा छैन।",histAbsence:"🚫 अनुपस्थिति",legendWork:"काम",legendOff:"बिदा",legendYukiu:"युकिउ",legendAbsence:"अनुपस्थिति",legendOffWorked:"बिदामा काम",coupleHousePct:"घरको कुलको {pct}",
 copyPrevBtn:"📋 अघिल्लो दिन कपी",copyPrevNone:"कपी गर्न अघिल्लो लेखिएको दिन भेटिएन।",
-xlsxBtn:"📊 Excel (.xlsx) निर्यात",xlsxSheetDays:"दिनहरू",xlsxSheetSummary:"सारांश",xlsxColDate:"मिति",xlsxColIn:"प्रवेश",xlsxColOut:"बाहिर",xlsxColBreaks:"विश्राम",xlsxColHours:"घण्टा",xlsxColNormal:"सामान्य",xlsxColOt:"ओभरटाइम",xlsxColNight:"राति",xlsxColOff:"बिदा %",xlsxColYukiu:"युकिउ",xlsxColPay:"दिनको रकम (¥)",xlsxColNote:"टिप्पणी",xlsxSumGross:"कुल तलब (¥)",xlsxSumNet:"खुद (¥)",xlsxSumEstGross:"दिनहरूबाट अनुमानित कुल (¥)",xlsxSumEstNet:"दिनहरूबाट अनुमानित खुद (¥)",xlsxSumBonus:"हालेको बोनस (¥)",xlsxSumDays:"काम गरेका दिन",xlsxSumHours:"महिनाका घण्टा",xlsxMonth:"महिना"
+xlsxBtn:"📊 Excel (.xlsx) निर्यात",xlsxSheetDays:"दिनहरू",xlsxSheetSummary:"सारांश",xlsxColDate:"मिति",xlsxColIn:"प्रवेश",xlsxColOut:"बाहिर",xlsxColBreaks:"विश्राम",xlsxColHours:"घण्टा",xlsxColNormal:"सामान्य",xlsxColOt:"ओभरटाइम",xlsxColNight:"राति",xlsxColOff:"बिदा %",xlsxColYukiu:"युकिउ",xlsxColPay:"दिनको रकम (¥)",xlsxColNote:"टिप्पणी",xlsxSumGross:"कुल तलब (¥)",xlsxSumNet:"खुद (¥)",xlsxSumEstGross:"दिनहरूबाट अनुमानित कुल (¥)",xlsxSumEstNet:"दिनहरूबाट अनुमानित खुद (¥)",xlsxSumBonus:"हालेको बोनस (¥)",xlsxSumDays:"काम गरेका दिन",xlsxSumHours:"महिनाका घण्टा",xlsxMonth:"महिना",pctOfGross:"कुल तलबको {pct}",xlsxPctGross:"कुल तलबको %",xlsxSumDed:"कटौती (¥)"
 }
 };
 let LANG=localStorage.getItem(LANG_KEY)||"pt";
@@ -1089,6 +1107,24 @@ function applyLang(){
 }
 
 function money(n){return "¥"+Math.round(n).toLocaleString("ja-JP")}
+// Regra da porcentagem (spec 2026-12-14): parte + % do todo nomeado,
+// 1 casa decimal, metade para cima, "<0,1%" em vez de 0,0% enganoso,
+// sem % quando o todo é zero/ausente. % é derivada na exibição,
+// nunca gravada. Acento nunca pinta valor nem %.
+function formatarPctNumero(p){
+  if(p==null||!Number.isFinite(p))return null;
+  if(p!==0&&Math.abs(p)<0.05)return (p<0?"−<0,1%":"<0,1%").replace(",",decSep());
+  const r=Math.sign(p)*Math.round(Math.abs(p)*10)/10;
+  return (r<0?"−":"")+Math.abs(r).toFixed(1).replace(".",decSep())+"%";
+}
+function formatarPorcento(parte,todo){
+  if(parte==null||todo==null||!Number.isFinite(parte)||!Number.isFinite(todo)||todo===0)return null;
+  return formatarPctNumero(parte/todo*100);
+}
+function pctDoBrutoHtml(parte,bruto){
+  const pct=formatarPorcento(parte,bruto);
+  return pct?` <span class="pctDoBruto">${esc(t("pctOfGross",{pct}))}</span>`:"";
+}
 function timeMinutes(t){
   if(!t)return null;
   const [h,m]=t.split(":").map(Number);
@@ -1160,6 +1196,10 @@ function showScreen(name){
   if(!SCREEN_NAMES.includes(name))name="inicio";
   document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.dataset.screen===name));
   document.querySelectorAll(".navTab").forEach(b=>b.classList.toggle("active",b.dataset.screen===name));
+  const thumbBar=$("thumbPunchBar");
+  if(thumbBar)thumbBar.classList.toggle("hidden",name!=="inicio");
+  document.body.classList.toggle("punchBarOn",name==="inicio");
+  document.body.classList.toggle("calcOn",name==="calculadora");
   localStorage.setItem(SCREEN_KEY,name);
   window.scrollTo(0,0);
 }
@@ -1174,6 +1214,14 @@ function renderHome(){
   const prev=monthStats(monthlyKey(new Date(viewDate.getFullYear(),viewDate.getMonth()-1,1)));
   $("homeMonth").textContent=viewDate.toLocaleDateString(LOCALES[LANG],{month:"long",year:"numeric"});
   $("homeNet").textContent=s.displayNet==null?"—":money(s.displayNet);
+  $("homeNet").classList.toggle("moneyNeg",s.displayNet!=null&&s.displayNet<0);
+  renderHomeSlip(s);
+  const heroPct=$("homeNetPct");
+  if(heroPct){
+    const pct=formatarPorcento(s.displayNet,s.displayGross);
+    heroPct.textContent=pct?t("pctOfGross",{pct})+(s.hasPayslip?"":" · "+t("estTag").toLowerCase()):"";
+    heroPct.classList.toggle("hidden",!pct);
+  }
   $("homeNetChange").className="heroChange "+((s.displayNet!=null&&prev.displayNet!=null)?(s.displayNet>=prev.displayNet?"trendUp":"trendDown"):"");
   $("homeNetChange").textContent=(s.displayNet!=null&&prev.displayNet!=null)?`${changeText(s.displayNet,prev.displayNet)} ${t("vsPrevMonth")}`:"";
   const estLine=$("homeEstLine");
@@ -1197,8 +1245,69 @@ function renderHome(){
     ev.className=has?(s.displayNet>=prev.displayNet?"trendUp":"trendDown"):"";}
   renderMiniCal();
   renderPunch();
+  renderDecision();
   renderBackupReminder();
   renderHomeDash();
+}
+// ---------- V6.5 redistribuição: Início vira o holerite ----------
+// Faixa marinho (hero) com o líquido grande + folha de papel embaixo:
+// bruto, cada desconto com % do bruto, líquido — linhas finas, toque
+// abre o detalhe só daquela linha. Com holerite lido, os descontos são
+// as linhas reais do papel; sem holerite, bruto/descontos/líquido da
+// estimativa, rotulada ESTIMATIVA. Conta nenhuma muda: só exibição dos
+// mesmos displayGross/displayNet do resumo.
+let slipOpenKind="";
+function renderHomeSlip(s){
+  const box=$("homeSlipLines"); if(!box)return;
+  const detail=$("homeSlipDetail");
+  const gross=s.displayGross, net=s.displayNet;
+  if(gross==null||net==null){
+    box.innerHTML=`<p class="slipEmpty">${esc(t("slipEmpty"))}</p>`;
+    if(detail){detail.classList.add("hidden");detail.innerHTML=""}
+    slipOpenKind="";
+    return;
+  }
+  const snap=monthlySnapshot(monthlyKey());
+  const lines=[{kind:"gross",label:t("resGross"),value:gross,cls:"slipGross"}];
+  const dedLines=(s.hasPayslip&&snap&&snap.raiox&&Array.isArray(snap.raiox.deductions)?snap.raiox.deductions:[])
+    .filter(l=>Number(l.amount)>0);
+  if(dedLines.length){
+    dedLines.forEach((l,i)=>{
+      const term=l.term?PAYSLIP_TERMS.find(x=>x.id===l.term):null;
+      lines.push({kind:"ded"+i,label:term?termText(term,"name"):(l.label||t("resTotalDed")),
+        value:-Number(l.amount),cls:"slipDed",term:l.term||""});
+    });
+  }else if(gross-net!==0){
+    lines.push({kind:"ded",label:t("resTotalDed"),value:-(gross-net),cls:"slipDed",term:""});
+  }
+  lines.push({kind:"net",label:t("resNet"),value:net,cls:"slipNet"+(net<0?" moneyNeg":"")});
+  box.innerHTML=lines.map(l=>`<button type="button" class="slipLine ${l.cls}${slipOpenKind===l.kind?" open":""}" data-slip="${l.kind}" aria-expanded="${slipOpenKind===l.kind}"><span class="slipName">${esc(l.label)}</span><span class="slipPct">${esc(formatarPorcento(Math.abs(l.value),gross)||"")}</span><strong class="slipVal">${l.value<0?"−":""}${money(Math.abs(l.value))}</strong><span class="slipChevron" aria-hidden="true">›</span></button>`).join("")
+    +(s.hasPayslip?"":`<p class="slipEst">${esc(t("slipEstNote"))}</p>`);
+  const showDetail=l=>{
+    if(!detail)return;
+    let text;
+    if(l.kind==="gross")text=t("slipGrossDetail");
+    else if(l.kind==="net")text=t("slipNetDetail")+(s.hasPayslip?"":" "+t("slipEstNote"));
+    else{
+      const term=l.term?PAYSLIP_TERMS.find(x=>x.id===l.term):null;
+      text=term?termText(term,"desc")+" ✔️ "+termText(term,"check"):t("slipDedDetail");
+    }
+    detail.innerHTML=`<strong>${esc(l.label)} · ${l.value<0?"−":""}${money(Math.abs(l.value))} (${esc(formatarPorcento(Math.abs(l.value),gross)||"")})</strong><p>${esc(text)}</p><button type="button" class="smallBtn" id="slipDetailClose">${esc(t("raioxClose"))}</button>`;
+    detail.classList.remove("hidden");
+    const c=$("slipDetailClose");
+    if(c)c.onclick=()=>{slipOpenKind="";renderHomeSlip(s)};
+  };
+  box.querySelectorAll("[data-slip]").forEach(btn=>{
+    btn.onclick=()=>{
+      const l=lines.find(x=>x.kind===btn.dataset.slip);
+      slipOpenKind=(slipOpenKind===btn.dataset.slip)?"":btn.dataset.slip;
+      renderHomeSlip(s);
+      if(slipOpenKind&&l)showDetail(l);
+    };
+  });
+  const openLine=lines.find(l=>l.kind===slipOpenKind);
+  if(openLine)showDetail(openLine);
+  else if(detail){detail.classList.add("hidden");detail.innerHTML=""}
 }
 // ---------- Registro rápido de hoje (V5.1) ----------
 // Horário padrão por funcionário (entrada, saída e intervalos),
@@ -1248,6 +1357,74 @@ function openEntry(){
   }
   return null;
 }
+// ---------- Caixa de decisão (V6.6) ----------
+// Pendência vira pergunta curta + 2 botões grandes; resolveu ou
+// adiou, ela dobra e some. A pendência daqui: dia ANTES de ontem
+// com entrada batida e sem saída — hoje/ontem quem cuida é o botão
+// do ponto, mas o dia mais antigo ficava invisível e fora da conta.
+// "Corrigir" abre o dia no editor (nada é apagado, nenhum horário é
+// inventado); "Deixar pra depois" dobra a caixa e ela só volta
+// amanhã. A marca de adiado é DESTE aparelho (entra em DEVICE_KEYS):
+// não viaja em backup nem dispara sync. Uma pendência por vez, a
+// mais recente; corrigida ela, a próxima (se houver) aparece.
+const DECISION_DISMISS_KEY="msj-decisao-adiada";
+function pendingOpenDay(){
+  const limit=keyDaysAgo(1); // hoje e ontem são do botão do ponto
+  const prefix=STORAGE+"-";
+  let best=null;
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    if(!k||!k.startsWith(prefix))continue;
+    const day=k.slice(prefix.length);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day>=limit)continue;
+    const rec=rawDay(day);
+    if(rec&&rec.in&&!rec.out&&!(Number(rec.yukiu||0)>0)&&!(Number(rec.absence||0)>0)){
+      if(!best||day>best.key)best={key:day,rec};
+    }
+  }
+  return best;
+}
+function decisionDismissedToday(){
+  try{
+    const d=JSON.parse(localStorage.getItem(DECISION_DISMISS_KEY)||"null");
+    return !!(d&&d.emp===activeEmployee.id&&d.on===todayKey());
+  }catch(e){return false}
+}
+let decisionKey="";
+function renderDecision(){
+  const box=$("decisionBox"); if(!box)return;
+  const pend=decisionDismissedToday()?null:pendingOpenDay();
+  if(!pend){box.classList.add("hidden");box.classList.remove("folding");decisionKey="";return;}
+  decisionKey=pend.key;
+  const {y,m,d}=parseKey(pend.key);
+  const dateTxt=new Date(y,m,d).toLocaleDateString(LOCALES[LANG],{weekday:"long",day:"2-digit",month:"2-digit"});
+  $("decisionQ").textContent=t("decisionQuestion",{date:dateTxt,time:pend.rec.in});
+  $("decisionNote").textContent=t("decisionNote");
+  $("decisionFix").textContent=t("decisionFix");
+  $("decisionLater").textContent=t("decisionLater");
+  box.classList.remove("hidden","folding");
+}
+function foldDecision(){
+  const box=$("decisionBox"); if(!box)return;
+  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced){box.classList.add("hidden");return;}
+  box.classList.add("folding");
+  setTimeout(()=>{box.classList.add("hidden");box.classList.remove("folding");},210);
+}
+function decisionFixDay(){
+  const key=decisionKey||(pendingOpenDay()||{}).key;
+  if(!key){renderDecision();return;}
+  const {y,m}=parseKey(key);
+  viewDate=new Date(y,m,1);
+  renderCalendar();
+  renderDashboard();
+  showScreen("jornada");
+  openDay(key);
+}
+function decisionLaterToday(){
+  try{localStorage.setItem(DECISION_DISMISS_KEY,JSON.stringify({emp:activeEmployee.id,on:todayKey(),day:decisionKey}));}catch(e){}
+  foldDecision();
+}
 function renderPunch(){
   const btn=$("punchBtn"),std=$("punchStd"),st=$("punchStatus");
   if(!btn||!st)return;
@@ -1261,6 +1438,11 @@ function renderPunch(){
     return;
   }
   const d=dayData(todayKey());
+  if(d&&Number(d.absence||0)>0){
+    btn.textContent=t("punchAbsenceBtn");
+    st.textContent=t("punchAbsenceStatus");
+    return;
+  }
   if(d&&Number(d.yukiu||0)>0){
     btn.textContent=t("punchYukiuBtn");
     st.textContent=t("punchYukiuStatus",{days:fmtDays(Number(d.yukiu))});
@@ -1292,6 +1474,7 @@ function punchIn(){
   }));
   renderCalendar();
   renderDashboard();
+  renderHome();
   renderPunch();
 }
 function punchOut(){
@@ -1507,7 +1690,7 @@ const DRIVE_KEYS=["msj-driveUrl","msj-driveKey","msj-driveLastUp","msj-driveLast
 // além das da nuvem, o funcionário ativo, o dono do aparelho e o
 // idioma — importar o backup de outro celular não pode trocar quem
 // está ativo neste aparelho nem de quem ele é.
-const DEVICE_KEYS=[...DRIVE_KEYS,ACTIVE_EMPLOYEE_KEY,DEVICE_OWNER_KEY,LANG_KEY];
+const DEVICE_KEYS=[...DRIVE_KEYS,ACTIVE_EMPLOYEE_KEY,DEVICE_OWNER_KEY,LANG_KEY,DECISION_DISMISS_KEY];
 function collectBackup(){
   const data={};
   for(let i=0;i<localStorage.length;i++){
@@ -2162,6 +2345,17 @@ function fmtHoursShort(h){
 function monthLabel(){
   $("monthLabel").textContent=viewDate.toLocaleDateString(LOCALES[LANG],{month:"long",year:"numeric"});
 }
+// Tipo do dia pro quadradinho colorido (V6.5): falta e yukiu são
+// marcação explícita do usuário — nunca inferidos de dia sem registro.
+function daySquareClass(key,data){
+  if(data&&Number(data.absence||0)>0)return "sq-absence";
+  if(data&&Number(data.yukiu||0)>0)return "sq-yukiu";
+  if(data&&typeof data.off==="number"&&calcDay(data).worked)return "sq-offworked";
+  if(data&&calcDay(data).worked)return "sq-work";
+  const ft=factoryType(key);
+  if(ft==="off"||ft==="holiday")return "sq-off";
+  return "sq-none";
+}
 function renderCalendar(){
   monthLabel();
   const grid=$("calendarGrid"); grid.innerHTML="";
@@ -2177,8 +2371,9 @@ function renderCalendar(){
     const key=keyFor(yy,mm,d), data=dayData(key);
     const b=document.createElement("button");
     const ft=factoryType(key);
-    b.innerHTML=d+'<small class="daySym">'+factorySymbol(key,data)+'</small>';
+    b.innerHTML=d+'<small class="daySym">'+factorySymbol(key,data)+'</small><i class="daySquare '+daySquareClass(key,data)+'"></i>';
     b.classList.add("fc-"+ft);
+    if(data&&Number(data.absence||0)>0)b.classList.add("absenceDay");
     if(factoryPlanned().includes(key))b.classList.add("yukiuPlanDay");
     if(other)b.classList.add("other");
     const today=new Date();
@@ -2233,6 +2428,8 @@ function openDay(key){
   $("dayOff").value=(data.off!=null&&data.off!==""&&Number.isFinite(offNum))?String(offNum):"";
   const hy=$("dayHayade");
   if(hy)hy.value=data.hayade?"1":"";
+  const ab=$("dayAbsence");
+  if(ab)ab.value=Number(data.absence||0)>0?"1":"";
   $("breaksList").innerHTML="";
   const breaks=dayBreaks(data);
   if(breaks.length)breaks.forEach(b=>addBreakRow(b.out||"",b.in||""));
@@ -2263,6 +2460,10 @@ function updateDaySummary(){
     $("daySummary").textContent=t("editorYukiuSummary",{label:ykLabel});
     return;
   }
+  if(!c.worked&&$("dayAbsence")?.value==="1"){
+    $("daySummary").textContent=t("editorAbsenceSummary");
+    return;
+  }
   const br=c.break?t("sumBreak",{hours:fmtHours(c.break/60)}):"";
   const extra=c.overtime?t("sumOvertime",{hours:fmtHours(c.overtime)}):"";
   const offText=c.off?t("sumOff",{rate:c.offRate}):"";
@@ -2284,7 +2485,8 @@ function saveCurrentDay(){
   const offSel=$("dayOff")?.value;
   if(offSel!==""&&offSel!=null)data.off=Number(offSel);
   if($("dayHayade")?.value==="1")data.hayade=1;
-  if(!yukiu&&(!data.in||!data.out)){alert(t("alertInOut"));return}
+  if($("dayAbsence")?.value==="1")data.absence=1;
+  if(!yukiu&&!data.absence&&(!data.in||!data.out)){alert(t("alertInOut"));return}
   const mk=selectedKey.slice(0,7);
   pushUndo(mk,selectedKey);
   saveData(selectedKey,data);
@@ -2312,6 +2514,8 @@ function copyPreviousDay(){
     $("dayOff").value=(data.off!=null&&data.off!==""&&Number.isFinite(offNum))?String(offNum):"";
     const hy=$("dayHayade");
     if(hy)hy.value=data.hayade?"1":"";
+    const ab=$("dayAbsence");
+    if(ab)ab.value=Number(data.absence||0)>0?"1":"";
     $("breaksList").innerHTML="";
     const breaks=dayBreaks(data);
     if(breaks.length)breaks.forEach(b=>addBreakRow(b.out||"",b.in||""));
@@ -2332,7 +2536,8 @@ function renderHistory(){
     if(!data)continue;
     const c=calcDay(data);
     const yk=Number(data.yukiu)||0;
-    if(!c.worked&&!yk)continue;
+    const absent=Number(data.absence||0)>0;
+    if(!c.worked&&!yk&&!absent)continue;
     yukiuMonth+=yk;
     if(c.worked){days++;total+=c.hours;normalTotal+=c.normal;overtimeTotal+=c.overtime;nightTotal+=c.night;if(c.nightDay)nightDays++;offTotal+=c.off;offWeighted+=c.off*(1+(c.offRate||0)/100);earnedTotal+=dayPay(c,drate);}
     rows++;
@@ -2341,8 +2546,9 @@ function renderHistory(){
     const times=document.createElement("div");
     const offBadge=typeof data.off==="number"?(data.off===0?t("histOffNormal"):t("histOffPct",{rate:data.off})):"";
     if(c.worked)times.textContent=`${data.in} → ${data.out}${offBadge}${data.hayade?t("histHayade"):""}${yk?t("histYukiu",{label:yk===0.5?t("halfDay"):t("fullDay")}):""}${data.note?" · "+data.note:""}`;
+    else if(absent&&!yk)times.textContent=`${t("histAbsence")}${data.note?" · "+data.note:""}`;
     else times.textContent=`${t("histYukiuOnly",{label:yk===0.5?t("halfDay"):t("fullDay")})}${data.note?" · "+data.note:""}`;
-    const hours=document.createElement("div");hours.className="hours";hours.textContent=c.worked?`${fmtHours(c.hours)} · ${money(dayPay(c,drate))}`:"🏖️";
+    const hours=document.createElement("div");hours.className="hours";hours.textContent=c.worked?`${fmtHours(c.hours)} · ${money(dayPay(c,drate))}`:(absent&&!yk?"🚫":"🏖️");
     row.append(date,times,hours);row.onclick=()=>openDay(key);row.style.cursor="pointer";h.appendChild(row);
   }
   if(!rows)h.innerHTML=`<div class="empty">${t("histEmpty")}</div>`;
@@ -3119,6 +3325,7 @@ function sheetXml(rows){
   const body=rows.map((row,i)=>{
     const cells=row.map((v,j)=>{
       const ref=String.fromCharCode(65+j)+(i+1);
+      if(v&&typeof v==="object"&&Number.isFinite(v.pct))return `<c r="${ref}" s="1"><v>${v.pct}</v></c>`;
       if(typeof v==="number"&&Number.isFinite(v))return `<c r="${ref}"><v>${Math.round(v*100)/100}</v></c>`;
       return `<c r="${ref}" t="inlineStr"><is><t>${xlsxEscape(v==null?"":v)}</t></is></c>`;
     }).join("");
@@ -3128,10 +3335,11 @@ function sheetXml(rows){
 }
 function buildXlsxBlob(dayRows,sumRows){
   const files=[
-    {name:"[Content_Types].xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`},
+    {name:"[Content_Types].xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`},
     {name:"_rels/.rels",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
     {name:"xl/workbook.xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${xlsxEscape(t("xlsxSheetDays"))}" sheetId="1" r:id="rId1"/><sheet name="${xlsxEscape(t("xlsxSheetSummary"))}" sheetId="2" r:id="rId2"/></sheets></workbook>`},
-    {name:"xl/_rels/workbook.xml.rels",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/></Relationships>`},
+    {name:"xl/_rels/workbook.xml.rels",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+    {name:"xl/styles.xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.0%"/></numFmts><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>`},
     {name:"xl/worksheets/sheet1.xml",data:sheetXml(dayRows)},
     {name:"xl/worksheets/sheet2.xml",data:sheetXml(sumRows)}
   ];
@@ -3149,17 +3357,21 @@ function exportExcel(){
     if(!data)continue;
     const c=calcDay(data);
     const yk=Number(data.yukiu)||0;
-    if(!c.worked&&!yk)continue;
+    const absent=Number(data.absence||0)>0;
+    if(!c.worked&&!yk&&!absent)continue;
     const brk=dayBreaks(data).map(b=>`${b.out||""}–${b.in||""}`).join(", ");
-    dayRows.push([dk,data.in||"",data.out||"",brk,Math.round((c.hours||0)*100)/100,Math.round((c.normal||0)*100)/100,Math.round((c.overtime||0)*100)/100,Math.round((c.night||0)*100)/100,c.offRate!=null?c.offRate:"",yk||"",Math.round(dayPay(c,rate)),data.note||""]);
+    dayRows.push([dk,data.in||"",data.out||"",brk,Math.round((c.hours||0)*100)/100,Math.round((c.normal||0)*100)/100,Math.round((c.overtime||0)*100)/100,Math.round((c.night||0)*100)/100,c.offRate!=null?c.offRate:"",yk||"",Math.round(dayPay(c,rate)),(absent?t("histAbsence")+(data.note?" · ":""):"")+(data.note||"")]);
   }
   const s=monthStats(key);
+  const pctCell=(parte,todo)=>(parte!=null&&todo)?{pct:parte/todo}:"";
+  const dedTotal=(s.displayGross!=null&&s.displayNet!=null)?s.displayGross-s.displayNet:null;
   const sumRows=[
-    [t("xlsxMonth"),monthName(key)],
-    [t("xlsxSumGross"),s.displayGross!=null?Math.round(s.displayGross):""],
-    [t("xlsxSumNet"),s.displayNet!=null?Math.round(s.displayNet):""],
-    [t("xlsxSumEstGross"),s.estGross!=null?Math.round(s.estGross):""],
-    [t("xlsxSumEstNet"),s.estNet!=null?Math.round(s.estNet):""],
+    [t("xlsxMonth"),monthName(key),t("xlsxPctGross")],
+    [t("xlsxSumGross"),s.displayGross!=null?Math.round(s.displayGross):"",pctCell(s.displayGross,s.displayGross)],
+    [t("xlsxSumDed"),dedTotal!=null?Math.round(dedTotal):"",pctCell(dedTotal,s.displayGross)],
+    [t("xlsxSumNet"),s.displayNet!=null?Math.round(s.displayNet):"",pctCell(s.displayNet,s.displayGross)],
+    [t("xlsxSumEstGross"),s.estGross!=null?Math.round(s.estGross):"",pctCell(s.estGross,s.estGross)],
+    [t("xlsxSumEstNet"),s.estNet!=null?Math.round(s.estNet):"",pctCell(s.estNet,s.estGross)],
     [t("xlsxSumBonus"),s.bonusEntryNet||0],
     [t("xlsxSumDays"),s.days],
     [t("xlsxSumHours"),Math.round(s.hours*100)/100]
@@ -3174,23 +3386,30 @@ function exportExcel(){
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
 // ---------- V5.7: Raio-X do mês ----------
-function raioxLineHtml(line){
+function raioxLineHtml(line,bruto){
   const term=line.term?PAYSLIP_TERMS.find(x=>x.id===line.term):null;
   const name=term?termText(term,"name"):(line.label||"—");
   const orig=term&&line.label&&line.label!==termText(term,"name")?`<span class="raioxOrig">${esc(line.label)}</span>`:"";
   const body=term
     ?`<div class="raioxDesc">${esc(termText(term,"desc"))}</div><div class="raioxCheck">✔️ ${esc(termText(term,"check"))}</div>`
     :`<div class="raioxDesc">${esc(t("raioxUnknown"))} — ${esc(t("raioxUnknownNote"))}</div>`;
-  return `<div class="raioxLine"><div class="raioxHead"><span class="raioxName">${esc(name)} ${orig}</span><strong>${money(line.amount||0)}</strong></div>${body}</div>`;
+  const pct=formatarPorcento(line.amount||0,bruto);
+  const largura=bruto>0?Math.min(100,Math.max(0,(line.amount||0)/bruto*100)):0;
+  const barra=pct?`<div class="raioxBar" aria-hidden="true"><span style="width:${largura.toFixed(1)}%"></span></div>`:"";
+  return `<div class="raioxLine"><div class="raioxHead"><span class="raioxName">${esc(name)} ${orig}</span><strong>${money(line.amount||0)}${pctDoBrutoHtml(line.amount||0,bruto)}</strong></div>${barra}${body}</div>`;
 }
 function openRaiox(){
   const key=monthlyKey();
   const snap=monthlySnapshot(key);
   if(!snap||!snap.raiox)return;
   $("raioxTitle").textContent=t("raioxTitle",{month:monthName(key)});
-  let html=`<div class="raioxTotals"><div><span>${esc(t("resGross"))}</span><strong>${money(snap.gross||0)}</strong></div><div><span>${esc(t("resTotalDed"))}</span><strong>${money(snap.deductions||0)}</strong></div><div><span>${esc(t("resNet"))}</span><strong>${money(snap.net||0)}</strong></div></div>`;
-  if(snap.raiox.earnings.length){html+=`<h3>${esc(t("psEarnTitle"))}</h3>`+snap.raiox.earnings.map(raioxLineHtml).join("")}
-  if(snap.raiox.deductions.length){html+=`<h3>${esc(t("psDedTitle"))}</h3>`+snap.raiox.deductions.map(raioxLineHtml).join("")}
+  const bruto=snap.gross||0;
+  const pctLiquido=bruto>0?Math.round((snap.net||0)/bruto*1000)/10:null;
+  const pctDescontos=pctLiquido==null?null:Math.round((100-pctLiquido)*10)/10;
+  const rotuloPct=p=>p==null?"":` <span class="pctDoBruto">${esc(t("pctOfGross",{pct:formatarPctNumero(p)}))}</span>`;
+  let html=`<div class="raioxTotals"><div><span>${esc(t("resGross"))}</span><strong>${money(bruto)}</strong></div><div><span>${esc(t("resTotalDed"))}</span><strong>${money(snap.deductions||0)}${rotuloPct(pctDescontos)}</strong></div><div><span>${esc(t("resNet"))}</span><strong>${money(snap.net||0)}${rotuloPct(pctLiquido)}</strong></div></div>`;
+  if(snap.raiox.earnings.length){html+=`<h3>${esc(t("psEarnTitle"))}</h3>`+snap.raiox.earnings.map(l=>raioxLineHtml(l,bruto)).join("")}
+  if(snap.raiox.deductions.length){html+=`<h3>${esc(t("psDedTitle"))}</h3>`+snap.raiox.deductions.map(l=>raioxLineHtml(l,bruto)).join("")}
   html+=estimatesHtml(snap);
   $("raioxBody").innerHTML=html;
   $("raioxPanel").classList.remove("hidden");
@@ -3776,9 +3995,10 @@ function renderCouple(){
   const sel=perEmp.map(({emp,stats})=>({emp,s:stats[stats.length-1]}));
   const totalNet=sel.reduce((a,{s})=>a+(s.displayNet||0),0);
   const missing=sel.filter(({s})=>s.displayNet==null).map(({emp})=>emp.name);
-  const cards=sel.map(({emp,s})=>`<div class="metricCard">
+  const cards=sel.map(({emp,s})=>`<div class="metricCard coupleCard">
       <div class="metricTitle"><span class="dot" style="background:${emp.color}"></span> ${esc(emp.name)}${emp.id===activeEmployee.id?t("empActiveSuffix"):""}</div>
       <strong>${s.displayNet==null?"—":money(s.displayNet)}</strong>
+      ${(!missing.length&&totalNet>0&&s.displayNet!=null)?`<span class="couplePct">${esc(t("coupleHousePct",{pct:formatarPorcento(s.displayNet,totalNet)||""}))}</span>`:""}
       <span>${t("coupleCardLine",{gross:s.displayGross==null?"—":money(s.displayGross),days:s.days})}</span>
       ${(s.hasPayslip&&s.estNet!=null)?`<span>${t("estLineDays",{v:money(s.estNet)})}</span>`:""}
     </div>`).join("");
@@ -3797,11 +4017,11 @@ function renderCouple(){
     <div class="sectionHead dashboardHead">
       <div><h2>${t("coupleTitle")}</h2><p>${t("coupleSubtitle")}</p></div>
     </div>
-    <div class="metricGrid">
+    <div class="metricGrid coupleGrid">
       ${cards}
-      <div class="metricCard totalCard">
+      <div class="metricCard totalCard coupleTotalCard">
         <div class="metricTitle">${t("coupleTotalTitle",{month:monthName(monthlyKey())})}</div>
-        <strong>${money(totalNet)}</strong>
+        <strong class="${totalNet<0?"moneyNeg":"moneyPos"}">${money(totalNet)}</strong>
         <span>${missing.length?t("coupleNoData",{names:missing.map(esc).join(", ")}):t("coupleSumNote")}</span>
       </div>
     </div>
@@ -3921,16 +4141,24 @@ function calculate(saveSnapshot=false){
   const gross=normal+overtime+off+night+meal+val("otherAllowance")+bonus;
   const d=deductionValues(gross);
   const net=gross-d.total;
-  $("offOut").textContent=money(off);
-  $("bonusOut").textContent=money(bonus);
-  $("gross").textContent=money(gross);
+  $("offOut").innerHTML=money(off)+pctDoBrutoHtml(off,gross);
+  $("bonusOut").innerHTML=money(bonus)+pctDoBrutoHtml(bonus,gross);
+  $("gross").innerHTML=money(gross)+pctDoBrutoHtml(gross,gross);
   const detailed=$("deductionMode")?.value==="detailed";
   $("mandatoryLabel").textContent=detailed?t("dedMandatory"):t("dedEstimated");
-  $("mandatoryDeductions").textContent=money(d.mandatory);
-  $("otherDeductions").textContent=money(d.other);
-  $("deductions").textContent=money(d.total);
-  $("net").textContent=money(net);
+  $("mandatoryDeductions").innerHTML=money(d.mandatory)+pctDoBrutoHtml(d.mandatory,gross);
+  $("otherDeductions").innerHTML=money(d.other)+pctDoBrutoHtml(d.other,gross);
+  $("deductions").innerHTML=money(d.total)+pctDoBrutoHtml(d.total,gross);
+  $("net").innerHTML=money(net)+pctDoBrutoHtml(net,gross);
+  $("net").classList.toggle("moneyNeg",net<0);
   $("rateOut").textContent=money(rate);
+  // Resumos das janelinhas (V6.5): valor + % do bruto, sempre à vista.
+  const setWin=(id,txt)=>{const el=$(id);if(el)el.textContent=txt};
+  const winTxt=v=>money(v)+(formatarPorcento(v,gross)?" · "+formatarPorcento(v,gross):"");
+  setWin("winSum-gross",winTxt(gross));
+  setWin("winSum-overtime",winTxt(overtime+off));
+  setWin("winSum-night",winTxt(night));
+  setWin("winSum-deductions","−"+winTxt(d.total));
   if(saveSnapshot){
     pushUndo(monthlyKey());
     const snapObj={
@@ -4016,6 +4244,7 @@ $("raioxClose").onclick=()=>$("raioxPanel").classList.add("hidden");
 document.querySelectorAll(".undoBtn").forEach(b=>b.onclick=undoLast);
 $("copyPrevDay")?.addEventListener("click",copyPreviousDay);
 $("dayHayade")?.addEventListener("change",updateDaySummary);
+$("dayAbsence")?.addEventListener("change",updateDaySummary);
 $("xlsxBtn")?.addEventListener("click",exportExcel);
 $("bonusBtn")?.addEventListener("click",()=>{$("bonusPanel").classList.remove("hidden");$("bonusPanel").scrollIntoView({behavior:"smooth",block:"nearest"})});
 $("bonusCancel")?.addEventListener("click",()=>$("bonusPanel").classList.add("hidden"));
@@ -4081,6 +4310,8 @@ if(localStorage.getItem("msj-theme")==="dark")document.body.classList.add("dark"
 document.querySelectorAll(".navTab").forEach(b=>b.onclick=()=>showScreen(b.dataset.screen));
 $("empChip").onclick=()=>showScreen("ajustes");
 $("punchBtn").onclick=punchMain;
+if($("decisionFix"))$("decisionFix").onclick=decisionFixDay;
+if($("decisionLater"))$("decisionLater").onclick=decisionLaterToday;
 $("punchStd").onclick=quickToday;
 $("homeBackupBtn").onclick=()=>showScreen("ajustes");
 $("prevYear").onclick=()=>{annualYear--;renderAnnual();};
@@ -4090,7 +4321,7 @@ setInterval(()=>{
   const clock=$("punchClock");
   const n=new Date();
   if(clock)clock.textContent=`${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`;
-  if(n.getMinutes()!==lastPunchMinute){lastPunchMinute=n.getMinutes();renderPunch();}
+  if(n.getMinutes()!==lastPunchMinute){lastPunchMinute=n.getMinutes();renderPunch();renderDecision();}
 },1000);
 $("addStdBreak").onclick=()=>addStdBreakRow();
 $("stdIn").addEventListener("change",saveStdSchedule);
@@ -4140,7 +4371,7 @@ function renderMiniCal(){
   for(let d=1;d<=count;d++){
     const key=keyFor(y,m,d), data=dayData(key);
     const b=document.createElement("button"); b.type="button";
-    b.innerHTML=d+'<small class="daySym">'+factorySymbol(key,data)+'</small>';
+    b.innerHTML=d+'<small class="daySym">'+factorySymbol(key,data)+'</small><i class="daySquare '+daySquareClass(key,data)+'"></i>';
     b.className="fc-"+factoryType(key)+(key===today?" today":"")+(data&&Number(data.yukiu)>0?" yukiuDay":"")+(factoryPlanned().includes(key)?" yukiuPlanDay":"");
     b.setAttribute("aria-label",key+" "+factoryType(key));
     b.onclick=()=>{showScreen("jornada");openDay(key)};
@@ -4333,25 +4564,62 @@ function initV63(){
   const fic=$("factoryImportCancelBtn"); if(fic)fic.onclick=()=>{factoryImportState=null;$("factoryImport2027").classList.add("hidden")};
   const fiu=$("factoryImportUndoBtn"); if(fiu)fiu.onclick=factoryImportUndo;
   updateFactoryImportUndoBtn();
-  // Calculadora: 3 abas recolhíveis (move os campos, ids intactos)
+  // Calculadora em janelinhas (V6.5 redistribuição): Bruto, Horas
+  // extras, Adicional noturno, Descontos. Toca numa, edita só ela
+  // (uma aberta por vez); resultado fixo embaixo, acima das abas.
+  // Move os campos existentes — ids e conta intactos.
   const calcCard=document.querySelector("#screen-calculadora .card");
-  if(calcCard&&!calcCard.dataset.v63){
-    calcCard.dataset.v63="1";
+  if(calcCard&&!calcCard.dataset.v65){
+    calcCard.dataset.v65="1";
     const result=calcCard.querySelector(".result");
-    const mk=(title,ids)=>{
-      const det=document.createElement("details"); det.className="accGroup";
-      const sum=document.createElement("summary"); sum.textContent=title; det.appendChild(sum);
-      const grid=document.createElement("div"); grid.className="grid"; det.appendChild(grid);
-      ids.forEach(id=>{const el=$(id);const lab=el?el.closest("label"):null;if(lab)grid.appendChild(lab)});
-      calcCard.insertBefore(det,result); return det;
-    };
-    const meu=mk("💴 Meu salário",[]);
-    ["hourlyBox","monthlyBox"].forEach(id=>{const el=$(id);if(el)meu.appendChild(el)});
-    mk("➕ Adicionais",["normalHours","overtimeHours","offHours","offPercent","nightPercent","nightHours","nightFixed","nightDays","mealMonthly","otherAllowance","summerBonus","bonusSummerMonth","winterBonus","bonusWinterMonth"]);
-    const desc=mk("🧾 Descontos",["deductionMode","deduction"]);
-    const dd=$("detailedDeductions"); if(dd)desc.appendChild(dd);
-    // sobra da grade antiga (vazia) sai da frente
+    const hint=document.createElement("p");
+    hint.className="calcWinHint"; hint.textContent=t("calcWinHint");
+    const wins=document.createElement("div"); wins.className="calcWins";
+    calcCard.insertBefore(hint,result);
+    calcCard.insertBefore(wins,result);
+    const defs=[
+      ["gross",t("calcWinGross"),["normalHours","mealMonthly","otherAllowance","summerBonus","bonusSummerMonth","winterBonus","bonusWinterMonth"]],
+      ["overtime",t("calcWinOvertime"),["overtimeHours","offHours","offPercent"]],
+      ["night",t("calcWinNight"),["nightPercent","nightHours","nightFixed","nightDays"]],
+      ["deductions",t("calcWinDeductions"),["deductionMode","deduction"]]
+    ];
+    const panels={};
+    defs.forEach(([id,title,ids])=>{
+      const btn=document.createElement("button");
+      btn.type="button"; btn.className="calcWin"; btn.id="calcWin-"+id;
+      btn.setAttribute("aria-expanded",id==="gross"?"true":"false");
+      btn.innerHTML=`<span class="calcWinTitle">${esc(title)}</span><strong class="calcWinSum" id="winSum-${id}">—</strong><span class="calcWinChevron" aria-hidden="true">›</span>`;
+      wins.appendChild(btn);
+      const panel=document.createElement("div");
+      panel.className="calcWinPanel"+(id==="gross"?" open":"");
+      panel.id="calcPanel-"+id;
+      const grid=document.createElement("div"); grid.className="grid"; panel.appendChild(grid);
+      ids.forEach(fid=>{const el=$(fid);const lab=el?el.closest("label"):null;if(lab)grid.appendChild(lab)});
+      calcCard.insertBefore(panel,result);
+      panels[id]=panel;
+      btn.classList.toggle("open",id==="gross");
+      btn.onclick=()=>{
+        const wasOpen=panel.classList.contains("open");
+        Object.entries(panels).forEach(([pid,pn])=>{
+          pn.classList.toggle("open",pid===id&&!wasOpen);
+          const b=$("calcWin-"+pid);
+          if(b){b.classList.toggle("open",pid===id&&!wasOpen);b.setAttribute("aria-expanded",pid===id&&!wasOpen?"true":"false")}
+        });
+      };
+    });
+    // modo por hora/mensal mora na janelinha do Bruto, no topo dela
+    const grossPanel=panels.gross;
+    const tabs=calcCard.querySelector(":scope > .tabs");
+    if(tabs)grossPanel.insertBefore(tabs,grossPanel.firstChild);
+    ["hourlyBox","monthlyBox"].forEach(id=>{const el=$(id);if(el)grossPanel.insertBefore(el,grossPanel.children[1]||null)});
+    const dd=$("detailedDeductions"); if(dd)panels.deductions.appendChild(dd);
     calcCard.querySelectorAll(":scope > .grid").forEach(g=>{if(!g.children.length)g.remove()});
+    const rt=$("calcResultToggle");
+    if(rt)rt.onclick=()=>{
+      const r=$("calcResult");
+      const open=r.classList.toggle("expanded");
+      rt.setAttribute("aria-expanded",open?"true":"false");
+    };
   }
   // Jornada: yukiu + horário padrão em grupo fechado
   const yukiuBox=document.querySelector("#screen-jornada .yukiuBox:not(.stdBox)");
