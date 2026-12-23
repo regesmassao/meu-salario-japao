@@ -1,5 +1,5 @@
-const CACHE="msj-v6-6-1";
-const SHELL=["./","index.html","style.css","app.js","manifest.json"];
+const CACHE="msj-v6-7-0";
+const SHELL=["./","index.html","style.css","app.js","manifest.json","gate.js"];
 
 self.addEventListener("install",e=>{
   e.waitUntil(

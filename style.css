@@ -541,3 +541,36 @@ body.calcOn .result.expanded>div{display:flex}
 .monthNavLabel #monthLabel{font-weight:800;font-size:13px;text-align:center}
 .monthNavLabel .periodLine{margin-top:0;text-align:center}
 #historyPeriod{margin:2px 0 8px}
+
+
+/* Trava Salro (V6.7.0): app pago, conta Salro; quem já usa não é interrompido */
+html.salro-travado body>*:not(#salroTrava){visibility:hidden}
+#salroTrava{position:fixed;inset:0;z-index:9999;background:#F7F9FC;color:#103F7D;
+  display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 16px 40px;visibility:visible}
+.salroTravaCard{width:100%;max-width:420px;background:#fff;border:2px solid #CD9264;border-radius:20px;padding:22px}
+.salroTravaOlho{margin:0;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#B45309}
+.salroTravaCard h2{margin:4px 0 2px;font-size:34px;color:#103F7D}
+.salroTravaPreco{font-size:24px;font-weight:800;margin:6px 0}
+.salroTravaPreco span{display:block;font-size:13px;font-weight:600;opacity:.75}
+.salroTravaTexto,.salroTravaMotivo{font-size:16px;line-height:1.45}
+.salroTravaMotivo{background:#FFF3E0;border:1px solid #CD9264;border-radius:12px;padding:10px 12px}
+.salroTravaCard label{display:block;font-weight:700;margin:12px 0 0}
+.salroTravaCard input{width:100%;box-sizing:border-box;margin-top:6px;padding:13px;font-size:17px;
+  border:1.5px solid #9DB8D9;border-radius:12px;background:#F7F9FC;color:#103F7D}
+.salroTravaMsg{min-height:22px;font-weight:700}
+.salroTravaPrincipal,.salroTravaSecundario,.salroTravaComprar{display:block;width:100%;box-sizing:border-box;
+  text-align:center;padding:15px;margin-top:10px;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;text-decoration:none}
+.salroTravaPrincipal{background:#14509B;color:#fff;border:0}
+.salroTravaPrincipal:active,.salroTravaSecundario:active{outline:3px solid #E60012;outline-offset:2px}
+.salroTravaSecundario{background:#fff;color:#14509B;border:2px solid #14509B}
+.salroTravaComprar{background:#CD9264;color:#fff}
+.salroTravaLink{display:block;margin:12px auto 0;background:none;border:0;color:#14509B;
+  font-size:16px;font-weight:700;text-decoration:underline;cursor:pointer;padding:8px}
+.salroTravaRodape{font-size:13px;opacity:.75;text-align:center;margin-top:16px}
+.salroAvisoConta{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9998;
+  background:#103F7D;color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;
+  font-size:14.5px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.salroAvisoConta span{flex:1}
+.salroAvisoConta button{flex:none;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+#salroAvisoEntrar{background:#CD9264;color:#fff}
+#salroAvisoFechar{background:transparent;color:#fff;font-size:16px;padding:10px}
