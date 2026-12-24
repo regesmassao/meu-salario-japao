@@ -153,6 +153,7 @@ cycleSavedMsg:"Pronto ✔ Seu mês agora começa no dia {start} e fecha no dia {
 cycleCalendarMsg:"Pronto ✔ Voltou pro mês do calendário: do dia 1 ao último dia do mês ({range}).",
 cycleInvalidMsg:"Digite dias de 1 a 31 — o início é sempre o dia seguinte ao fechamento (ex.: começa 16, fecha 15).",
 cycleNote:"Vale para o funcionário ativo ({name}): cada pessoa pode ter o seu ciclo. Sem mexer aqui, o padrão é começar dia 16 e fechar dia 15.",
+normalDayLbl:"⏱️ Horas normais por dia (jornada)",normalDayNote:"É a jornada normal do seu contrato: o que passar dela vira hora extra. Ex.: 7h45 no holerite = 07:45 aqui. Sem mexer, o app usa o seu horário padrão (entrada − saída − intervalos); sem horário padrão, 8h. Vale para o funcionário ativo e não apaga nem move nenhum dia lançado.",
 copyrightLine:"© 2026 Reges Massao da Costa — Todos os direitos reservados",
 employerNameLbl:"🏭 Empresa atual",
 employerNamePh:"Nome da empresa onde você trabalha agora",
@@ -1539,7 +1540,7 @@ function renderPunch(){
     return;
   }
   if(d){
-    const c=calcDay(d);
+    const c=calcDayFor(todayKey(),d);
     btn.textContent=t("punchClosedBtn");
     st.textContent=t("punchClosedStatus",{in:d.in,out:d.out,hours:fmtHours(c.hours),ot:c.overtime?t("punchClosedOt",{hours:fmtHours(c.overtime)}):""});
     return;
@@ -1855,7 +1856,7 @@ function importBackupFile(file){
 // deste aparelho (criado se ainda não existir), remapeando os
 // prefixos — no celular da outra pessoa, ela é a funcionária
 // principal; aqui, os dias dela vão para o prefixo próprio dela.
-const MERGE_SETTING_FIELDS=["hourlyRate","monthlySalary","baseHours","nightPercent","nightFixed","mealMonthly","otherAllowance","summerBonus","winterBonus","deduction","employmentInsurance","incomeTax","advanceSalary","utilities","rentDeduction","otherDeduction","yukiuTotal","offHours","offPercent","mode","deductionMode","bonusSummerMonth","bonusWinterMonth","stdIn","stdOut","stdBreaks","factoryCal"];
+const MERGE_SETTING_FIELDS=["hourlyRate","monthlySalary","baseHours","nightPercent","nightFixed","mealMonthly","otherAllowance","summerBonus","winterBonus","deduction","employmentInsurance","incomeTax","advanceSalary","utilities","rentDeduction","otherDeduction","yukiuTotal","offHours","offPercent","mode","deductionMode","bonusSummerMonth","bonusWinterMonth","stdIn","stdOut","stdBreaks","factoryCal","normalDayMinutes","cycleCloseDay","cycleStartDay"];
 function mergeNormName(s){return String(s||"").trim().toLocaleLowerCase("pt-BR")}
 function planMerge(backup){
   if(!backup||typeof backup!=="object"||!backup.data||typeof backup.data!=="object")throw new Error("invalid backup");
@@ -2390,7 +2391,64 @@ function dayBreaks(data){
   if(data.lunchOut||data.lunchIn)return [{out:data.lunchOut||"",in:data.lunchIn||""}];
   return [];
 }
-function calcDay(data){
+// ---------- V6.7.4: jornada normal, folga e faixa acima de 60h ----------
+// Conferência com o holerite de dezembro/2026: a jornada normal dele é
+// 7h45/dia (não 8h), a folga trabalhada (sábado, folga programada) paga
+// +25% (não +35% — +35% é só feriado legal) e as horas extras + folga
+// acima de 60h no mês ganham mais +25% da taxa (faixa 60時間超).
+// Jornada normal por funcionário: campo em Ajustes; sem campo, sai do
+// horário padrão já salvo (entrada − saída − intervalos); sem horário
+// padrão, 8h (lei). Nenhum dia lançado é apagado ou reescrito: a
+// classificação é calculada na leitura, o registro fica como está.
+function factoryCalFor(prefix){
+  try{const c=JSON.parse(localStorage.getItem(prefix+"factoryCal")||"null");
+    if(c&&Array.isArray(c.pattern))return {pattern:c.pattern,months:c.months||{},planned:c.planned||[]};}catch(e){/* dado guardado inválido: segue com o padrão seguro */}
+  return {pattern:["off","work","work","work","work","work","off"],months:{},planned:[]};
+}
+function factoryTypeFor(key,prefix){
+  const {y,m,d}=parseKey(key), c=factoryCalFor(prefix);
+  const ex=(c.months[key.slice(0,7)]||{})[d];
+  if(ex)return ex;
+  if(jpHoliday(y,m,d))return "holiday";
+  return c.pattern[new Date(y,m,d).getDay()]||"work";
+}
+function normalDayMinutesFor(prefix){
+  try{
+    const n=parseInt(localStorage.getItem(prefix+"normalDayMinutes"),10);
+    if(n>=60&&n<=720)return n;
+    const si=timeMinutes(localStorage.getItem(prefix+"stdIn")||"");
+    const so=timeMinutes(localStorage.getItem(prefix+"stdOut")||"");
+    if(si!=null&&so!=null){
+      let worked=duration(si,so);
+      const breaks=JSON.parse(localStorage.getItem(prefix+"stdBreaks")||"[]");
+      if(Array.isArray(breaks))for(const b of breaks){
+        const bo=timeMinutes(b.out), bi=timeMinutes(b.in);
+        if(bo!=null&&bi!=null)worked-=duration(bo,bi);
+      }
+      if(worked>=60&&worked<=720)return worked;
+    }
+  }catch(e){/* armazenamento indisponível: segue com o padrão da lei */}
+  return 480;
+}
+function ot60Hours(overtime,offHours){return Math.max(0,(overtime||0)+(offHours||0)-60)}
+function ot60Pay(rate,overtime,offHours){return rate*0.25*ot60Hours(overtime,offHours)}
+function calcDayFor(key,data,bases){
+  const prefix=bases?bases.settings:SETTINGS_PREFIX;
+  let d=data;
+  if(data&&key){
+    // Só classifica sozinho quem já tem calendário da fábrica salvo:
+    // usuário novo, sem calendário, não ganha folga automática.
+    let calSaved=false;
+    try{calSaved=localStorage.getItem(prefix+"factoryCal")!=null}catch(e){calSaved=false}
+    if(calSaved){
+      const ft=factoryTypeFor(key,prefix);
+      if(typeof data.off!=="number"&&ft!=="work")d={...data,off:25};
+      else if(data.off===35&&ft==="off")d={...data,off:25};
+    }
+  }
+  return calcDay(d,normalDayMinutesFor(prefix));
+}
+function calcDay(data,normalMinutes){
   const start=timeMinutes(data.in), out=timeMinutes(data.out);
   if(start==null||out==null)return {hours:0,worked:0,break:0,normal:0,overtime:0,night:0,nightDay:false,off:0,offRate:null};
   const total=duration(start,out);
@@ -2421,7 +2479,8 @@ function calcDay(data){
   if(offRate!=null&&worked>0){
     return {hours:worked/60,worked,break:breakM,normal:0,overtime:0,night:nightM/60,nightDay:nightM>0,off:worked/60,offRate};
   }
-  return {hours:worked/60,worked,break:breakM,normal:Math.min(worked,480)/60,overtime:Math.max(0,worked-480)/60,night:nightM/60,nightDay:nightM>0,off:0,offRate:null};
+  const cap=(normalMinutes>=60&&normalMinutes<=720)?normalMinutes:480;
+  return {hours:worked/60,worked,break:breakM,normal:Math.min(worked,cap)/60,overtime:Math.max(0,worked-cap)/60,night:nightM/60,nightDay:nightM>0,off:0,offRate:null};
 }
 function fmtHours(h){
   const total=Math.round(h*60);
@@ -2441,8 +2500,9 @@ function monthLabel(){
 function daySquareClass(key,data){
   if(data&&Number(data.absence||0)>0)return "sq-absence";
   if(data&&Number(data.yukiu||0)>0)return "sq-yukiu";
-  if(data&&typeof data.off==="number"&&calcDay(data).worked)return "sq-offworked";
-  if(data&&calcDay(data).worked)return "sq-work";
+  const c=data?calcDayFor(key,data):null;
+  if(c&&c.off>0&&c.worked)return "sq-offworked";
+  if(c&&c.worked)return "sq-work";
   const ft=factoryType(key);
   if(ft==="off"||ft==="holiday")return "sq-off";
   return "sq-none";
@@ -2544,7 +2604,7 @@ function dayPay(c,rate){
 function updateDaySummary(){
   const offSel=$("dayOff")?.value;
   const data={in:$("timeIn").value,out:$("timeOut").value,breaks:collectBreaks(),off:(offSel===""||offSel==null)?undefined:Number(offSel)};
-  const c=calcDay(data);
+  const c=calcDayFor(selectedKey,data);
   const yk=Number($("dayYukiu")?.value||0);
   const ykLabel=yk===0.5?t("halfDay"):t("fullDay");
   if(!c.worked&&yk){
@@ -2628,7 +2688,7 @@ function renderHistory(){
   for(const key of periodDayKeys(monthlyKey())){
     const data=dayData(key);
     if(!data)continue;
-    const c=calcDay(data);
+    const c=calcDayFor(key,data);
     const yk=Number(data.yukiu)||0;
     const absent=Number(data.absence||0)>0;
     if(!c.worked&&!yk&&!absent)continue;
@@ -2647,6 +2707,7 @@ function renderHistory(){
   }
   if(!rows)h.innerHTML=`<div class="empty">${t("histEmpty")}</div>`;
   $("monthTotals").textContent=t("totalsLine",{days,hours:fmtHours(total),normal:fmtHours(normalTotal),overtime:fmtHours(overtimeTotal),off:offTotal?t("totalsOff",{hours:fmtHours(offTotal)}):"",night:fmtHours(nightTotal),nightDays,yukiu:yukiuMonth?t("totalsYukiu",{days:fmtDays(yukiuMonth)}):""});
+  earnedTotal+=ot60Pay(drate,overtimeTotal,offTotal);
   if(earnedTotal>0)$("monthTotals").textContent+=t("totalsEarned",{v:money(earnedTotal)});
   $("normalHours").value=normalTotal.toFixed(2);
   $("overtimeHours").value=fmtHoursShort(overtimeTotal);
@@ -2702,7 +2763,7 @@ function dayRateForMonth(monthKeyStr,extra){
   for(const dk of periodDayKeys(monthKeyStr)){
     const data=dayData(dk);
     if(!data)continue;
-    const c=calcDay(data);
+    const c=calcDayFor(dk,data);
     if(!c.worked)continue;
     normal+=c.normal||0;worked+=c.hours||0;
   }
@@ -3419,7 +3480,7 @@ function compareRows(){
   moneyRow(t("cmpNet"),snap.net,estN);
   numRow(t("cmpDays"),snap.daysWorked!=null?Number(snap.daysWorked):null,agg.days||null,"num");
   numRow(t("cmpHours"),null,agg.hours||null,"hours");
-  numRow(t("cmpOt"),snap.overtimeHours!=null?Number(snap.overtimeHours):null,agg.overtime||null,"hours");
+  numRow(t("cmpOt"),snap.overtimeHours!=null?Number(snap.overtimeHours):null,(agg.overtime+agg.offHours)||null,"hours");
   numRow(t("cmpNight"),snap.nightHours!=null?Number(snap.nightHours):null,agg.night||null,"hours");
   return rows;
 }
@@ -3613,7 +3674,7 @@ function exportExcel(){
   for(const dk of periodDayKeys(key)){
     const data=dayData(dk);
     if(!data)continue;
-    const c=calcDay(data);
+    const c=calcDayFor(dk,data);
     const yk=Number(data.yukiu)||0;
     const absent=Number(data.absence||0)>0;
     if(!c.worked&&!yk&&!absent)continue;
@@ -3703,17 +3764,17 @@ function saveMonthlySnapshot(key,data){
 // Agregados dos dias lançados de um mês (base de todas as estimativas
 // e da comparação holerite × manual).
 function monthDayAgg(bases,key){
-  let normal=0,overtime=0,night=0,nightDays=0,days=0,offWeighted=0,hours=0;
+  let normal=0,overtime=0,night=0,nightDays=0,days=0,offWeighted=0,offHours=0,hours=0;
   for(const dk of periodDayKeys(key,cycleCloseDayFor(bases.settings))){
     const data=dayDataFor(bases,dk);
     if(!data)continue;
-    const c=calcDay(data);
+    const c=calcDayFor(dk,data,bases);
     if(!c.worked)continue;
     days++;hours+=c.hours;normal+=c.normal;overtime+=c.overtime;night+=c.night;
-    offWeighted+=c.off*(1+(c.offRate||0)/100);
+    offWeighted+=c.off*(1+(c.offRate||0)/100);offHours+=c.off;
     if(c.nightDay)nightDays++;
   }
-  return {normal,overtime,night,nightDays,days,offWeighted,hours};
+  return {normal,overtime,night,nightDays,days,offWeighted,offHours,hours};
 }
 // Valores exibidos de um mês a partir do snapshot salvo: o holerite
 // (quando existe) é a verdade; a estimativa dos dias (estGross/estNet)
@@ -3780,6 +3841,31 @@ function refreshAllEstimatesFor(emp){
   }
   keys.forEach(key=>refreshEstimateFor(emp,key));
 }
+// V6.7.4, correção uma vez só (holerite fecha dia 15, paga dia 25 —
+// o ciclo estava gravado 26→25, que é o dia do PAGAMENTO, não o do
+// fechamento): quem estava em 25 passa a começar 16 e fechar 15, e o
+// adicional de folga gravado em 35 volta a 25 (+35% é só feriado
+// legal). A marca cycleFixV674 garante que roda uma vez: quem fecha
+// dia 25 de verdade pode voltar nos Ajustes e fica. Dias lançados e
+// holerites salvos não são tocados; só as estimativas são refeitas.
+function applyCycleFixV674(emp){
+  const p=employeeBases(emp).settings;
+  if(localStorage.getItem(p+"cycleFixV674"))return false;
+  try{localStorage.setItem(p+"cycleFixV674","1")}catch(e){/* sem armazenamento: não força nada */}
+  let changed=false;
+  if(localStorage.getItem(p+"cycleCloseDay")==="25"){
+    localStorage.setItem(p+"cycleCloseDay","15");
+    localStorage.setItem(p+"cycleStartDay","16");
+    changed=true;
+  }
+  if(localStorage.getItem(p+"offPercent")==="35"){
+    localStorage.setItem(p+"offPercent","25");
+    changed=true;
+  }
+  if(changed)refreshAllEstimatesFor(emp);
+  return changed;
+}
+employees.forEach(emp=>applyCycleFixV674(emp));
 // ---------- V6.2: Desfazer estilo Excel ----------
 // Antes de cada salvamento que mexe no mês (dia, holerite, bônus,
 // Calcular, configurações do mês), o estado anterior do mês (e do
@@ -3916,7 +4002,7 @@ function bonusForMonth(date=viewDate){
 function currentCalculatedValues(){
   const rate=hourlyRate();
   const normal=mode==="monthly"?val("monthlySalary"):rate*val("normalHours");
-  const overtime=rate*1.25*val("overtimeHours");
+  const overtime=rate*1.25*val("overtimeHours")+ot60Pay(rate,val("overtimeHours"),val("offHours"));
   const off=rate*(1+val("offPercent")/100)*val("offHours");
   const night=rate*(val("nightPercent")/100)*val("nightHours")+val("nightFixed")*val("nightDays");
   const meal=val("mealMonthly");
@@ -3930,7 +4016,7 @@ function monthStats(key){
   for(const dk of periodDayKeys(key)){
     const data=dayData(dk);
     if(!data)continue;
-    const c=calcDay(data);
+    const c=calcDayFor(dk,data);
     if(!c.worked)continue;
     days++; hours+=c.hours; overtime+=c.overtime; night+=c.night;
     if(c.nightDay)nightDays++;
@@ -3986,7 +4072,7 @@ function estimateFor(emp,agg,date,cfg){
     ? sv("monthlySalary")/Math.max(1,sv("baseHours"))
     : sv("hourlyRate");
   const normal=modeE==="monthly"?sv("monthlySalary"):rate*agg.normal;
-  const overtime=rate*1.25*agg.overtime+(rate*(agg.offWeighted||0));
+  const overtime=rate*1.25*agg.overtime+(rate*(agg.offWeighted||0))+ot60Pay(rate,agg.overtime,agg.offHours);
   const night=rate*(sv("nightPercent")/100)*agg.night+sv("nightFixed")*agg.nightDays;
   const sm=Number(cfg?.bonusSummerMonth||localStorage.getItem(p+"bonusSummerMonth")||7);
   const wm=Number(cfg?.bonusWinterMonth||localStorage.getItem(p+"bonusWinterMonth")||12);
@@ -4008,14 +4094,14 @@ function estimateFor(emp,agg,date,cfg){
 function monthStatsFor(emp,key){
   const bases=employeeBases(emp);
   const [y,m]=key.split("-").map(Number);
-  let hours=0,normal=0,overtime=0,night=0,nightDays=0,days=0,offWeighted=0;
+  let hours=0,normal=0,overtime=0,night=0,nightDays=0,days=0,offWeighted=0,offHours=0;
   for(const dk of periodDayKeys(key,cycleCloseDayFor(bases.settings))){
     const data=dayDataFor(bases,dk);
     if(!data)continue;
-    const c=calcDay(data);
+    const c=calcDayFor(dk,data,bases);
     if(!c.worked)continue;
     days++; hours+=c.hours; normal+=c.normal; overtime+=c.overtime; night+=c.night;
-    offWeighted+=c.off*(1+(c.offRate||0)/100);
+    offWeighted+=c.off*(1+(c.offRate||0)/100);offHours+=c.off;
     if(c.nightDay)nightDays++;
   }
   const snap=snapshotFor(bases,key);
@@ -4026,7 +4112,7 @@ function monthStatsFor(emp,key){
   }
   let gross=dv.gross,net=dv.net,displayGross=dv.displayGross,displayNet=dv.displayNet;
   if(!snap){
-    const est=estimateFor(emp,{normal,overtime,night,nightDays,offWeighted},new Date(y,m-1,1));
+    const est=estimateFor(emp,{normal,overtime,night,nightDays,offWeighted,offHours},new Date(y,m-1,1));
     if(est&&(days>0||est.fromMonthly)){gross=est.gross;net=est.net;displayGross=gross;displayNet=net;}
   }
   return {key,days,hours,overtime,night,nightDays,gross,net,estGross:dv.estGross,estNet:dv.estNet,displayGross,displayNet,hasPayslip:dv.hasPayslip,bonusEntryNet:dv.bonusEntryNet,offWeighted,employer:snap?.employer||""};
@@ -4135,18 +4221,21 @@ function renderDashboard(){
 // mês" da Jornada. Nada de lógica nova de cálculo: só agregação.
 function monthComposition(key){
   const rate=dayRateForMonth(key);
-  let base=0,overtime=0,off=0,night=0,total=0;
+  let base=0,overtime=0,off=0,night=0,total=0,otHours=0,offHours=0;
   for(const dk of periodDayKeys(key)){
     const data=dayData(dk);
     if(!data)continue;
-    const c=calcDay(data);
+    const c=calcDayFor(dk,data);
     if(!c.worked)continue;
     base+=(c.normal||0)*rate;
     overtime+=(c.overtime||0)*rate*1.25;
     off+=(c.off||0)*rate*(1+(c.offRate||0)/100);
     night+=(c.night||0)*rate*(val("nightPercent")/100)+(c.nightDay?val("nightFixed"):0);
     total+=dayPay(c,rate);
+    otHours+=c.overtime||0;offHours+=c.off||0;
   }
+  const faixa60=ot60Pay(rate,otHours,offHours);
+  overtime+=faixa60;total+=faixa60;
   return {base,overtime,off,night,total};
 }
 function openMonthCalc(key){
@@ -4404,7 +4493,7 @@ function deleteEmployee(id){
 function calculate(saveSnapshot=false){
   const rate=hourlyRate();
   const normal=mode==="monthly"?val("monthlySalary"):rate*val("normalHours");
-  const overtime=rate*1.25*val("overtimeHours");
+  const overtime=rate*1.25*val("overtimeHours")+ot60Pay(rate,val("overtimeHours"),val("offHours"));
   const off=rate*(1+val("offPercent")/100)*val("offHours");
   const night=rate*(val("nightPercent")/100)*val("nightHours")+val("nightFixed")*val("nightDays");
   const meal=val("mealMonthly");
@@ -4557,6 +4646,22 @@ function applyCycleChoice(D){
   alert(D?t("cycleSavedMsg",{start:cycleStartDayForClose(D),close:D,range:periodLabel(monthlyKey())})
          :t("cycleCalendarMsg",{range:periodLabel(monthlyKey())}));
 }
+function fillNormalDay(){
+  const el=$("normalDayTime"); if(!el)return;
+  const m=normalDayMinutesFor(SETTINGS_PREFIX);
+  el.value=String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+}
+function saveNormalDay(){
+  const el=$("normalDayTime"); if(!el)return;
+  const m=timeMinutes(el.value);
+  try{
+    if(m>=60&&m<=720)localStorage.setItem(SETTINGS_PREFIX+"normalDayMinutes",String(m));
+    else localStorage.removeItem(SETTINGS_PREFIX+"normalDayMinutes");
+  }catch(e){/* armazenamento do aparelho indisponível: segue sem travar a tela */}
+  refreshAllEstimatesFor(activeEmployee);
+  fillNormalDay();
+  renderCalendar();renderDashboard();renderHome();calculate();
+}
 function saveCycleFromCard(){
   const rawClose=String($("cycleCloseDay")?.value||"").trim();
   const rawStart=String($("cycleStartDay")?.value||"").trim();
@@ -4580,6 +4685,8 @@ $("cycleCloseDay")?.addEventListener("input",()=>renderCycleCard("close"));
 $("cycleSaveBtn")?.addEventListener("click",saveCycleFromCard);
 $("cycleCalendarBtn")?.addEventListener("click",()=>applyCycleChoice(null));
 fillCycleCard();
+fillNormalDay();
+$("normalDayTime")?.addEventListener("change",saveNormalDay);
 $("bonusBtn")?.addEventListener("click",()=>{$("bonusPanel").classList.remove("hidden");$("bonusPanel").scrollIntoView({behavior:"smooth",block:"nearest"})});
 $("bonusCancel")?.addEventListener("click",()=>$("bonusPanel").classList.add("hidden"));
 $("bonusSave")?.addEventListener("click",saveBonus);
@@ -4666,11 +4773,7 @@ loadStdScheduleUI();
 // Dado novo, por funcionário, sem tocar nos registros existentes:
 // settings "factoryCal" = {pattern:[7 tipos Dom..Sáb], months:{"AAAA-MM":{dia:tipo}}, planned:[chaves yukiu pretendido]}
 // Tipos: work | off | holiday. Yukiu de verdade continua no registro do dia.
-function factoryCal(){
-  try{const c=JSON.parse(localStorage.getItem(SETTINGS_PREFIX+"factoryCal")||"null");
-    if(c&&Array.isArray(c.pattern))return {pattern:c.pattern,months:c.months||{},planned:c.planned||[]};}catch(e){/* dado guardado inválido: segue com o padrão seguro */}
-  return {pattern:["off","work","work","work","work","work","off"],months:{},planned:[]};
-}
+function factoryCal(){return factoryCalFor(SETTINGS_PREFIX)}
 function saveFactoryCal(c){localStorage.setItem(SETTINGS_PREFIX+"factoryCal",JSON.stringify(c))}
 function jpHoliday(y,m,d){ // m 0-11; feriados nacionais fixos + segundas-feiras + equinócios 2026/2027
   const fixed={"1-1":1,"2-11":1,"2-23":1,"4-29":1,"5-3":1,"5-4":1,"5-5":1,"8-11":1,"11-3":1,"11-23":1};
@@ -4681,13 +4784,7 @@ function jpHoliday(y,m,d){ // m 0-11; feriados nacionais fixos + segundas-feiras
   const eq={2026:["3-20","9-23"],2027:["3-21","9-23"]}[y]||[];
   return eq.includes((m+1)+"-"+d);
 }
-function factoryType(key){
-  const {y,m,d}=parseKey(key), c=factoryCal();
-  const ex=(c.months[key.slice(0,7)]||{})[d];
-  if(ex)return ex;
-  if(jpHoliday(y,m,d))return "holiday";
-  return c.pattern[new Date(y,m,d).getDay()]||"work";
-}
+function factoryType(key){return factoryTypeFor(key,SETTINGS_PREFIX)}
 function factoryPlanned(){return factoryCal().planned||[]}
 function factorySymbol(key,data){
   if(data&&Number(data.yukiu)>0)return "🏖️";

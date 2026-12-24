@@ -1,4 +1,4 @@
-const CACHE="msj-v6-7-3";
+const CACHE="msj-v6-7-4";
 const SHELL=["./","index.html","style.css","app.js","manifest.json","gate.js"];
 
 self.addEventListener("install",e=>{
