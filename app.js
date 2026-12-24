@@ -2959,8 +2959,8 @@ function parsePayslipFlat(rawText){
   const out={gross:null,net:null,dedTotal:null,days:null,otHours:null,nightHours:null,totalHours:null,earnings:[],deductions:[]};
   if(!text)return out;
   out.days=daysForAliases(text,["出勤日数","勤務日数","就労日数"]);
-  out.otHours=timeForAliases(text,["残業時間","時間外労働時間","時間外時間"]);
-  out.nightHours=timeForAliases(text,["深夜時間"]);
+  out.otHours=timeForAliases(text,["普通残業時間","残業時間","時間外労働時間","時間外時間"]);
+  out.nightHours=timeForAliases(text,["深夜勤務時間","深夜時間"]);
   out.totalHours=timeForAliases(text,["総労働時間","総就労時間","勤務時間合計"]);
   for(const term of PAYSLIP_TERMS){
     if(PS_NO_LINE.has(term.id))continue;
@@ -3115,6 +3115,8 @@ function psBoxTokens(words){
   }
   const out=[];
   for(const w of merged){
+    const tm=w.text.match(/^(\d{1,3}):(\d{2})$/);
+    if(tm){out.push({v:Number(tm[1])+Number(tm[2])/60,isInt:false,isTime:true,x0:w.x0,y0:w.y0,x1:w.x1,y1:w.y1,cx:(w.x0+w.x1)/2});continue}
     const m=w.text.match(/^(-|−|△|▲)?(\d{1,3}(?:[.,]\d{3})+|\d+\.\d+|\d+)$/);
     if(!m)continue;
     const raw=m[2],dec=raw.split(/[.,]/).pop();
@@ -3142,6 +3144,8 @@ function psBoxLabelHits(lines,words){
   for(const term of PAYSLIP_TERMS){if(!PS_NO_LINE.has(term.id))targets.push({key:term.id,aliases:term.match})}
   for(const t of PS_TOTAL_ALIASES)targets.push({key:"total:"+t.field,aliases:t.aliases});
   targets.push({key:"days",aliases:["出勤日数","勤務日数","就労日数"]});
+  targets.push({key:"otHours",aliases:["普通残業時間","残業時間","時間外労働時間"]});
+  targets.push({key:"nightHours",aliases:["深夜勤務時間","深夜時間"]});
   const hits=[];
   for(const rowWords of rows){
     const ws=rowWords.filter(w=>w&&w.bbox&&psBoxNorm(w.text)).sort((a,b)=>a.bbox.x0-b.bbox.x0);
@@ -3176,7 +3180,7 @@ function psBoxLabelHits(lines,words){
   return hits;
 }
 function psBoxPass(ocrData){
-  const out={terms:{},totals:{gross:null,dedTotal:null,net:null},days:null};
+  const out={terms:{},totals:{gross:null,dedTotal:null,net:null},days:null,otHours:null,nightHours:null};
   if(!ocrData||!ocrData.words||!ocrData.words.length)return out;
   const tokens=psBoxTokens(ocrData.words);
   const hits=psBoxLabelHits(ocrData.lines,ocrData.words);
@@ -3184,10 +3188,12 @@ function psBoxPass(ocrData){
   for(const h of hits){
     const hgt=Math.max(10,h.y1-h.y0),tol=Math.max(34,(h.x1-h.x0)*0.65);
     for(const tk of tokens){
-      const isDays=h.key==="days";
-      if(isDays){if(!(tk.v>0&&tk.v<=40))continue}
+      const isDays=h.key==="days",isTime=h.key==="otHours"||h.key==="nightHours";
+      if(isTime){if(!tk.isTime)continue}
+      else if(tk.isTime)continue;
+      else if(isDays){if(!(tk.v>0&&tk.v<=40))continue}
       else if(!tk.isInt||tk.v===0)continue;
-      const below=tk.y0>=h.y1-4&&tk.y0-h.y1<=Math.max(64,hgt*3.2)&&tk.cx>=h.x0-tol&&tk.cx<=h.x1+tol;
+      const below=tk.y0>=h.y1-4&&tk.y0-h.y1<=(isTime?Math.max(120,hgt*5):Math.max(64,hgt*3.2))&&tk.cx>=h.x0-tol&&tk.cx<=h.x1+tol;
       const right=tk.y0<h.y1&&tk.y1>h.y0&&tk.x0>=h.x1&&tk.x0-h.x1<220&&(isDays||Math.abs(tk.v)>=100);
       if(!below&&!right)continue;
       const score=Math.abs(tk.cx-h.cx)+(below?Math.max(0,tk.y0-h.y1)*0.5:40);
@@ -3200,6 +3206,7 @@ function psBoxPass(ocrData){
     if(usedTok.has(p.tk)||usedKey.has(p.h.key))continue;
     usedTok.add(p.tk);usedKey.add(p.h.key);
     if(p.h.key==="days")out.days=p.tk.v;
+    else if(p.h.key==="otHours"||p.h.key==="nightHours")out[p.h.key]=p.tk.v;
     else if(p.h.key.startsWith("total:"))out.totals[p.h.key.slice(6)]=p.tk.v;
     else out.terms[p.h.key]=p.tk.v;
   }
@@ -3217,6 +3224,8 @@ function parsePayslip(rawText,ocrData){
   // passes de texto, que ficam de reserva pra foto aproximada.
   for(const id of Object.keys(bp.terms))lp.terms[id]=bp.terms[id];
   if(bp.days!=null)lp.days=bp.days;
+  if(bp.otHours!=null)out.otHours=bp.otHours;
+  if(bp.nightHours!=null)out.nightHours=bp.nightHours;
   if(bp.totals.gross!=null)lp.totals=bp.totals;
   // As linhas do passe por linhas têm prioridade sobre o passe corrido.
   for(const id of Object.keys(lp.terms)){
@@ -3265,6 +3274,39 @@ function psMergeParsed(a,b){
     for(const l of outro[kind])if(!out[kind].some(x=>x.term===l.term))out[kind].push(l);
   return out;
 }
+/* V6.7.5: print de tela do celular (barra de status preta em cima,
+   moldura preta em volta, selo "1 de 1") quebrava a segmentação do
+   OCR — lia pedaços e até trocava o bruto por uma linha. Antes de
+   ler, corta as barras quase pretas das bordas e fica só a folha.
+   Foto normal de papel não tem barra: nada é cortado. lum = cinza
+   0-255 por pixel, linha a linha. */
+function psScreenshotCrop(lum,w,h){
+  if(!lum||w<50||h<50)return null;
+  const stepX=Math.max(1,Math.floor(w/400)),stepY=Math.max(1,Math.floor(h/400));
+  const linhaPreta=y=>{let n=0,t=0;for(let x=0;x<w;x+=stepX){t++;if(lum[y*w+x]<40)n++}return n/t>0.72};
+  const colunaPreta=x=>{let n=0,t=0;for(let y=0;y<h;y+=stepY){t++;if(lum[y*w+x]<40)n++}return n/t>0.72};
+  let top=0,bottom=h-1,left=0,right=w-1;
+  while(top<h*0.45&&linhaPreta(top))top++;
+  while(bottom>h*0.55&&linhaPreta(bottom))bottom--;
+  while(left<w*0.3&&colunaPreta(left))left++;
+  while(right>w*0.7&&colunaPreta(right))right--;
+  const cw=right-left+1,ch=bottom-top+1;
+  if(cw<w*0.4||ch<h*0.35)return null;
+  if(top<h*0.02&&h-1-bottom<h*0.02&&left<w*0.02&&w-1-right<w*0.02)return null;
+  return {x:left,y:top,width:cw,height:ch};
+}
+/* Leitura só está completa quando a conta fecha: bruto − descontos
+   = líquido e as linhas somam os totais. Sem fechar, o app relê
+   (contraste) em vez de aceitar pedaço como se fosse o todo. */
+function psParsedFecha(p){
+  if(!p||p.gross==null||p.net==null||p.dedTotal==null)return false;
+  if(p.gross-p.dedTotal!==p.net)return false;
+  const sumE=(p.earnings||[]).reduce((a,l)=>a+l.amount,0);
+  const sumD=(p.deductions||[]).reduce((a,l)=>a+l.amount,0);
+  if(!p.earnings.length||Math.abs(sumE-p.gross)>1)return false;
+  if(p.deductions.length&&Math.abs(sumD-p.dedTotal)>1)return false;
+  return true;
+}
 // ---------- V5.7: OCR (Tesseract.js sob demanda) ----------
 let tesseractLoad=null;
 function loadTesseract(){
@@ -3284,12 +3326,27 @@ function payslipPreprocess(file,comContraste){
     const img=new Image();
     img.onload=()=>{
       const w=img.naturalWidth,h=img.naturalHeight;
-      const scale=w>0&&w<1800?Math.min(2,1800/w):1;
+      // V6.7.5: print de tela vem com barra/moldura preta — corta
+      // as bordas pretas e lê só a folha (foto de papel não muda).
+      let corte=null;
+      try{
+        const tmp=document.createElement("canvas");
+        tmp.width=w; tmp.height=h;
+        const tctx=tmp.getContext("2d",{willReadFrequently:true});
+        tctx.drawImage(img,0,0);
+        const px=tctx.getImageData(0,0,w,h).data;
+        const lum=new Uint8Array(w*h);
+        for(let i=0;i<w*h;i++)lum[i]=(px[i*4]*3+px[i*4+1]*6+px[i*4+2])/10;
+        corte=psScreenshotCrop(lum,w,h);
+      }catch(e){/* sem leitura de pixel: lê a imagem inteira, como antes */}
+      const sx=corte?corte.x:0,sy=corte?corte.y:0;
+      const sw=corte?corte.width:w,sh=corte?corte.height:h;
+      const scale=sw>0&&sw<1800?Math.min(2.2,1800/sw):1;
       const c=document.createElement("canvas");
-      c.width=Math.round(w*scale); c.height=Math.round(h*scale);
+      c.width=Math.round(sw*scale); c.height=Math.round(sh*scale);
       const ctx=c.getContext("2d");
       try{ctx.filter=comContraste?"grayscale(1) contrast(1.25)":"grayscale(1)"}catch(e){/* erro opcional ignorado de propósito: o fluxo principal segue */}
-      ctx.drawImage(img,0,0,c.width,c.height);
+      ctx.drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);
       URL.revokeObjectURL(url);
       res(c);
     };
@@ -3324,7 +3381,7 @@ async function runPayslipOcr(file){
       return parsePayslip(data&&data.text?data.text:"",data);
     };
     parsed=await lerFoto(false);
-    if(!parsed.gross||!parsed.net||!parsed.earnings.length){
+    if(!psParsedFecha(parsed)){
       // Foto de papel com sombra pode pedir contraste: segunda
       // leitura só quando a primeira não fechou, juntando o melhor
       // das duas (totais que fecham a conta mandam).

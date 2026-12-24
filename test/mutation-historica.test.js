@@ -300,7 +300,8 @@ test('fmtHours, normalização do holerite, faixa de dedução e hora extra 1,25
       dayRateForMonth: () => 1000,
       periodDayKeys: () => ['2026-12-01'],
       dayData: () => ({ in: '08:00' }),
-      calcDay: () => ({ worked: 600, normal: 8, overtime: 2, off: 0, offRate: null, night: 0, nightDay: false }),
+      calcDayFor: () => ({ worked: 600, normal: 8, overtime: 2, off: 0, offRate: null, night: 0, nightDay: false }),
+      ot60Pay: () => 0,
       dayPay: () => 10500,
       val: () => 0,
     }, ['monthComposition']);
@@ -362,7 +363,7 @@ test('V6.7.4: jornada 7h45, folga +25 e faixa acima de 60h (holerite dez/2026)',
       months: {}, planned: [],
     }),
   });
-  const f = extrair('function factoryCalFor(', 'function fmtHours(',
+  const f = extrair('function nightOverlap(', 'function fmtHours(',
     { localStorage: ls, SETTINGS_PREFIX: 'msj-',
       timeMinutes: (t) => { if (!t) return null; const p = t.split(':').map(Number); return p[0] * 60 + p[1]; },
       duration: (a, b) => { let d = b - a; if (d < 0) d += 1440; return d; },
@@ -371,7 +372,7 @@ test('V6.7.4: jornada 7h45, folga +25 e faixa acima de 60h (holerite dez/2026)',
     ['calcDay', 'calcDayFor', 'normalDayMinutesFor', 'ot60Hours', 'ot60Pay']);
   /* jornada normal sai do horário padrão: 9h de presença − 1h15 = 7h45 */
   assert.equal(f.normalDayMinutesFor('msj-'), 465);
-  const dia = f.calcDayFor('2026-12-14', { in: '08:00', out: '18:00', breaks: [{ out: '12:00', in: '13:15' }] });
+  const dia = f.calcDayFor('2026-12-14', { in: '08:00', out: '18:15', breaks: [{ out: '12:00', in: '13:15' }] });
   assert.equal(dia.normal, 7.75);
   assert.equal(dia.overtime, 1.25);
   /* campo explícito em Ajustes vence o horário padrão */
@@ -395,7 +396,7 @@ test('V6.7.4: jornada 7h45, folga +25 e faixa acima de 60h (holerite dez/2026)',
   /* faixa acima de 60h: extras + folga, +25% da taxa só no excedente */
   assert.equal(f.ot60Hours(50, 20), 10);
   assert.equal(f.ot60Hours(40, 10), 0);
-  assert.equal(f.ot60Hours(84.1, 0), 24.1);
+  assert.ok(Math.abs(f.ot60Hours(84.1, 0) - 24.1) < 1e-9);
   assert.equal(f.ot60Pay(1000, 50, 20), 2500);
 });
 
@@ -420,4 +421,30 @@ test('V6.7.4: migração de ciclo 25→15 roda uma vez, dados intactos', () => {
   ls.setItem('msj-cycleCloseDay', '25');
   assert.equal(f.applyCycleFixV674({ id: 'principal' }), false);
   assert.equal(ls.getItem('msj-cycleCloseDay'), '25');
+});
+
+test('V6.7.5: print de tela corta barra preta; leitura só completa se a conta fecha', () => {
+  const p = extrair('const PAYSLIP_TERMS=', '// ---------- V5.7: OCR', {},
+    ['psScreenshotCrop', 'psParsedFecha']);
+  // print sintético 400x500: barra preta em cima (100px, com relógio
+  // branco), moldura preta dos lados (10px), folha branca no meio
+  const w = 400, h = 500, lum = new Uint8Array(w * h).fill(240);
+  for (let y = 0; y < 100; y++) for (let x = 0; x < w; x++) lum[y * w + x] = 5;
+  for (let y = 0; y < h; y++) for (let x = 0; x < 10; x++) { lum[y * w + x] = 5; lum[y * w + w - 1 - x] = 5; }
+  for (let y = 40; y < 60; y++) for (let x = 30; x < 90; x++) lum[y * w + x] = 255; // relógio
+  const corte = p.psScreenshotCrop(lum, w, h);
+  assert.ok(corte, 'print tem corte');
+  assert.equal(corte.y, 100);
+  assert.equal(corte.x, 10);
+  assert.equal(corte.width, 380);
+  // foto de papel (sem barra) não é cortada
+  assert.equal(p.psScreenshotCrop(new Uint8Array(w * h).fill(235), w, h), null);
+  // conta fechada x pedaço lido como se fosse o todo
+  assert.equal(p.psParsedFecha({ gross: 253000, net: 227000, dedTotal: 26000,
+    earnings: [{ amount: 200000 }, { amount: 53000 }],
+    deductions: [{ amount: 26000 }] }), true);
+  assert.equal(p.psParsedFecha({ gross: 3500, net: 227000, dedTotal: null,
+    earnings: [{ amount: 3500 }], deductions: [] }), false);
+  assert.equal(p.psParsedFecha({ gross: 253000, net: 227000, dedTotal: 26000,
+    earnings: [{ amount: 3500 }], deductions: [{ amount: 26000 }] }), false);
 });
