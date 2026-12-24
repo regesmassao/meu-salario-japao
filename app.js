@@ -27,7 +27,7 @@ function loadEmployees(){
   try{
     const list=JSON.parse(localStorage.getItem(EMPLOYEES_KEY)||"null");
     if(Array.isArray(list)&&list.length&&list.every(e=>e&&e.id&&e.name))return list;
-  }catch(e){}
+  }catch(e){/* dado guardado inválido: segue com o padrão seguro */}
   return [{id:"principal",name:"Reges",color:EMPLOYEE_COLORS[0]}];
 }
 const employees=loadEmployees();
@@ -1256,7 +1256,7 @@ function yukiuUsedFor(bases){
     try{
       const d=JSON.parse(localStorage.getItem(k)||"null");
       if(d)used+=Number(d.yukiu)||0;
-    }catch(e){}
+    }catch(e){/* dado guardado inválido: segue com o padrão seguro */}
   }
   return used;
 }
@@ -1512,7 +1512,7 @@ function decisionFixDay(){
   openDay(key);
 }
 function decisionLaterToday(){
-  try{localStorage.setItem(DECISION_DISMISS_KEY,JSON.stringify({emp:activeEmployee.id,on:todayKey(),day:decisionKey}));}catch(e){}
+  try{localStorage.setItem(DECISION_DISMISS_KEY,JSON.stringify({emp:activeEmployee.id,on:todayKey(),day:decisionKey}));}catch(e){/* armazenamento do aparelho indisponível: segue sem travar a tela */}
   foldDecision();
 }
 function renderPunch(){
@@ -1727,7 +1727,7 @@ function yukiuInYear(bases,year){
     try{
       const d=JSON.parse(localStorage.getItem(k)||"null");
       if(d)total+=Number(d.yukiu)||0;
-    }catch(e){}
+    }catch(e){/* dado guardado inválido: segue com o padrão seguro */}
   }
   return total;
 }
@@ -1864,7 +1864,7 @@ function planMerge(backup){
   try{
     const l=JSON.parse(data[EMPLOYEES_KEY]||"null");
     if(Array.isArray(l)&&l.length&&l.every(e=>e&&e.id&&e.name))srcList=l;
-  }catch(e){}
+  }catch(e){/* dado guardado inválido: segue com o padrão seguro */}
   if(!srcList)srcList=[{id:"principal",name:"Reges",color:EMPLOYEE_COLORS[0]}];
   const plan=[];
   for(const emp of srcList){
@@ -2208,11 +2208,11 @@ function markDriveDirty(key){
   try{
     localStorage.setItem("msj-driveDirty","1");
     if(key){const set=driveDirtyKeys();set.add(key);localStorage.setItem("msj-driveDirtyKeys",JSON.stringify([...set]));}
-  }catch(e){}
+  }catch(e){/* armazenamento do aparelho indisponível: segue sem travar a tela */}
   renderSyncStatus();
 }
 function clearDriveDirty(){
-  try{localStorage.removeItem("msj-driveDirty");localStorage.removeItem("msj-driveDirtyKeys");}catch(e){}
+  try{localStorage.removeItem("msj-driveDirty");localStorage.removeItem("msj-driveDirtyKeys");}catch(e){/* armazenamento do aparelho indisponível: segue sem travar a tela */}
   renderSyncStatus();
 }
 function scheduleAutoSyncRetry(){
@@ -2315,7 +2315,7 @@ async function autoSyncOnOpen(){
   const changed=await autoSyncPull();
   autoSyncReady=true;
   renderSyncStatus();
-  if(changed){ try{ location.reload(); }catch(e){} return changed; }
+  if(changed){ try{ location.reload(); }catch(e){/* navegação opcional falhou: a tela atual continua válida */} return changed; }
   /* V6.3.2: abertura também EMPURRA o que só existe neste
      aparelho (pendência de subida interrompida). */
   if(driveIsDirty())scheduleAutoSync();
@@ -2332,7 +2332,7 @@ async function autoSyncOnReturn(){
   if(autoSyncRunning)return;
   if(Date.now()-autoSyncLastPullAt<60000)return;
   const changed=await autoSyncPull();
-  if(changed){ try{ location.reload(); }catch(e){} }
+  if(changed){ try{ location.reload(); }catch(e){/* navegação opcional falhou: a tela atual continua válida */} }
 }
 /* Gancho único de gravação: TODOS os dados do app moram no
    localStorage (dias, meses e configurações passam por setItem/
@@ -2355,13 +2355,13 @@ async function autoSyncOnReturn(){
   proto.setItem=function(k,v){
     const old=typeof k==="string"?this.getItem(k):null;
     const r=origSet.call(this,k,v);
-    try{ if(old!==String(v))touch(k); }catch(e){}
+    try{ if(old!==String(v))touch(k); }catch(e){/* erro opcional ignorado de propósito: o fluxo principal segue */}
     return r;
   };
   proto.removeItem=function(k){
     const old=typeof k==="string"?this.getItem(k):null;
     const r=origRemove.call(this,k);
-    try{ if(old!==null)touch(k); }catch(e){}
+    try{ if(old!==null)touch(k); }catch(e){/* erro opcional ignorado de propósito: o fluxo principal segue */}
     return r;
   };
 })();
@@ -3071,7 +3071,7 @@ function payslipPreprocess(file){
       const c=document.createElement("canvas");
       c.width=Math.round(w*scale); c.height=Math.round(h*scale);
       const ctx=c.getContext("2d");
-      try{ctx.filter="grayscale(1) contrast(1.25)"}catch(e){}
+      try{ctx.filter="grayscale(1) contrast(1.25)"}catch(e){/* erro opcional ignorado de propósito: o fluxo principal segue */}
       ctx.drawImage(img,0,0,c.width,c.height);
       URL.revokeObjectURL(url);
       res(c);
@@ -3623,7 +3623,7 @@ function pushUndo(monthKey,dayKey){
     const rec={monthKey,snap:monthlySnapshot(monthKey),at:Date.now()};
     if(dayKey){rec.dayKey=dayKey;rec.day=rawDay(dayKey);}
     localStorage.setItem(undoKey(),JSON.stringify(rec));
-  }catch(e){}
+  }catch(e){/* armazenamento do aparelho indisponível: segue sem travar a tela */}
   renderUndoBtns();
 }
 function undoRecord(){
@@ -3640,7 +3640,7 @@ function undoLast(){
     if(rec.day)localStorage.setItem(STORAGE+"-"+rec.dayKey,JSON.stringify(rec.day));
     else localStorage.removeItem(STORAGE+"-"+rec.dayKey);
   }
-  try{localStorage.setItem(undoKey(),JSON.stringify(cur))}catch(e){}
+  try{localStorage.setItem(undoKey(),JSON.stringify(cur))}catch(e){/* armazenamento do aparelho indisponível: segue sem travar a tela */}
   renderCalendar();renderDashboard();renderHome();renderPayslipCard();renderBonusCard();renderUndoBtns();
   if(selectedKey)openDay(selectedKey);
   alert(t("undoDone"));
@@ -3689,9 +3689,9 @@ function saveMonthCfg(key,cfg){
 // altera o padrão — é o que torna os meses independentes de verdade.
 function defaultCfg(){
   const raw=localStorage.getItem(SETTINGS_PREFIX+"cfgDefaults");
-  if(raw){try{return JSON.parse(raw)}catch(e){}}
+  if(raw){try{return JSON.parse(raw)}catch(e){/* dado guardado inválido: segue com o padrão seguro */}}
   const cfg=captureCfg();
-  try{localStorage.setItem(SETTINGS_PREFIX+"cfgDefaults",JSON.stringify(cfg))}catch(e){}
+  try{localStorage.setItem(SETTINGS_PREFIX+"cfgDefaults",JSON.stringify(cfg))}catch(e){/* dado guardado inválido: segue com o padrão seguro */}
   return cfg;
 }
 function applyMonthCfg(){
@@ -4380,7 +4380,7 @@ function applyCycleChoice(D){
   try{
     localStorage.setItem(SETTINGS_PREFIX+"cycleCloseDay",D?String(D):"0");
     localStorage.setItem(SETTINGS_PREFIX+"cycleStartDay",D?String(cycleStartDayForClose(D)):"1");
-  }catch(e){}
+  }catch(e){/* armazenamento do aparelho indisponível: segue sem travar a tela */}
   refreshAllEstimatesFor(activeEmployee);
   viewPeriodOf(todayKey());
   fillCycleCard();
@@ -4499,7 +4499,7 @@ loadStdScheduleUI();
 // Tipos: work | off | holiday. Yukiu de verdade continua no registro do dia.
 function factoryCal(){
   try{const c=JSON.parse(localStorage.getItem(SETTINGS_PREFIX+"factoryCal")||"null");
-    if(c&&Array.isArray(c.pattern))return {pattern:c.pattern,months:c.months||{},planned:c.planned||[]};}catch(e){}
+    if(c&&Array.isArray(c.pattern))return {pattern:c.pattern,months:c.months||{},planned:c.planned||[]};}catch(e){/* dado guardado inválido: segue com o padrão seguro */}
   return {pattern:["off","work","work","work","work","work","off"],months:{},planned:[]};
 }
 function saveFactoryCal(c){localStorage.setItem(SETTINGS_PREFIX+"factoryCal",JSON.stringify(c))}
@@ -4811,7 +4811,7 @@ employees.forEach(emp=>{
     try{
       localStorage.setItem(p+"cycleCloseDay",String(CYCLE_DEFAULT_CLOSE));
       localStorage.setItem(p+"cycleStartDay",String(cycleStartDayForClose(CYCLE_DEFAULT_CLOSE)));
-    }catch(e){}
+    }catch(e){/* armazenamento do aparelho indisponível: segue sem travar a tela */}
     refreshAllEstimatesFor(emp);
   }
 });
@@ -4823,4 +4823,4 @@ applyMonthCfg();
 calculate();renderCalendar();renderDashboard();
 renderUndoBtns();
 
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{}));
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{/* sem service worker: o app segue online do mesmo jeito */}));
