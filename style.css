@@ -543,7 +543,7 @@ body.calcOn .result.expanded>div{display:flex}
 #historyPeriod{margin:2px 0 8px}
 
 
-/* Trava Salro (V6.7.0): app pago, conta Salro; quem já usa não é interrompido */
+/* Trava Salro (V6.7.1): app pago, conta Salro; quem já usa não é interrompido */
 html.salro-travado body>*:not(#salroTrava){visibility:hidden}
 #salroTrava{position:fixed;inset:0;z-index:9999;background:#F7F9FC;color:#103F7D;
   display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 16px 40px;visibility:visible}
@@ -556,7 +556,14 @@ html.salro-travado body>*:not(#salroTrava){visibility:hidden}
 .salroTravaMotivo{background:#FFF3E0;border:1px solid #CD9264;border-radius:12px;padding:10px 12px}
 .salroTravaCard label{display:block;font-weight:700;margin:12px 0 0}
 .salroTravaCard input{width:100%;box-sizing:border-box;margin-top:6px;padding:13px;font-size:17px;
-  border:1.5px solid #9DB8D9;border-radius:12px;background:#F7F9FC;color:#103F7D}
+  border:1.5px solid #7FA6D6;border-radius:12px;background:#fff;color:#091835;
+  -webkit-text-fill-color:#091835;caret-color:#14509B;opacity:1;filter:none!important}
+/* O olho "Ocultar valores" borra inputs do app; login NUNCA pode borrar:
+   e-mail/código legíveis ao digitar, senha só com os pontinhos normais. */
+#salroTrava input:not([type="password"]){-webkit-text-security:none!important;text-security:none!important}
+#salroTrava input[type="password"]{-webkit-text-security:disc;text-security:disc}
+#salroTrava input:focus{outline:3px solid #CD9264;outline-offset:1px;border-color:#14509B;background:#fff}
+#salroTrava input::placeholder{color:#5B718C;-webkit-text-fill-color:#5B718C;opacity:1}
 .salroTravaMsg{min-height:22px;font-weight:700}
 .salroTravaPrincipal,.salroTravaSecundario,.salroTravaComprar{display:block;width:100%;box-sizing:border-box;
   text-align:center;padding:15px;margin-top:10px;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;text-decoration:none}
