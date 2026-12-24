@@ -309,3 +309,46 @@ test('fmtHours, normalização do holerite, faixa de dedução e hora extra 1,25
   assert.equal(comp.overtime, 2500);
   assert.equal(comp.total, 10500);
 });
+
+test('OCR holerite tabela: posição casa coluna, fuzzy, sinal pela conta (V6.7.3)', () => {
+  // Layout sintético (valores fictícios): rótulo em cima, valor embaixo
+  // na mesma coluna, coluna vazia no meio, 1 kanji trocado pelo OCR,
+  // valor quebrado em fragmentos e imposto devolvido sem o sinal.
+  const p = extrair('const PAYSLIP_TERMS=', '// ---------- V5.7: OCR', {}, ['parsePayslip']);
+  const W = (text, x0, y0, x1, y1) => ({ text, bbox: { x0, y0, x1, y1 } });
+  const words = [
+    W('出勤日数', 190, 260, 275, 280), W('20.0', 255, 293, 300, 310),
+    W('基本給', 180, 400, 285, 425), W('食事手当', 660, 400, 765, 425),
+    W('200,', 220, 460, 260, 478), W('000', 268, 460, 300, 478),
+    W('3,000', 708, 460, 764, 478),
+    W('残業手当', 1400, 488, 1540, 508),
+    W('50,', 1460, 544, 1498, 562), W('000', 1506, 544, 1538, 562),
+    W('健康保険料', 180, 564, 300, 590), W('厚生年金保険', 325, 564, 475, 590),
+    W('殿用保険料', 645, 564, 767, 590), W('所得税', 807, 564, 924, 590),
+    W('10,', 235, 629, 260, 648), W('000', 268, 629, 300, 648),
+    W('20,000', 388, 629, 456, 648), W('1,000', 708, 629, 764, 648),
+    W('5,', 852, 630, 878, 648), W('000', 886, 629, 919, 648),
+    W('総支給金額', 490, 738, 612, 772), W('控除合計額', 648, 738, 767, 772),
+    W('差引支給額', 807, 738, 920, 772),
+    W('253,000', 531, 799, 610, 818), W('26,000', 700, 799, 765, 818),
+    W('227,000', 844, 799, 920, 818),
+  ];
+  const lines = [
+    { words: words.slice(0, 1) }, { words: words.slice(2, 4) },
+    { words: words.slice(7, 8) }, { words: words.slice(10, 14) },
+    { words: words.slice(20, 23) },
+  ];
+  const texto = '出勤日数 20.0 基本給 食事手当 200,000 3,000 残業手当 50,000 ' +
+    '健康保険料 厚生年金保険 殿用保険料 所得税 10,000 20,000 1,000 5,000 ' +
+    '総支給金額 控除合計額 差引支給額 253,000 26,000 227,000';
+  const out = p.parsePayslip(texto, { words, lines });
+  assert.equal(out.days, 20);
+  assert.equal(out.gross, 253000);
+  assert.equal(out.dedTotal, 26000);
+  assert.equal(out.net, 227000);
+  const earn = Object.fromEntries(out.earnings.map((l) => [l.term, l.amount]));
+  assert.deepEqual(earn, { basePay: 200000, mealAllow: 3000, overtimePay: 50000 });
+  const ded = Object.fromEntries(out.deductions.map((l) => [l.term, l.amount]));
+  // imposto devolvido: sinal só vira porque 10+20+1-5 = 26 fecha exato
+  assert.deepEqual(ded, { healthIns: 10000, pension: 20000, employmentIns: 1000, incomeTax: -5000 });
+});
