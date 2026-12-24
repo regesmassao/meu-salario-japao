@@ -352,3 +352,72 @@ test('OCR holerite tabela: posição casa coluna, fuzzy, sinal pela conta (V6.7.
   // imposto devolvido: sinal só vira porque 10+20+1-5 = 26 fecha exato
   assert.deepEqual(ded, { healthIns: 10000, pension: 20000, employmentIns: 1000, incomeTax: -5000 });
 });
+
+test('V6.7.4: jornada 7h45, folga +25 e faixa acima de 60h (holerite dez/2026)', () => {
+  const ls = storageFake({
+    'msj-stdIn': '08:00', 'msj-stdOut': '17:00',
+    'msj-stdBreaks': JSON.stringify([{ out: '12:00', in: '13:15' }]),
+    'msj-factoryCal': JSON.stringify({
+      pattern: ['off', 'work', 'work', 'work', 'work', 'work', 'off'],
+      months: {}, planned: [],
+    }),
+  });
+  const f = extrair('function factoryCalFor(', 'function fmtHours(',
+    { localStorage: ls, SETTINGS_PREFIX: 'msj-',
+      timeMinutes: (t) => { if (!t) return null; const p = t.split(':').map(Number); return p[0] * 60 + p[1]; },
+      duration: (a, b) => { let d = b - a; if (d < 0) d += 1440; return d; },
+      parseKey: (key) => { const [y, m, d] = key.split('-').map(Number); return { y, m: m - 1, d }; },
+      jpHoliday: (y, m, d) => m === 0 && d === 1 },
+    ['calcDay', 'calcDayFor', 'normalDayMinutesFor', 'ot60Hours', 'ot60Pay']);
+  /* jornada normal sai do horário padrão: 9h de presença − 1h15 = 7h45 */
+  assert.equal(f.normalDayMinutesFor('msj-'), 465);
+  const dia = f.calcDayFor('2026-12-14', { in: '08:00', out: '18:00', breaks: [{ out: '12:00', in: '13:15' }] });
+  assert.equal(dia.normal, 7.75);
+  assert.equal(dia.overtime, 1.25);
+  /* campo explícito em Ajustes vence o horário padrão */
+  ls.setItem('msj-normalDayMinutes', '480');
+  assert.equal(f.normalDayMinutesFor('msj-'), 480);
+  ls.removeItem('msj-normalDayMinutes');
+  /* sem horário padrão nem campo: 8h da lei */
+  assert.equal(f.normalDayMinutesFor('outro-'), 480);
+  assert.equal(f.calcDay({ in: '08:00', out: '17:00', breaks: [{ out: '12:00', in: '13:00' }] }).normal, 8);
+  /* sábado trabalhado sem marcação = folga +25 (calendário salvo) */
+  const sab = f.calcDayFor('2026-11-28', { in: '08:00', out: '17:00', breaks: [{ out: '12:00', in: '13:15' }] });
+  assert.equal(sab.offRate, 25);
+  assert.equal(sab.off, 7.75);
+  assert.equal(sab.normal, 0);
+  /* +35 marcado em folga programada vira +25; em feriado legal fica +35 */
+  assert.equal(f.calcDayFor('2026-11-21', { in: '08:00', out: '12:00', off: 35 }).offRate, 25);
+  assert.equal(f.calcDayFor('2027-01-01', { in: '08:00', out: '12:00', off: 35 }).offRate, 35);
+  /* sem calendário salvo, sábado NÃO ganha folga automática */
+  const semCal = f.calcDayFor('2026-11-28', { in: '08:00', out: '17:00' }, { settings: 'novo-' });
+  assert.equal(semCal.off, 0);
+  /* faixa acima de 60h: extras + folga, +25% da taxa só no excedente */
+  assert.equal(f.ot60Hours(50, 20), 10);
+  assert.equal(f.ot60Hours(40, 10), 0);
+  assert.equal(f.ot60Hours(84.1, 0), 24.1);
+  assert.equal(f.ot60Pay(1000, 50, 20), 2500);
+});
+
+test('V6.7.4: migração de ciclo 25→15 roda uma vez, dados intactos', () => {
+  const ls = storageFake({
+    'msj-cycleCloseDay': '25', 'msj-cycleStartDay': '26', 'msj-offPercent': '35',
+    'msj-v4-2-days-2026-12-01': '{"in":"08:00","out":"17:00"}',
+  });
+  let refreshes = 0;
+  const f = extrair('function applyCycleFixV674(', 'employees.forEach(emp=>applyCycleFixV674(emp));',
+    { localStorage: ls,
+      employeeBases: () => ({ settings: 'msj-' }),
+      refreshAllEstimatesFor: () => { refreshes++; } },
+    ['applyCycleFixV674']);
+  assert.equal(f.applyCycleFixV674({ id: 'principal' }), true);
+  assert.equal(ls.getItem('msj-cycleCloseDay'), '15');
+  assert.equal(ls.getItem('msj-cycleStartDay'), '16');
+  assert.equal(ls.getItem('msj-offPercent'), '25');
+  assert.equal(ls.getItem('msj-v4-2-days-2026-12-01'), '{"in":"08:00","out":"17:00"}');
+  assert.equal(refreshes, 1);
+  /* quem volta pra 25 nos Ajustes fica: segunda abertura não força */
+  ls.setItem('msj-cycleCloseDay', '25');
+  assert.equal(f.applyCycleFixV674({ id: 'principal' }), false);
+  assert.equal(ls.getItem('msj-cycleCloseDay'), '25');
+});

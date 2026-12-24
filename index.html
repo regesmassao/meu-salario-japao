@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=6.7.3">
+<link rel="stylesheet" href="style.css?v=6.7.4">
 <script src="gate.js"></script>
 <title>Meu Salário Japão 🇯🇵</title>
 <!-- salro-olho-valores:inicio -->
@@ -153,7 +153,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
     <label><span data-i18n="normalHours">Horas normais</span><input id="normalHours" type="text" inputmode="decimal" value="160" min="0" step="0.01"></label>
     <label><span data-i18n="overtimeHours">Horas extras (25%)</span><input id="overtimeHours" type="text" inputmode="decimal" value="0h" autocomplete="off"></label>
     <label><span data-i18n="offHours">Horas em folga trabalhada</span><input id="offHours" type="text" inputmode="decimal" value="0" min="0" step="0.01"></label>
-    <label><span data-i18n="offPercent">Adicional da folga — dia todo (%)</span><input id="offPercent" type="text" inputmode="decimal" value="35" min="0" step="0.01"></label>
+    <label><span data-i18n="offPercent">Adicional da folga — dia todo (%)</span><input id="offPercent" type="text" inputmode="decimal" value="25" min="0" step="0.01"></label>
     <label><span data-i18n="nightPercent">Adicional noturno (%)</span><input id="nightPercent" type="text" inputmode="decimal" value="25" min="0" step="0.01"></label>
     <label><span data-i18n="nightHours">Horas noturnas</span><input id="nightHours" type="text" inputmode="decimal" value="0" min="0" step="0.01"></label>
     <label><span data-i18n="nightFixed">Adicional noturno por dia (¥)</span><input id="nightFixed" type="text" inputmode="decimal" value="1500" min="0"></label>
@@ -429,6 +429,10 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
     <button id="cycleCalendarBtn" class="psBtn2" type="button" data-i18n="cycleCalendarBtn">Usar o mês do calendário (dia 1 ao último dia)</button>
   </div>
   <p class="yukiuNote" id="cycleNote"></p>
+  <div class="grid">
+    <label><span data-i18n="normalDayLbl">⏱️ Horas normais por dia (jornada)</span><input id="normalDayTime" type="time" value="08:00"></label>
+  </div>
+  <p class="yukiuNote" data-i18n="normalDayNote">É a jornada normal do seu contrato: o que passar dela vira hora extra. Ex.: 7h45 no holerite = 07:45 aqui. Sem mexer, o app usa o seu horário padrão (entrada − saída − intervalos); sem horário padrão, 8h. Vale para o funcionário ativo e não apaga nem move nenhum dia lançado.</p>
 </section>
 
 <section class="card">
@@ -508,7 +512,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
 <footer class="salroFooter">
   <img src="icon-192.png" alt="" width="54" height="54">
   <p class="footerPhrase">Valorizando cada momento.</p>
-  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.7.3</p>
+  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.7.4</p>
   <p class="footerCopy"><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></p>
 </footer>
 </section>
