@@ -27,7 +27,7 @@
         if (k === 'msj-driveUrl' && (localStorage.getItem(k) || '').trim()) return true;
         if (k === 'msj-deviceOwner' && (localStorage.getItem(k) || '').trim()) return true;
       }
-    } catch (e) {}
+    } catch (e) {/* armazenamento do aparelho indisponível: segue sem travar a tela */}
     return false;
   }
 
@@ -71,7 +71,7 @@
       });
   }
   function salvarConta(email, token) {
-    try { localStorage.setItem('sm-conta', JSON.stringify({ email: email, token: token })); } catch (e) {}
+    try { localStorage.setItem('sm-conta', JSON.stringify({ email: email, token: token })); } catch (e) {/* armazenamento do aparelho indisponível: segue sem travar a tela */}
   }
   function liberar() {
     document.documentElement.classList.remove('salro-travado');
