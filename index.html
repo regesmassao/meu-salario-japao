@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6.7.1">
 <script src="gate.js"></script>
 <title>Meu Salário Japão 🇯🇵</title>
 <!-- salro-olho-valores:inicio -->
@@ -20,7 +20,7 @@ html.salro-ocultando-inicio body{opacity:0}
 .salro-eye-btn svg{width:20px;height:20px;flex:none}
 .salro-eye-btn:focus-visible{outline:3px solid #CD9264;outline-offset:2px}
 header.topbar,header.top,.hub-title-row,header>div{flex-wrap:wrap;row-gap:8px}
-body.salro-valores-ocultos input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body.salro-valores-ocultos input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(#salroTrava input),
 body.salro-valores-ocultos textarea,body.salro-valores-ocultos select{-webkit-text-security:disc;text-security:disc;filter:blur(5px)}
 body.salro-valores-ocultos :is(canvas:not(#qrCanvas),.bars,.barTrack,.catbar-track,.alloc-track,.meta-track,.prov-chart,.mc-bars,.propbar,.barra,progress,meter){filter:blur(7px)}
 body.salro-valores-ocultos svg[role="img"]:not(#hubSvg){filter:blur(7px)}
@@ -508,7 +508,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
 <footer class="salroFooter">
   <img src="icon-192.png" alt="" width="54" height="54">
   <p class="footerPhrase">Valorizando cada momento.</p>
-  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.7.0</p>
+  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.7.1</p>
   <p class="footerCopy"><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></p>
 </footer>
 </section>
