@@ -3019,9 +3019,144 @@ function psLinePass(rawText){
   }
   return{terms,totals,days};
 }
-function parsePayslip(rawText){
+
+// ---------- V6.7.3: passe por posição (caixas do OCR) ----------
+// No layout em tabela (rótulo em cima, valor embaixo na mesma coluna),
+// texto corrido mistura as colunas: rótulo vizinho borrado ou coluna
+// vazia quebra a contagem. Este passe usa as caixas (bbox) que o
+// Tesseract devolve: cada rótulo casa com o valor logo abaixo dele,
+// na mesma faixa de x. Valor usado uma vez só; o que não casa fica
+// em branco, nunca inventado.
+function psBoxNorm(t){
+  return (t||"").replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[\s|]/g,"");
+}
+function psBoxTokens(words){
+  const soltas=(words||[]).filter(w=>w&&w.bbox&&psBoxNorm(w.text))
+    .map(w=>({text:psBoxNorm(w.text),x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1}))
+    .sort((a,b)=>a.y0-b.y0||a.x0-b.x0);
+  // Agrupa por linha antes de juntar fragmentos: ordenar só por y
+  // intercala "32," e "897" com os outros valores da mesma linha.
+  const linhas=[];
+  for(const w of soltas){
+    const linha=linhas.find(l=>Math.abs(l[0].y0-w.y0)<Math.max(8,(w.y1-w.y0)*0.6));
+    if(linha)linha.push(w);else linhas.push([w]);
+  }
+  const ws=linhas.flatMap(l=>l.sort((a,b)=>a.x0-b.x0));
+  // Junta fragmentos do mesmo valor: "200," + "000" na mesma linha.
+  const merged=[];
+  for(const w of ws){
+    const prev=merged[merged.length-1];
+    if(prev&&/^-?\d{1,3}[.,]$/.test(prev.text)&&/^\d{3}$/.test(w.text)
+      &&Math.abs(w.y0-prev.y0)<Math.max(8,prev.y1-prev.y0)&&w.x0-prev.x1<60){
+      prev.text+=w.text;prev.x1=w.x1;prev.y1=Math.max(prev.y1,w.y1);continue;
+    }
+    merged.push({...w});
+  }
+  const out=[];
+  for(const w of merged){
+    const m=w.text.match(/^(-|−|△|▲)?(\d{1,3}(?:[.,]\d{3})+|\d+\.\d+|\d+)$/);
+    if(!m)continue;
+    const raw=m[2],dec=raw.split(/[.,]/).pop();
+    const isInt=dec.length===3||(raw.indexOf(".")<0&&raw.indexOf(",")<0);
+    let v=isInt?Number(raw.replace(/[.,]/g,"")):parseFloat(raw);
+    if(m[1])v=-v;
+    if(Number.isFinite(v))out.push({v,isInt,x0:w.x0,y0:w.y0,x1:w.x1,y1:w.y1,cx:(w.x0+w.x1)/2});
+  }
+  return out;
+}
+function psBoxLabelHits(lines,words){
+  // Reconstrói cada linha como texto corrido com a posição x de cada
+  // caractere, pra achar o rótulo mesmo quebrado em palavras.
+  let rows=[];
+  if(lines&&lines.length){
+    rows=lines.filter(l=>l&&l.words&&l.words.length).map(l=>l.words);
+  }else{
+    const ws=(words||[]).filter(w=>w&&w.bbox).slice().sort((a,b)=>a.bbox.y0-b.bbox.y0||a.bbox.x0-b.bbox.x0);
+    for(const w of ws){
+      const row=rows.find(r=>Math.abs(r[0].bbox.y0-w.bbox.y0)<Math.max(8,(w.bbox.y1-w.bbox.y0)*0.6));
+      if(row)row.push(w);else rows.push([w]);
+    }
+  }
+  const targets=[];
+  for(const term of PAYSLIP_TERMS){if(!PS_NO_LINE.has(term.id))targets.push({key:term.id,aliases:term.match})}
+  for(const t of PS_TOTAL_ALIASES)targets.push({key:"total:"+t.field,aliases:t.aliases});
+  targets.push({key:"days",aliases:["出勤日数","勤務日数","就労日数"]});
+  const hits=[];
+  for(const rowWords of rows){
+    const ws=rowWords.filter(w=>w&&w.bbox&&psBoxNorm(w.text)).sort((a,b)=>a.bbox.x0-b.bbox.x0);
+    if(!ws.length)continue;
+    let text="";const pos=[];
+    for(const w of ws){
+      const t=psBoxNorm(w.text),span=Math.max(1,w.bbox.x1-w.bbox.x0);
+      for(let i=0;i<t.length;i++)pos.push({x0:w.bbox.x0+span*i/t.length,x1:w.bbox.x0+span*(i+1)/t.length,y0:w.bbox.y0,y1:w.bbox.y1});
+      text+=t;
+    }
+    for(const tg of targets){
+      let best=null;
+      for(const alias of tg.aliases){
+        let idx=text.indexOf(alias);
+        if(idx<0&&alias.length>=5){
+          // OCR troca 1 kanji do rótulo (雇用保険料 → 殿用保険料):
+          // aceita 1 letra diferente em rótulo longo; a posição da
+          // coluna e a conta dos totais conferem o resto.
+          for(let i=0;i+alias.length<=text.length&&idx<0;i++){
+            let diff=0;
+            for(let k=0;k<alias.length;k++)if(text[i+k]!==alias[k])diff++;
+            if(diff===1)idx=i;
+          }
+        }
+        if(idx>=0&&(!best||alias.length>best.len))best={idx,len:alias.length};
+      }
+      if(!best)continue;
+      const a=pos[best.idx],b=pos[best.idx+best.len-1];
+      if(a&&b)hits.push({key:tg.key,x0:a.x0,x1:b.x1,y0:Math.min(a.y0,b.y0),y1:Math.max(a.y1,b.y1),cx:(a.x0+b.x1)/2});
+    }
+  }
+  return hits;
+}
+function psBoxPass(ocrData){
+  const out={terms:{},totals:{gross:null,dedTotal:null,net:null},days:null};
+  if(!ocrData||!ocrData.words||!ocrData.words.length)return out;
+  const tokens=psBoxTokens(ocrData.words);
+  const hits=psBoxLabelHits(ocrData.lines,ocrData.words);
+  const pairs=[];
+  for(const h of hits){
+    const hgt=Math.max(10,h.y1-h.y0),tol=Math.max(34,(h.x1-h.x0)*0.65);
+    for(const tk of tokens){
+      const isDays=h.key==="days";
+      if(isDays){if(!(tk.v>0&&tk.v<=40))continue}
+      else if(!tk.isInt||tk.v===0)continue;
+      const below=tk.y0>=h.y1-4&&tk.y0-h.y1<=Math.max(64,hgt*3.2)&&tk.cx>=h.x0-tol&&tk.cx<=h.x1+tol;
+      const right=tk.y0<h.y1&&tk.y1>h.y0&&tk.x0>=h.x1&&tk.x0-h.x1<220&&(isDays||Math.abs(tk.v)>=100);
+      if(!below&&!right)continue;
+      const score=Math.abs(tk.cx-h.cx)+(below?Math.max(0,tk.y0-h.y1)*0.5:40);
+      pairs.push({h,tk,score});
+    }
+  }
+  pairs.sort((a,b)=>a.score-b.score);
+  const usedTok=new Set(),usedKey=new Set();
+  for(const p of pairs){
+    if(usedTok.has(p.tk)||usedKey.has(p.h.key))continue;
+    usedTok.add(p.tk);usedKey.add(p.h.key);
+    if(p.h.key==="days")out.days=p.tk.v;
+    else if(p.h.key.startsWith("total:"))out.totals[p.h.key.slice(6)]=p.tk.v;
+    else out.terms[p.h.key]=p.tk.v;
+  }
+  // Totais por posição só valem se a conta fechar.
+  const t=out.totals;
+  if(!(t.gross!=null&&t.dedTotal!=null&&t.net!=null&&t.gross-t.dedTotal===t.net))
+    out.totals={gross:null,dedTotal:null,net:null};
+  return out;
+}
+function parsePayslip(rawText,ocrData){
   const out=parsePayslipFlat(rawText);
   const lp=psLinePass(rawText);
+  const bp=psBoxPass(ocrData);
+  // Posição (coluna) é a evidência mais forte: entra por cima dos
+  // passes de texto, que ficam de reserva pra foto aproximada.
+  for(const id of Object.keys(bp.terms))lp.terms[id]=bp.terms[id];
+  if(bp.days!=null)lp.days=bp.days;
+  if(bp.totals.gross!=null)lp.totals=bp.totals;
   // As linhas do passe por linhas têm prioridade sobre o passe corrido.
   for(const id of Object.keys(lp.terms)){
     const term=PAYSLIP_TERMS.find(x=>x.id===id);if(!term)continue;
@@ -3039,6 +3174,16 @@ function parsePayslip(rawText){
   if(out.gross==null&&sumE>0)out.gross=sumE;
   if(out.gross==null&&out.net!=null&&out.dedTotal!=null)out.gross=out.net+out.dedTotal;
   if(out.net==null&&out.gross!=null&&out.dedTotal!=null)out.net=out.gross-out.dedTotal;
+  // Sinal perdido no OCR: desconto com sinal trocado (ex.: imposto
+  // devolvido no ajuste de fim de ano) só é corrigido se a conta
+  // fechar EXATA com o total de descontos do papel.
+  if(out.dedTotal!=null&&out.deductions.length){
+    const sd=out.deductions.reduce((a,l)=>a+l.amount,0);
+    if(sd!==out.dedTotal){
+      const flip=out.deductions.find(l=>sd-2*l.amount===out.dedTotal);
+      if(flip)flip.amount=-flip.amount;
+    }
+  }
   // Trava de segurança: quando os totais vieram conferidos pelo passe
   // por linhas, linhas de desconto só do passe corrido que não fecham
   // com o total são descartadas — melhor em branco do que errado.
@@ -3046,6 +3191,17 @@ function parsePayslip(rawText){
     const sd=out.deductions.reduce((a,l)=>a+l.amount,0);
     if(sd>0&&sd!==out.dedTotal)out.deductions=out.deductions.filter(l=>lp.terms[l.term]!=null);
   }
+  return out;
+}
+
+function psMergeParsed(a,b){
+  const fecha=p=>p&&p.gross!=null&&p.dedTotal!=null&&p.net!=null&&p.gross-p.dedTotal===p.net;
+  const base=fecha(a)?a:(fecha(b)?b:a),outro=base===a?b:a;
+  const out={...base,earnings:[...base.earnings],deductions:[...base.deductions]};
+  for(const f of["gross","net","dedTotal","days","otHours","nightHours","totalHours"])
+    if(out[f]==null&&outro[f]!=null)out[f]=outro[f];
+  for(const kind of["earnings","deductions"])
+    for(const l of outro[kind])if(!out[kind].some(x=>x.term===l.term))out[kind].push(l);
   return out;
 }
 // ---------- V5.7: OCR (Tesseract.js sob demanda) ----------
@@ -3061,7 +3217,7 @@ function loadTesseract(){
   });
   return tesseractLoad;
 }
-function payslipPreprocess(file){
+function payslipPreprocess(file,comContraste){
   return new Promise((res,rej)=>{
     const url=URL.createObjectURL(file);
     const img=new Image();
@@ -3071,7 +3227,7 @@ function payslipPreprocess(file){
       const c=document.createElement("canvas");
       c.width=Math.round(w*scale); c.height=Math.round(h*scale);
       const ctx=c.getContext("2d");
-      try{ctx.filter="grayscale(1) contrast(1.25)"}catch(e){/* erro opcional ignorado de propósito: o fluxo principal segue */}
+      try{ctx.filter=comContraste?"grayscale(1) contrast(1.25)":"grayscale(1)"}catch(e){/* erro opcional ignorado de propósito: o fluxo principal segue */}
       ctx.drawImage(img,0,0,c.width,c.height);
       URL.revokeObjectURL(url);
       res(c);
@@ -3097,11 +3253,24 @@ async function runPayslipOcr(file){
     // V6.1.5: sem isto o Tesseract.js usa o modo de bloco único e a
     // folha inteira sai fragmentada (os totais somem do texto). O modo
     // automático (3) segmenta a folha em linhas, como o parser espera.
-    await worker.setParameters({tessedit_pageseg_mode:"3"});
-    const canvas=await payslipPreprocess(file);
-    const {data}=await worker.recognize(canvas);
+    // V6.7.3: sem user_defined_dpi o Tesseract chuta a resolução do
+    // canvas e a folha inteira sai fragmentada (só o nome da empresa
+    // lia). Com 300 dpi a mesma foto lê rótulos e valores.
+    await worker.setParameters({tessedit_pageseg_mode:"3",user_defined_dpi:"300",preserve_interword_spaces:"1"});
+    const lerFoto=async(comContraste)=>{
+      const canvas=await payslipPreprocess(file,comContraste);
+      const {data}=await worker.recognize(canvas);
+      return parsePayslip(data&&data.text?data.text:"",data);
+    };
+    parsed=await lerFoto(false);
+    if(!parsed.gross||!parsed.net||!parsed.earnings.length){
+      // Foto de papel com sombra pode pedir contraste: segunda
+      // leitura só quando a primeira não fechou, juntando o melhor
+      // das duas (totais que fecham a conta mandam).
+      const alt=await lerFoto(true);
+      parsed=psMergeParsed(parsed,alt);
+    }
     await worker.terminate();
-    parsed=parsePayslip(data&&data.text?data.text:"");
     if(!parsed.gross&&!parsed.net&&!parsed.earnings.length&&!parsed.deductions.length)failed=true;
   }catch(e){ failed=true; }
   $("ocrStatus").classList.add("hidden");
