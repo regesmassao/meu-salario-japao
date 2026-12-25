@@ -1,33 +1,55 @@
-const CACHE="msj-v6-7-5";
-const SHELL=["./","index.html","style.css","app.js","manifest.json","gate.js"];
+/* Meu Salário Japão — service worker: rede primeiro, cache só do próprio app.
+   Segurança (Etapa 5, 2026-12-25): nunca cachear cross-origin,
+   ponte/API, resposta financeira ou URL com chave/token. Cache
+   antigo é apagado na ativação; dados do usuário (localStorage)
+   não são tocados. */
+const CACHE = "msj-v6-7-6";
+const SHELL = [
+  "./",
+  "index.html",
+  "style.css",
+  "app.js",
+  "manifest.json",
+  "gate.js"
+];
+const SHELL_PATHS = new Set(SHELL.map((u) => new URL(u, self.registration.scope).pathname));
+const SENSITIVE = ["key", "token", "chave", "senha", "password", "auth", "code"];
 
-self.addEventListener("install",e=>{
-  e.waitUntil(
+self.addEventListener("install", (event) => {
+  event.waitUntil(
     caches.open(CACHE)
-      .then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:"reload"}))))
-      .then(()=>self.skipWaiting())
+      .then((cache) => cache.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
   );
 });
 
-self.addEventListener("activate",e=>{
-  e.waitUntil(
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
     caches.keys()
-      .then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))
-      .then(()=>self.clients.claim())
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
-// Rede primeiro (V5.3.1): com internet, o app sempre carrega a
-// versão mais nova do site e atualiza a cópia local; sem internet,
-// usa a cópia salva. Antes era "cópia primeiro", e o app podia
-// ficar preso numa versão antiga mesmo com o site já atualizado.
-self.addEventListener("fetch",e=>{
-  if(e.request.method!=="GET")return;
-  e.respondWith(
-    fetch(e.request).then(r=>{
-      const copy=r.clone();
-      caches.open(CACHE).then(c=>c.put(e.request,copy));
-      return r;
-    }).catch(()=>caches.match(e.request))
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  // Fora do próprio app (ponte, API, CDN, vídeo): navegador resolve,
+  // nada entra no Cache Storage.
+  if (url.origin !== self.location.origin) return;
+  if (SENSITIVE.some((p) => url.searchParams.has(p))) return;
+  if (!SHELL_PATHS.has(url.pathname)) return;
+  event.respondWith(
+    fetch(req)
+      .then((res) => {
+        if (res.ok && res.type === "basic") {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(req, { ignoreSearch: true })
+        .then((hit) => hit || (req.mode === "navigate" ? caches.match("./index.html") : undefined)))
   );
 });
