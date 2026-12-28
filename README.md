@@ -1,8 +1,8 @@
 # Meu Salário Japão 🇯🇵
 
-**Versão atual: 4.8**
+**Versão atual: 6.7.7**
 
-Aplicativo web (PWA) para calcular o salário no Japão e controlar a jornada de trabalho. Feito para uso pessoal, em português, com valores em iene (¥).
+Aplicativo web (PWA) para calcular o salário no Japão e controlar a jornada de trabalho, com valores em iene (¥).
 
 🔗 **Acesse:** https://regesmassao.github.io/meu-salario-japao/
 
@@ -36,8 +36,14 @@ Aplicativo web (PWA) para calcular o salário no Japão e controlar a jornada de
 - Últimos 6 meses: bruto, líquido, horas trabalhadas, extras, noturnas e dias, com comparação ao mês anterior
 - **Toque na barra de um mês** para abrir aquele mês no controle de jornada e ver os dias, horários e intervalos dele
 
+### 🔍 Pesquisa e holerites traduzidos
+- Pesquise registos de jornada, salários, configurações e holerites salvos no aparelho.
+- O arquivo de holerites abre os demonstrativos registrados e apresenta os nomes e explicações das linhas no idioma selecionado, quando a linha é reconhecida pelo app.
+- Idiomas da interface: português, japonês, inglês, nepalês, vietnamita, espanhol e cingalês.
+
 ## Dados e privacidade
 - Todos os dados (dias registrados, valores da calculadora) ficam salvos **somente no aparelho** (localStorage do navegador)
+- A busca também roda localmente; ela não envia os dados do aparelho para um serviço externo.
 - Funciona offline depois de instalado, como um aplicativo
 - **Backup (desde a V4.7):** botão para exportar todos os dados num arquivo JSON e importar de volta — guarde o arquivo fora do aparelho (Arquivos, e-mail ou nuvem), porque é a única cópia que existe
 

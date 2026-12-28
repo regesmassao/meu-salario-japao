@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=6.7.6">
+<link rel="stylesheet" href="style.css?v=6.7.7">
 <script src="gate.js"></script>
 <title>Meu Salário Japão 🇯🇵</title>
 <!-- salro-olho-valores:inicio -->
@@ -38,12 +38,18 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
     <p id="syncStatus" class="syncStatus hidden"></p>
   </div>
   <div class="topBtns">
+    <button id="globalSearchToggle" class="iconBtn" type="button" data-i18n-aria="searchToggle" aria-label="Pesquisar no aplicativo">🔍</button>
     <button id="empChip" class="empChip" type="button">👤 <span id="empChipName">Reges</span> ▾</button>
     <button id="themeBtn" class="iconBtn" data-i18n-aria="themeToggle" aria-label="Alternar tema">🌙</button>
   </div>
 </header>
 
 <main>
+  <section id="globalSearchPanel" class="card globalSearch hidden" aria-label="Pesquisa no aplicativo">
+    <div class="searchHead"><div><strong data-i18n="searchTitle">Pesquisar no aplicativo</strong><p data-i18n="searchHint">Pesquise nos seus registos de jornada, salários e holerites guardados.</p></div><button id="globalSearchClose" class="smallBtn" type="button" data-i18n-aria="searchClose" aria-label="Fechar pesquisa">✕</button></div>
+    <label class="searchInputWrap"><span aria-hidden="true">🔍</span><input id="globalSearchInput" type="search" autocomplete="off" data-i18n-ph="searchPlaceholder" placeholder="Ex.: bruto, horas extras, seguro de saúde"></label>
+    <div id="globalSearchResults" class="searchResults" aria-live="polite"></div>
+  </section>
 <section class="screen active" data-screen="inicio" id="screen-inicio">
   <div class="homeHead"><span id="homeMonth"></span><span id="homePeriod" class="periodLine"></span></div>
   <div class="heroNet">
@@ -200,6 +206,8 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
   <div id="slipChecked" class="slipChecked hidden"></div>
   <button id="payslipBtn" class="primary" type="button">📷 Ler holerite</button>
   <button id="raioxBtn" class="psBtn2 hidden" type="button">🔍 Raio-X deste mês</button>
+  <button id="payslipArchiveBtn" class="psBtn2" type="button" aria-expanded="false" data-i18n="payslipArchiveBtn">📚 Ver holerites guardados e traduções</button>
+  <div id="payslipArchive" class="payslipArchive hidden" aria-live="polite"></div>
   <button id="compareBtn" class="psBtn2 hidden" type="button" data-i18n="compareBtn">⚖️ Comparar holerite × meus dias</button>
   <button id="psEditBtn" class="psBtn2 hidden" type="button" data-i18n="psEditBtn">✏️ Editar leitura salva</button>
   <button id="bonusBtn" class="psBtn2" type="button" data-i18n="bonusBtn">🎁 Lançar bônus</button>
@@ -449,6 +457,8 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
       <option value="en">English</option>
       <option value="vi">Tiếng Việt</option>
       <option value="ne">नेपाली</option>
+      <option value="es">Español</option>
+      <option value="si">සිංහල</option>
     </select>
   </label>
 </section>
@@ -512,7 +522,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
 <footer class="salroFooter">
   <img src="icon-192.png" alt="" width="54" height="54">
   <p class="footerPhrase">Valorizando cada momento.</p>
-  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.7.6</p>
+  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.7.7</p>
   <p class="footerCopy"><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></p>
 </footer>
 </section>
@@ -530,7 +540,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
   <button type="button" class="navTab" data-screen="ajustes"><span class="navIcon">⚙️</span><span data-i18n="navSettings">Ajustes</span></button>
 </nav>
 
-<script src="app.js"></script>
+<script src="app.js?v=6.7.7"></script>
 <!-- salro-olho-valores:inicio -->
 <script>
 (function(){

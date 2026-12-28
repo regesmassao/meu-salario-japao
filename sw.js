@@ -3,7 +3,7 @@
    ponte/API, resposta financeira ou URL com chave/token. Cache
    antigo é apagado na ativação; dados do usuário (localStorage)
    não são tocados. */
-const CACHE = "msj-v6-7-6";
+const CACHE = "msj-v6-7-7";
 const SHELL = [
   "./",
   "index.html",
@@ -45,7 +45,7 @@ self.addEventListener("fetch", (event) => {
       .then((res) => {
         if (res.ok && res.type === "basic") {
           const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {/* cache opcional: a resposta da rede já foi entregue */});
         }
         return res;
       })
