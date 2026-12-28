@@ -581,3 +581,28 @@ html.salro-travado body>*:not(#salroTrava){visibility:hidden}
 .salroAvisoConta button{flex:none;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
 #salroAvisoEntrar{background:#CD9264;color:#fff}
 #salroAvisoFechar{background:transparent;color:#fff;font-size:16px;padding:10px}
+
+
+/* Pesquisa local global + arquivo de holerites explicados */
+.globalSearch{margin-bottom:14px;border-top:3px solid var(--acento-do-app)}
+.searchHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.searchHead strong{font-size:17px}
+.searchHead p{margin:5px 0 12px;color:var(--texto-secundario);font-size:13px;line-height:1.4}
+.searchInputWrap{display:flex;align-items:center;gap:9px;min-height:50px;padding:0 13px;border:1.5px solid var(--linha-divisoria);border-radius:var(--raio-medio);background:var(--superficie-campo);color:var(--texto-secundario)}
+.searchInputWrap:focus-within{border-color:var(--acento-texto);box-shadow:0 0 0 3px rgba(205,146,100,.22)}
+.searchInputWrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--texto-principal);font:inherit;font-size:16px;padding:12px 0}
+.searchResults{margin-top:12px;display:grid;gap:8px}
+.searchEmpty{margin:0;padding:12px;border-radius:var(--raio-pequeno);background:var(--superficie-suave);color:var(--texto-secundario);font-size:13px}
+.searchResult{width:100%;text-align:left;border:1px solid var(--linha-divisoria);border-radius:var(--raio-medio);padding:11px 13px;background:var(--superficie-cartao);color:var(--texto-principal);cursor:pointer}
+.searchResult:focus-visible,.searchResult:hover{outline:2px solid var(--acento-do-app);outline-offset:1px}
+.searchResult strong,.searchResult span{display:block;overflow-wrap:anywhere}
+.searchResult strong{font-size:13px}
+.searchResult span{margin-top:4px;color:var(--texto-secundario);font-size:12px;line-height:1.4}
+.payslipArchive{margin:8px 0 14px;padding:12px;border:1px solid var(--linha-divisoria);border-radius:var(--raio-medio);background:var(--superficie-suave)}
+.payslipArchive h3{margin:0 0 5px;font-size:15px}
+.payslipArchive>p{margin:0 0 10px;color:var(--texto-secundario);font-size:12.5px;line-height:1.4}
+.archiveMonth{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px;padding:12px;border:1px solid var(--linha-divisoria);border-radius:var(--raio-pequeno);background:var(--superficie-cartao);color:var(--texto-principal);font:inherit;text-align:left;cursor:pointer}
+.archiveMonth span{font-weight:700}
+.archiveMonth strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.topBtns{gap:5px}.topBtns .iconBtn{width:38px;height:38px}.empChip{max-width:122px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.globalSearch,.searchResult,.archiveMonth{scroll-behavior:auto;transition:none}}
