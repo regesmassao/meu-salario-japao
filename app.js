@@ -3148,6 +3148,11 @@ async function autoSyncPull(){
     const r=await driveReadRemote();
     if(!r.exists||!r.data||!autoSyncValidBackup(r.data))return false;
     const changed=autoSyncApply(r.data);
+    const salarySummary=r.data.salarySummary;
+    if(!salarySummary||salarySummary.version!==1||salarySummary.currency!=="JPY"||!Array.isArray(salarySummary.employees)){
+      // Migra envelopes antigos para que o Recibos receba o resumo sem novo lançamento manual.
+      markDriveDirty();
+    }
     localStorage.setItem("msj-driveLastDown",String(Date.now()));
     if(r.updatedAt)localStorage.setItem("msj-driveRemoteAt",String(r.updatedAt));
     driveRenderSync();
@@ -3228,6 +3233,7 @@ async function autoSyncOnReturn(){
   if(Date.now()-autoSyncLastPullAt<60000)return;
   const changed=await autoSyncPull();
   if(changed){ try{ location.reload(); }catch(e){/* navegação opcional falhou: a tela atual continua válida */} }
+  else if(driveIsDirty())scheduleAutoSync();
 }
 /* Gancho único de gravação: TODOS os dados do app moram no
    localStorage (dias, meses e configurações passam por setItem/
