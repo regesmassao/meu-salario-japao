@@ -2634,13 +2634,55 @@ const DRIVE_KEYS=["msj-driveUrl","msj-driveKey","msj-driveLastUp","msj-driveLast
 // idioma — importar o backup de outro celular não pode trocar quem
 // está ativo neste aparelho nem de quem ele é.
 const DEVICE_KEYS=[...DRIVE_KEYS,ACTIVE_EMPLOYEE_KEY,DEVICE_OWNER_KEY,LANG_KEY,DECISION_DISMISS_KEY];
+function collectSalarySummary(){
+  const generatedAt=new Date().toISOString();
+  const summaryEmployees=[];
+  const safeEmployees=Array.isArray(employees)?employees:[];
+  for(const emp of safeEmployees){
+    if(!emp||emp.id==null||!String(emp.id).trim())continue;
+    try{
+      const bases=employeeBases(emp);
+      if(!bases||typeof bases.days!=="string"||typeof bases.months!=="string"||typeof bases.settings!=="string")continue;
+      const closeDay=cycleCloseDayFor(bases.settings);
+      const keys=new Set();
+      const monthPrefix=bases.months+"-", dayPrefix=bases.days+"-";
+      keys.add(periodKeyOf(todayISO(),closeDay));
+      for(let i=0;i<localStorage.length;i++){
+        const storageKey=localStorage.key(i);
+        if(!storageKey)continue;
+        if(storageKey.startsWith(monthPrefix)){
+          const key=storageKey.slice(monthPrefix.length);
+          if(/^\d{4}-(0[1-9]|1[0-2])$/.test(key))keys.add(key);
+        }else if(storageKey.startsWith(dayPrefix)){
+          const dayKey=storageKey.slice(dayPrefix.length);
+          if(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(dayKey))keys.add(periodKeyOf(dayKey,closeDay));
+        }
+      }
+      const periods=[];
+      for(const key of [...keys].sort()){
+        const stats=monthStatsFor(emp,key);
+        if(!stats||stats.displayGross==null||stats.displayNet==null)continue;
+        const grossValue=Number(stats.displayGross), netValue=Number(stats.displayNet);
+        if(!Number.isFinite(grossValue)||!Number.isFinite(netValue))continue;
+        const gross=Math.round(grossValue), net=Math.round(netValue);
+        if(gross<=0||net<0||gross<net)continue;
+        const range=periodRange(key,closeDay);
+        const isoDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+        periods.push({key,startDate:isoDate(range.start),endDate:isoDate(range.end),gross,net,
+          deductions:Math.max(0,gross-net),status:stats.hasPayslip===true?"payslip":"estimate",employer:typeof stats.employer==="string"?stats.employer:""});
+      }
+      summaryEmployees.push({id:String(emp.id),name:typeof emp.name==="string"?emp.name:"",periods});
+    }catch(e){/* perfil/configuração ou dado individual malformado: omite só esse perfil */}
+  }
+  return {version:1,currency:"JPY",generatedAt,employees:summaryEmployees};
+}
 function collectBackup(){
   const data={};
   for(let i=0;i<localStorage.length;i++){
     const k=localStorage.key(i);
     if(k&&k.startsWith(BACKUP_PREFIX)&&!DEVICE_KEYS.includes(k))data[k]=localStorage.getItem(k);
   }
-  return {app:"meu-salario-japao",version:1,exportedAt:new Date().toISOString(),data};
+  return {app:"meu-salario-japao",version:1,exportedAt:new Date().toISOString(),data,salarySummary:collectSalarySummary()};
 }
 function countBackupDays(data){
   // Conta os dias de TODOS os funcionários (cada um no seu prefixo).
