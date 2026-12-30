@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=6.7.7">
+<link rel="stylesheet" href="style.css?v=6.7.8">
 <script src="gate.js"></script>
 <title>Meu Salário Japão 🇯🇵</title>
 <!-- salro-olho-valores:inicio -->
@@ -58,7 +58,16 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
     <span id="homeNetPct" class="heroPct hidden"></span>
     <span id="homeNetChange" class="heroChange"></span>
     <span id="homeEstLine" class="heroEst hidden"></span>
+    <span class="heroBenefit">Você entende quanto ganhou — sem depender de tradutor.</span>
   </div>
+  <section class="card readinessCard" aria-label="Sua prontidão do mês">
+    <div class="readinessHead"><strong>Sua prontidão do mês</strong><span>Só dos seus lançamentos</span></div>
+    <div class="readyRow"><span>Dias lançados</span><div class="readyTrack"><i id="readyDaysBar"></i></div><b id="readyDaysPct">—</b></div>
+    <div class="readyRow"><span>Holerite conferido</span><div class="readyTrack"><i id="readySlipBar"></i></div><b id="readySlipPct">—</b></div>
+    <div class="readyRow"><span>Descontos entendidos</span><div class="readyTrack"><i id="readyDiscBar"></i></div><b id="readyDiscPct">—</b></div>
+    <p class="readyNote">Não é nota oficial: é o quanto do mês já está lançado e conferido por você. Estimativa continua rotulada ESTIMATIVA; o holerite substitui sem duplicar.</p>
+    <ol class="milestones"><li><b>Semana 1</b> lançar os dias</li><li><b>Semana 2</b> conferir extras</li><li><b>Semana 3</b> ler o holerite</li><li><b>Semana 4</b> fechar o mês</li></ol>
+  </section>
   <section class="decisionBox hidden" id="decisionBox" aria-live="polite">
     <p class="decisionQ" id="decisionQ"></p>
     <p class="decisionNote" id="decisionNote"></p>
@@ -522,7 +531,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
 <footer class="salroFooter">
   <img src="icon-192.png" alt="" width="54" height="54">
   <p class="footerPhrase">Valorizando cada momento.</p>
-  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.7.7</p>
+  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.7.8</p>
   <p class="footerCopy"><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></p>
 </footer>
 </section>
@@ -540,7 +549,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
   <button type="button" class="navTab" data-screen="ajustes"><span class="navIcon">⚙️</span><span data-i18n="navSettings">Ajustes</span></button>
 </nav>
 
-<script src="app.js?v=6.7.7"></script>
+<script src="app.js?v=6.7.8"></script>
 <!-- salro-olho-valores:inicio -->
 <script>
 (function(){

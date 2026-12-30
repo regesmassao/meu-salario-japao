@@ -2186,11 +2186,21 @@ function renderHome(){
   if(ev){const has=s.displayNet!=null&&prev.displayNet!=null;
     ev.textContent=has?changeText(s.displayNet,prev.displayNet):"—";
     ev.className=has?(s.displayNet>=prev.displayNet?"trendUp":"trendDown"):"";}
+  renderReadiness(s);
   renderMiniCal();
   renderPunch();
   renderDecision();
   renderBackupReminder();
   renderHomeDash();
+}
+// ---------- V6.7.8: prontidão do mês (formato novo, honesto) ----------
+// Barras derivadas só dos lançamentos reais do mês: dias lançados,
+// holerite conferido e descontos entendidos. Sem nota inventada.
+function renderReadiness(s){
+  const set=(bar,pct,v)=>{const b=$(bar),t=$(pct);if(!b||!t)return;const c=Math.max(0,Math.min(100,Math.round(v)));b.style.width=c+"%";t.textContent=c+"%";};
+  set("readyDaysBar","readyDaysPct",s.days>0?Math.min(100,s.days/22*100):0);
+  set("readySlipBar","readySlipPct",s.hasPayslip?100:0);
+  set("readyDiscBar","readyDiscPct",s.hasPayslip?100:(s.displayGross!=null?50:0));
 }
 // ---------- V6.5 redistribuição: Início vira o holerite ----------
 // Faixa marinho (hero) com o líquido grande + folha de papel embaixo:
