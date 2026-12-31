@@ -1,6 +1,6 @@
 # Meu Salário Japão 🇯🇵
 
-**Versão atual: 6.7.13**
+**Versão atual: 6.7.14**
 
 Aplicativo web (PWA) para calcular o salário no Japão e controlar a jornada de trabalho, com valores em iene (¥).
 

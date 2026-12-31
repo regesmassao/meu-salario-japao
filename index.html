@@ -10,7 +10,7 @@
 <link rel="icon" href="/meu-salario-japao/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/meu-salario-japao/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/meu-salario-japao/icon-180.png" sizes="180x180">
-<link rel="stylesheet" href="style.css?v=6.7.13">
+<link rel="stylesheet" href="style.css?v=6.7.14">
 <script src="gate.js"></script>
 <title>Meu Salário Japão 🇯🇵</title>
 <!-- salro-olho-valores:inicio -->
@@ -521,6 +521,9 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
     <label><span data-i18n="driveUrlLbl">Link do script</span><input id="driveUrl" type="url" data-i18n-ph="driveUrlPh" placeholder="Cole o link do script (termina em /exec)"></label>
     <label><span data-i18n="driveKeyLbl">Chave secreta</span><input id="driveKey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-i18n-ph="driveKeyPh" placeholder="A mesma chave colocada no script"></label>
     <button id="driveKeyToggle" class="secretToggle" type="button" aria-controls="driveKey" aria-pressed="false" aria-label="Mostrar chave secreta">👁 Mostrar chave</button>
+    <button id="driveCopyAccess" class="secretToggle" type="button" aria-label="Copiar acesso: link e chave secreta">📋 Copiar acesso</button>
+    <p class="backupReminder" id="driveCopyWarn">⚠️ Copiar acesso inclui a chave secreta — trate como senha. Cole só na Central ou no seu próprio aparelho, nunca em grupos ou com outras pessoas.</p>
+    <p class="backupReminder" id="driveCopyStatus" role="status" aria-live="polite"></p>
   </div>
   <div class="actions">
     <button id="driveSave" type="button" data-i18n="driveSaveBtn">Salvar link e chave</button>
@@ -548,7 +551,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
 <footer class="salroFooter">
   <img src="icon-192.png" alt="" width="54" height="54">
   <p class="footerPhrase">Valorizando cada momento.</p>
-  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.7.13</p>
+  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.7.14</p>
   <p class="footerCopy"><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></p>
 </footer>
 </section>
@@ -566,7 +569,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
   <button type="button" class="navTab" data-screen="ajustes"><span class="navIcon">⚙️</span><span data-i18n="navSettings">Ajustes</span></button>
 </nav>
 
-<script src="app.js?v=6.7.13"></script>
+<script src="app.js?v=6.7.14"></script>
 <!-- salro-olho-valores:inicio -->
 <script>
 (function(){

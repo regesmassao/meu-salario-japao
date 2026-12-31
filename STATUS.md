@@ -1,6 +1,6 @@
 # STATUS — Salro Salário (ler primeiro; evita reler tudo; nunca bloqueia publicar)
 
-Atualizado: 2026-12-31, V6.7.13 login memorizado só na primeira vez.
+Atualizado: 2026-12-31, V6.7.14 botão Copiar acesso (link+chave) sem desmascarar.
 
 ## Já lido
 - Repo main `e1ebc79581125fc18eddf4a8582f3d05c0e340cd` = V6.7.8 home clean
@@ -95,3 +95,27 @@ Atualizado: 2026-12-31, V6.7.13 login memorizado só na primeira vez.
   antigos atualizados (estavam vermelhos desde V6.7.12).
 - Dados do casal/sync intactos: nenhuma chave de dados tocada.
   Rollback: reverter PR V6.7.13 volta V6.7.12, dados intactos.
+
+## Feito V6.7.14 (2026-12-31, issue #56)
+- Reges: chave mascarada (V6.7.10) não dava pra copiar pra colar na
+  Central. Novo botão rotulado "📋 Copiar acesso" ao lado do olho em
+  Ajustes → Nuvem: copia "Link do script: …" + "Chave secreta: …"
+  (campo ou salvo neste aparelho) sem desmascarar — campo continua
+  type=password autocomplete=off, olho Mostrar/Ocultar intacto.
+- Aviso antes (na tela, driveCopyWarn) e depois (driveCopyStatus,
+  role=status): a cópia inclui a chave secreta, tratar como senha,
+  colar só na Central/próprio aparelho. Sem link/chave: avisa e não
+  copia nada. Clipboard moderno + fallback Safari; valor nunca
+  logado/mostrado (sem console.*).
+- Cache msj-v6-7-14, rodapé/?v=6.7.14, README 6.7.14, manual
+  v6.7.14, teste novo em test/chave-secreta.test.js + pins de versão
+  atualizados. Manifest absoluto, dados/sync/login intactos,
+  nenhuma migração.
+- Ressalva de teste: cópia local falhou na verificação de risco de
+  execução; trabalho via API/texto, sem executar código clonado
+  localmente (precedente 2026-12-31). Conferência: CI do PR
+  (sintaxe + testes do workflow) + texto ao vivo pós-merge.
+- Falta: Reges conferir no iPhone (Copiar acesso → colar na
+  Central); Figma Biblioteca Visual recebe estado final (parent).
+- Rollback: reverter o PR da V6.7.14 volta à V6.7.13 (2207f47);
+  nenhum dado local é tocado na ida nem na volta.
