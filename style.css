@@ -7,13 +7,13 @@
      --saldo-positivo/--valor-negativo valem sobre marinho/escuro;
      sobre o papel creme usam os tons fechados *-papel (leitura do
      leigo/idoso), que no tema escuro voltam aos reservados. */
-  --marinho:#091835; --creme:#FBE5BF;
+  --marinho:#091835; --creme:#FFFCF5;
   --fundo-papel:#F7F3EA; --superficie-cartao:#fffdf8;
   --texto-principal:#091835; --texto-secundario:#5b6b8c;
-  --linha-divisoria:#e7dcc4; --superficie-campo:#faf5ea;
-  --superficie-suave:#f1e9d6;
+  --linha-divisoria:rgba(9,24,53,.14); --superficie-campo:#FFFCF5;
+  --superficie-suave:#EDF0F6;
   --acento-do-app:#CD9264; --acento-texto:#a06a35;
-  --acao-principal:#091835; --texto-sobre-acao:#FBE5BF;
+  --acao-principal:#091835; --texto-sobre-acao:#FFFCF5;
   --saldo-positivo:#4ADE80; --valor-negativo:#F87171;
   --saldo-positivo-papel:#15803d; --valor-negativo-papel:#dc2626;
   --faixa-marinho:linear-gradient(135deg,#091835 0%,#1B2A4A 58%,#24365e 100%); /* gradiente só no hero (auditoria anti-IA) */
@@ -38,15 +38,15 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--fundo-papel);color:var(--texto-principal);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body.dark{
   --fundo-papel:#091835; --superficie-cartao:#1B2A4A;
-  --texto-principal:#FBE5BF; --texto-secundario:#9fb0cc;
-  --linha-divisoria:rgba(251,229,191,.16); --superficie-campo:#0d1d3d;
+  --texto-principal:#FFFCF5; --texto-secundario:#9fb0cc;
+  --linha-divisoria:rgba(255,252,245,.16); --superficie-campo:#0d1d3d;
   --superficie-suave:#16294d; --acento-texto:#CD9264;
   --saldo-positivo-papel:#4ADE80; --valor-negativo-papel:#F87171;
   --sombra-cartao:0 14px 34px rgba(0,0,0,.42),0 2px 8px rgba(0,0,0,.3);
   --bg:var(--fundo-papel); --card:var(--superficie-cartao);
   --ink:var(--texto-principal); --muted:var(--texto-secundario);
   --line:var(--linha-divisoria); --field:var(--superficie-campo);
-  --accent:var(--acento-texto); --accent2:#FBE5BF;
+  --accent:var(--acento-texto); --accent2:#FFFCF5;
   --chip:var(--superficie-suave); --shadow:var(--sombra-cartao);
   --money-pos:var(--saldo-positivo-papel); --money-neg:var(--valor-negativo-papel);
   background:#091835}
@@ -138,7 +138,7 @@ h2{letter-spacing:-.01em}
 .hidden{display:none!important}
 
 /* ---------- Resultado (cartão de saldo) ---------- */
-.result{margin-top:16px;background:var(--acao-principal);border:1px solid rgba(251,229,191,.16);border-radius:var(--raio-grande);padding:16px 18px;color:var(--creme);box-shadow:0 14px 30px rgba(9,24,53,.4)}
+.result{margin-top:16px;background:var(--acao-principal);border:1px solid rgba(255,252,245,.16);border-radius:var(--raio-grande);padding:16px 18px;color:var(--creme);box-shadow:0 14px 30px rgba(9,24,53,.4)}
 .result div{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;font-size:14px}
 .result span{opacity:.82}
 .result strong{font-variant-numeric:tabular-nums;font-size:15px}
@@ -174,14 +174,14 @@ h2{letter-spacing:-.01em}
 .days button.offDay{background:#ffedd5;color:#9a3412}
 .dark .days button.offDay{background:#431407;color:#fed7aa}
 .days button.offDay:after{background:#ea580c}
-.yukiuBox{margin-bottom:14px;padding:14px 16px;background:#faf5ea;border:1.5px solid var(--linha-divisoria);border-radius:var(--raio-medio)}
+.yukiuBox{margin-bottom:14px;padding:14px 16px;background:#FFFCF5;border:1.5px solid var(--linha-divisoria);border-radius:var(--raio-medio)}
 .dark .yukiuBox{background:#0d1d3d}
 .yukiuBox label{display:block;font-size:13px;font-weight:600}
 .yukiuStatus{margin:10px 0 0;font-size:15px;font-weight:700}
 .yukiuNote{margin:6px 0 0;font-size:12.5px;opacity:.75}
 
 /* ---------- Editor do dia ---------- */
-.editor{margin-top:16px;padding:16px;background:#faf5ea;border:1.5px solid var(--linha-divisoria);border-radius:var(--raio-grande)}
+.editor{margin-top:16px;padding:16px;background:#FFFCF5;border:1.5px solid var(--linha-divisoria);border-radius:var(--raio-grande)}
 .dark .editor{background:#0d1d3d}
 .editorTitle{display:flex;justify-content:space-between;align-items:center}
 .editorTitle h3{margin:0 0 12px;text-transform:capitalize}
@@ -302,7 +302,7 @@ footer{text-align:center;color:var(--texto-secundario);font-size:12px;padding:10
 .barEmployer{font-size:10px;color:var(--texto-secundario);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px;margin:0 auto}
 
 .pairHint{font-size:11px;color:var(--texto-secundario);text-align:center;margin-top:6px}
-.pairDetail{margin-top:8px;background:#f1e9d6;border-radius:var(--raio-pequeno);padding:8px 10px;text-align:center}
+.pairDetail{margin-top:8px;background:#EDF0F6;border-radius:var(--raio-pequeno);padding:8px 10px;text-align:center}
 .dark .pairDetail{background:#122544}
 .pairDetailHead{font-weight:700;font-size:13px;margin-bottom:4px}
 .pairDetailVals{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;margin-bottom:8px}
@@ -630,10 +630,10 @@ html.salro-travado body>*:not(#salroTrava){visibility:hidden}
    Só apresentação: nenhuma função, dado ou cálculo muda.
    Líquido maior elemento, papel claro, marinho dominante,
    cobre discreto, fonte/toque maiores, menos cartões. */
-:root{--fundo-papel:#FFF8EC;--superficie-cartao:#FFFDF8;--sombra-cartao:none;--faixa-marinho:#091835}
+:root{--fundo-papel:#FFFCF5;--superficie-cartao:#FFFDF8;--sombra-cartao:none;--faixa-marinho:#091835}
 body{font-size:16.5px;line-height:1.45}
 main{padding:18px 16px calc(118px + env(safe-area-inset-bottom))}
-.heroNet{background:#091835;border:0;border-top:4px solid var(--acento-do-app);border-radius:24px;padding:28px 22px 24px;box-shadow:none;margin-bottom:18px;color:#FFF8EC}
+.heroNet{background:#091835;border:0;border-top:4px solid var(--acento-do-app);border-radius:24px;padding:28px 22px 24px;box-shadow:none;margin-bottom:18px;color:#FFFCF5}
 .heroNet span{font-size:15px;opacity:.92}
 .heroNet strong{font-size:clamp(44px,13vw,56px);line-height:1.05;margin:8px 0 6px;font-weight:850}
 .heroNet .heroPct,.heroNet .heroChange,.heroNet .heroEst{font-size:14.5px}
@@ -682,3 +682,14 @@ main{padding:18px 16px calc(118px + env(safe-area-inset-bottom))}
 .fieldWithIcons>input{flex:1;min-width:0}
 .miniIconBtn{flex:0 0 40px;width:40px;min-height:40px;padding:0;display:grid;place-items:center;border:1.5px solid var(--linha-divisoria);border-radius:10px;background:var(--superficie-cartao);color:var(--texto-principal);cursor:pointer}
 .miniIconBtn:active{background:#CD9264;color:#091835;outline:3px solid #CD9264;outline-offset:1px}
+
+/* ===== V6.7.16 — papel quase branco quente (pedido do Reges 2026-12-31) =====
+   Padrão da casa: fundo #FFFCF5 (quase branco quente, NÃO bege #FFFCF5),
+   cartão branco, marinho médio, pouco dourado, cobre só detalhe do app.
+   Resíduo bege/creme removido do
+   tema claro; tema escuro mantém marinho com texto #FFFCF5. Sem grade de
+   fundo. Só apresentação: dado, login, chave e cálculo intactos. */
+:root{--creme:#FFFCF5;--fundo-papel:#FFFCF5;--superficie-cartao:#FFFFFF;--linha-divisoria:rgba(9,24,53,.14);--superficie-campo:#FFFCF5;--superficie-suave:#EDF0F6;--texto-sobre-acao:#FFFCF5;--chip:#EDF0F6;--line:rgba(9,24,53,.14);--field:#FFFCF5;--card:#FFFFFF;--bg:#FFFCF5}
+body{background:#FFFCF5;background-image:none}
+.heroNet{color:#FFFCF5}
+body.dark{--fundo-papel:#091835;--texto-principal:#FFFCF5;--linha-divisoria:rgba(255,252,245,.16);--accent2:#FFFCF5;background:#091835}

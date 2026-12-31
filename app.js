@@ -5331,7 +5331,7 @@ function renderHomeDash(){
     </div>`;
   }).join("");
   const parts=[
-    {id:"base",label:t("compBase"),value:comp.base,color:"#FBE5BF"},
+    {id:"base",label:t("compBase"),value:comp.base,color:"#7FA6D6"},
     {id:"overtime",label:t("compOvertime"),value:comp.overtime,color:"#CD9264"},
     {id:"night",label:t("compNight"),value:comp.night,color:"#5f7ba6"},
     {id:"off",label:t("compOff"),value:comp.off,color:"#8a6a4a"}

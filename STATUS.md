@@ -1,6 +1,6 @@
 # STATUS — Salro Salário (ler primeiro; evita reler tudo; nunca bloqueia publicar)
 
-Atualizado: 2026-12-31, V6.7.15 quadradinhos copiar/colar por campo (sem botão gigante).
+Atualizado: 2026-12-31, V6.7.16 papel quase branco quente #FFFCF5 (sem bege/creme).
 
 ## Já lido
 - Repo main `e1ebc79581125fc18eddf4a8582f3d05c0e340cd` = V6.7.8 home clean
@@ -139,3 +139,10 @@ Atualizado: 2026-12-31, V6.7.15 quadradinhos copiar/colar por campo (sem botão 
   valores fictícios; Figma Biblioteca Visual recebe estado final.
   Rollback: reverter o PR da V6.7.15 volta à V6.7.14 (8115e98),
   dados intactos.
+
+## Feito V6.7.16 (2026-12-31)
+- Padrão papel #FFFCF5: fundo quase branco quente, cartão branco, marinho
+  médio, pouco dourado, cobre só detalhe. Removidos #FFF8EC/#FBE5BF e
+  superfícies/bordas bege do tema claro; escuro marinho texto #FFFCF5.
+  Sem grade de fundo. Só CSS + cor de segmento do gráfico; dado/login/
+  chave/cálculo intactos. Cache msj-v6-7-16, manual v6.7.16.
