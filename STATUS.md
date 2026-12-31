@@ -1,6 +1,6 @@
 # STATUS — Salro Salário (ler primeiro; evita reler tudo; nunca bloqueia publicar)
 
-Atualizado: 2026-12-31, V6.7.10 chave secreta mascarada + olho mostrar/ocultar.
+Atualizado: 2026-12-31, V6.7.11 refinamento visual OJO (issue #50).
 
 ## Já lido
 - Repo main `e1ebc79581125fc18eddf4a8582f3d05c0e340cd` = V6.7.8 home clean
@@ -54,3 +54,9 @@ Atualizado: 2026-12-31, V6.7.10 chave secreta mascarada + olho mostrar/ocultar.
   mostra/oculta, sync continua (dados intactos).
 - Rollback: reverter o PR da V6.7.9 (volta à V6.7.8, commit `e1ebc79`);
   nenhum dado local é tocado na ida nem na volta.
+
+## Feito V6.7.11 (2026-12-31)
+- Direção OJO aprovada por Reges para testar como primeiro usuário: líquido maior elemento ("Você vai receber", clamp 44–56px), papel claro #FFF8EC, marinho sólido sem gradiente, cobre discreto, fonte/toque maiores (botões 58px, abas 56px, campos 52px), cartões sem sombra. Só CSS + rótulo do hero; app.js/gate.js intocados.
+- Zero função removida conferido contra auditoria: ponto polegar, calendário, calculadora, holerite busca/traduzido, casal, backup, sync chave mascarada V6.7.10.
+- Cache msj-v6-7-11, manual v6.7.11, teste test/ojo-v6711.test.js.
+- Falta: Reges testar no iPhone como primeiro usuário; Figma Biblioteca Visual recebe estado final. Rollback: reverter PR V6.7.11 volta V6.7.10 (7987453), dados intactos.
