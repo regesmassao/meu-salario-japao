@@ -24,18 +24,22 @@ Atualizado: 2026-12-31, V6.7.9 ícone escuro papel claro.
   theme-color escuros, cache `msj-v6-7-9` com os ícones no shell, rodapé
   e `?v=6.7.9`, README e manual v6.7.9. Sem mudança de dados nem de
   lógica: dias, ponto, calendário, calculadora e aba Casal intactos.
-- PNG binário: o push do conector só aceita texto UTF-8. Os 4 PNGs viajam
-  em base64 em `tools/icone-escuro-v679/` com SHA256SUMS; o workflow
-  temporário de uso único decodifica, confere o SHA-256, commita os
-  binários na branch da versão e se apaga. Se o GitHub App não tiver
-  permissão de workflows (403, como no Recibos), subir os 4 PNGs pelo
-  site do GitHub na branch e conferir os bytes antes de mergear. NÃO
-  publicar as referências sem os PNGs no lugar (o `cache.addAll` do SW
-  falharia e quebraria a atualização offline).
+- PNG binário: o push do conector só aceita texto UTF-8 e o GitHub App
+  não tem permissão de workflows (403). Os 4 PNGs subiram pelo site do
+  GitHub na branch (commit `b00fefe`) e foram conferidos byte a byte em
+  2026-12-31 contra o SHA256SUMS do relatório: icon-180 11543 B
+  `522aad73…d61a`, icon-192 12416 B `42e65d36…45e2`, icon-512 36533 B
+  `1d346b3c…1d63f`, icon-512-maskable 30644 B `c3018d2b…e25b` — todos
+  idênticos. Cores conferidas nos pixels: fundo `#090E1C`, isotipo
+  `#FFF8EC`, faísca `#CD9264`. Os temporários `tools/icone-escuro-v679/`
+  (4 `.b64` + SHA256SUMS) foram apagados da branch depois da conferência;
+  nenhum workflow temporário entrou. Testes completos 35/35 locais
+  (5 arquivos) + sintaxe + CI do PR verde; `app.js`/`gate.js`/`style.css`
+  intocados, dados do casal intactos.
 
 ## Falta
-- PNGs conferidos por SHA-256 na branch → merge na main → conferir o
-  ícone e a V6.7.9 no site ao vivo → Reges confere no iPhone (apagar e
+- Merge do PR #47 na main (só com testes verdes) → conferir o ícone e a
+  V6.7.9 no site ao vivo (SHA/versão) → Reges confere no iPhone (apagar e
   readicionar o atalho se o ícone antigo persistir; dados intactos).
 - Rollback: reverter o PR da V6.7.9 (volta à V6.7.8, commit `e1ebc79`);
   nenhum dado local é tocado na ida nem na volta.
