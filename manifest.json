@@ -3,22 +3,24 @@
   "short_name": "Meu Salário Japão",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#F7F3EA",
-  "theme_color": "#091835",
+  "background_color": "#090E1C",
+  "theme_color": "#090E1C",
   "lang": "pt-BR",
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-512-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

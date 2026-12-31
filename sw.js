@@ -3,14 +3,19 @@
    ponte/API, resposta financeira ou URL com chave/token. Cache
    antigo é apagado na ativação; dados do usuário (localStorage)
    não são tocados. */
-const CACHE = "msj-v6-7-8";
+const CACHE = "msj-v6-7-9";
 const SHELL = [
   "./",
   "index.html",
   "style.css",
   "app.js",
   "manifest.json",
-  "gate.js"
+  "gate.js",
+  "icon.svg",
+  "icon-180.png",
+  "icon-192.png",
+  "icon-512.png",
+  "icon-512-maskable.png"
 ];
 const SHELL_PATHS = new Set(SHELL.map((u) => new URL(u, self.registration.scope).pathname));
 const SENSITIVE = ["key", "token", "chave", "senha", "password", "auth", "code"];
