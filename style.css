@@ -524,9 +524,20 @@ body.calcOn .result.expanded>div{display:flex}
    frase da casa, versão visível. Nada além: sem links inventados,
    sem segunda página. */
 .salroFooter{background:var(--marinho);border-top:3px solid var(--acento-do-app);border-radius:var(--raio-grande);color:var(--creme);text-align:center;padding:22px 16px 18px;margin-top:4px}
-.salroFooter img{width:54px;height:54px;border-radius:14px;display:block;margin:0 auto}
+.salroFooter .footerIsotipo{width:42px;height:82px;object-fit:contain;display:block;margin:0 auto}
+.footerSpark{display:block;width:40px;height:3px;border-radius:999px;background:#CD9264;margin:10px auto 0}
 .footerPhrase{margin:12px 0 4px;font-size:15px;font-weight:700;color:var(--creme)}
-.footerVersion{margin:0;font-size:13px;font-weight:600;color:var(--creme);opacity:.92}
+.footerSupportBtn{min-height:48px;margin:8px auto 4px;padding:10px 18px;border:1px solid rgba(255,252,245,.35);border-radius:999px;background:transparent;color:var(--creme);font-size:14px;font-weight:700;cursor:pointer}
+.footerSupportBtn:active{background:rgba(255,252,245,.14)}
+.footerSupportForm{max-width:420px;margin:10px auto 6px;text-align:left}
+.footerSupportHint{margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--creme);opacity:.85;text-align:center}
+.footerSupportForm label{display:block;font-size:13px;font-weight:700;color:var(--creme);margin:10px 0 6px}
+.footerSupportForm input,.footerSupportForm textarea{width:100%;box-sizing:border-box;min-height:52px;padding:12px;border:1px solid rgba(255,252,245,.35);border-radius:12px;background:#FFFCF5;color:#091835;font-size:16px}
+.footerSupportTrap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.footerSupportSend{width:100%;min-height:54px;margin-top:14px;border:0;border-radius:12px;background:#FFFCF5;color:#091835;font-size:15px;font-weight:800;cursor:pointer}
+.footerSupportSend:disabled{opacity:.6}
+.footerSupportMsg{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--creme);text-align:center}
+.footerVersion{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--creme);opacity:.92}
 .footerCopy{margin:8px 0 0;font-size:11.5px;color:var(--creme);opacity:.75}
 @media (prefers-reduced-motion:reduce){
   .decisionBox{animation:none}
