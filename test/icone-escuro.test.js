@@ -27,13 +27,13 @@ test('PNGs do ícone existem nos tamanhos certos', () => {
 
 test('index aponta favicon e apple-touch novos, tema escuro, versão 6.7.11', () => {
   const html = read('index.html');
-  assert.match(html, /rel="apple-touch-icon" href="icon-180\.png" sizes="180x180"/);
-  assert.match(html, /rel="icon" href="icon-192\.png" type="image\/png" sizes="192x192"/);
-  assert.match(html, /rel="icon" href="icon\.svg" type="image\/svg\+xml"/);
+  assert.match(html, /rel="apple-touch-icon" href="\/meu-salario-japao\/icon-180\.png" sizes="180x180"/);
+  assert.match(html, /rel="icon" href="\/meu-salario-japao\/icon-192\.png" type="image\/png" sizes="192x192"/);
+  assert.match(html, /rel="icon" href="\/meu-salario-japao\/icon\.svg" type="image\/svg\+xml"/);
   assert.match(html, /name="theme-color" content="#090E1C"/);
-  assert.match(html, /V6\.7\.11/);
-  assert.match(html, /style\.css\?v=6\.7\.11/);
-  assert.match(html, /app\.js\?v=6\.7\.11/);
+  assert.match(html, /V6\.7\.13/);
+  assert.match(html, /style\.css\?v=6\.7\.13/);
+  assert.match(html, /app\.js\?v=6\.7\.13/);
 });
 
 test('manifest: 192/512 any + 512 maskable, cores escuras, atalhos intactos', () => {
@@ -41,18 +41,18 @@ test('manifest: 192/512 any + 512 maskable, cores escuras, atalhos intactos', ()
   assert.equal(m.theme_color, '#090E1C');
   assert.equal(m.background_color, '#090E1C');
   const bySrc = Object.fromEntries(m.icons.map((i) => [i.src, i]));
-  assert.equal(bySrc['icon-192.png'].purpose, 'any');
-  assert.equal(bySrc['icon-192.png'].sizes, '192x192');
-  assert.equal(bySrc['icon-512.png'].purpose, 'any');
-  assert.equal(bySrc['icon-512.png'].sizes, '512x512');
-  assert.equal(bySrc['icon-512-maskable.png'].purpose, 'maskable');
-  assert.equal(bySrc['icon-512-maskable.png'].sizes, '512x512');
+  assert.equal(bySrc['/meu-salario-japao/icon-192.png'].purpose, 'any');
+  assert.equal(bySrc['/meu-salario-japao/icon-192.png'].sizes, '192x192');
+  assert.equal(bySrc['/meu-salario-japao/icon-512.png'].purpose, 'any');
+  assert.equal(bySrc['/meu-salario-japao/icon-512.png'].sizes, '512x512');
+  assert.equal(bySrc['/meu-salario-japao/icon-512-maskable.png'].purpose, 'maskable');
+  assert.equal(bySrc['/meu-salario-japao/icon-512-maskable.png'].sizes, '512x512');
   assert.deepEqual(m.shortcuts.map((s) => s.name), ['Ponto', 'Calendário', 'Calculadora']);
 });
 
 test('service worker: cache novo e shell com os ícones novos', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = "msj-v6-7-11";/);
+  assert.match(sw, /const CACHE = "msj-v6-7-13";/);
   for (const f of ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png']) {
     assert.ok(sw.includes('"' + f + '"'), 'shell inclui ' + f);
   }
@@ -64,5 +64,5 @@ test('funções do casal não regrediram e manual/status da versão existem', ()
     assert.ok(html.includes(id), id);
   }
   assert.match(read('manual-salario-v6.7.9.md'), /ícone escuro papel claro/);
-  assert.match(read('STATUS.md'), /V6\.7\.11/);
+  assert.match(read('STATUS.md'), /V6\.7\.13/);
 });

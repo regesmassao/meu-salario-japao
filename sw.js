@@ -3,7 +3,7 @@
    ponte/API, resposta financeira ou URL com chave/token. Cache
    antigo é apagado na ativação; dados do usuário (localStorage)
    não são tocados. */
-const CACHE = "msj-v6-7-12";
+const CACHE = "msj-v6-7-13";
 const SHELL = [
   "./",
   "index.html",

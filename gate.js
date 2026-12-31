@@ -10,6 +10,30 @@
   var PRODUTO = 'salario';
   var abertoEm = Date.now();
 
+  /* Login memorizado (2026-12-31): entra só na primeira vez. A sessão
+     opaca fica no localStorage (senha nunca guardada/logada); depois da
+     1ª liberação confirmada o app abre direto e confere em segundo plano.
+     Só volta a pedir login se o servidor revogar/vencer (401) ou a conta
+     perder o produto. Erro de rede nunca apaga o login. */
+  var LS_LIBERADO = 'salro-liberado-salario';
+  function liberadoNesteAparelho(conta) {
+    try {
+      var v = JSON.parse(localStorage.getItem(LS_LIBERADO) || 'null');
+      return !!(conta && v && v.email === conta.email && v.produto === PRODUTO);
+    } catch (e) { return false; }
+  }
+  function marcarLiberado(email) {
+    try {
+      localStorage.setItem(LS_LIBERADO, JSON.stringify({ email: email, produto: PRODUTO, em: Date.now() }));
+      localStorage.setItem('sm-ultimo-email', email);
+      if (typeof navigator !== 'undefined' && navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(function () {/* segue guardado do mesmo jeito */});
+      }
+    } catch (e) {/* armazenamento indisponível: segue sem travar a tela */}
+  }
+  function esquecerLiberacao() {
+    try { localStorage.removeItem(LS_LIBERADO); } catch (e) {/* idem */}
+  }
   function tokenSalvo() {
     try {
       var c = JSON.parse(localStorage.getItem('sm-conta') || 'null');
@@ -33,6 +57,42 @@
 
   var conta = tokenSalvo();
   var existente = jaUsaNesteCelular();
+  var hashAtual = (typeof window !== 'undefined' && window.location && window.location.hash) || (typeof location !== 'undefined' && location.hash) || '';
+  var acessoMatch = hashAtual.match(/acesso=([A-Za-z0-9_-]{20,128})/);
+  if (acessoMatch) {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {/* hash fica, sem travar */}
+    document.documentElement.classList.add('salro-travado');
+    fetch(API + '/conta/link-magico', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: acessoMatch[1] })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.token && d.email) {
+        salvarConta(d.email, d.token);
+        return confirmar(d.token).then(function (r) {
+          if (r.ok) { liberar(); }
+          else mostrarTrava(r.motivo || '');
+        });
+      }
+      mostrarTrava('Este link expirou ou já foi usado. Peça um novo abaixo, sem senha.');
+    }).catch(function () {
+      if (existente) { document.documentElement.classList.remove('salro-travado'); return; }
+      mostrarTrava('Sem internet para confirmar o link. Conecte e tente de novo.');
+    });
+    return;
+  }
+  if (conta && liberadoNesteAparelho(conta)) {
+    /* Já liberado neste aparelho: abre direto, confere em segundo plano. */
+    confirmar(conta.token).then(function (r) {
+      if (r.ok) return;
+      if (r.status === 401 || r.semProduto) {
+        esquecerLiberacao();
+        if (!existente) mostrarTrava(r.motivo || 'Entre de novo para continuar.');
+        else avisoExistente();
+      }
+      /* rede/servidor instável: continua dentro, login intacto */
+    }).catch(function () {/* offline: continua dentro, dados locais intactos */});
+    return;
+  }
   if (existente && !conta) {
     document.addEventListener('DOMContentLoaded', function () { avisoExistente(); });
     return;
@@ -63,15 +123,21 @@
     return fetch(API + '/conta/eu', { headers: { Authorization: 'Bearer ' + token } })
       .then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d }; }); })
       .then(function (x) {
-        if (x.status === 401) return { ok: false, motivo: 'Sua sessão venceu. Entre de novo.' };
-        if (x.status !== 200) return { ok: false, motivo: 'Não deu para conferir agora. Tente de novo.' };
+        if (x.status === 401) return { ok: false, status: 401, motivo: 'Sua sessão venceu. Entre de novo — depois fica guardado neste celular.' };
+        if (x.status !== 200) return { ok: false, status: x.status, motivo: 'Não deu para conferir agora. Tente de novo.' };
         if (x.d.tokenNovo) salvarConta(x.d.email, x.d.tokenNovo);
-        if ((x.d.liberados || []).indexOf(PRODUTO) >= 0) return { ok: true, email: x.d.email };
-        return { ok: false, motivo: 'Esta conta ainda não tem o Salário liberado. Compre com o mesmo e-mail da conta, ou entre com o e-mail da compra.' };
+        if ((x.d.liberados || []).indexOf(PRODUTO) >= 0) { marcarLiberado(x.d.email); return { ok: true, email: x.d.email }; }
+        return { ok: false, semProduto: true, motivo: 'Esta conta ainda não tem o Salário liberado. Compre com o mesmo e-mail da conta, ou entre com o e-mail da compra.' };
       });
   }
   function salvarConta(email, token) {
-    try { localStorage.setItem('sm-conta', JSON.stringify({ email: email, token: token })); } catch (e) {/* armazenamento do aparelho indisponível: segue sem travar a tela */}
+    try {
+      localStorage.setItem('sm-conta', JSON.stringify({ email: email, token: token }));
+      localStorage.setItem('sm-ultimo-email', email);
+      if (typeof navigator !== 'undefined' && navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(function () {/* segue guardado do mesmo jeito */});
+      }
+    } catch (e) {/* armazenamento do aparelho indisponível: segue sem travar a tela */}
   }
   function liberar() {
     document.documentElement.classList.remove('salro-travado');
@@ -80,7 +146,10 @@
   }
 
   function avisoExistente() {
-    if (sessionStorage.getItem('salro-aviso-conta')) return;
+    try {
+      var dispensadoEm = Number(localStorage.getItem('salro-aviso-conta-em') || 0);
+      if (dispensadoEm && Date.now() - dispensadoEm < 30 * 86400000) return;
+    } catch (e) {/* sem armazenamento: mostra o aviso uma vez */}
     var b = document.createElement('div');
     b.className = 'salroAvisoConta';
     b.innerHTML = '<span>Você já usa o Salário neste celular. Entre na conta Salro para manter seu acesso.</span>' +
@@ -88,12 +157,16 @@
       '<button type="button" id="salroAvisoFechar" aria-label="Fechar aviso">✕</button>';
     document.body.appendChild(b);
     document.getElementById('salroAvisoFechar').onclick = function () {
-      sessionStorage.setItem('salro-aviso-conta', '1'); b.remove();
+      try { localStorage.setItem('salro-aviso-conta-em', String(Date.now())); } catch (e) {/* idem */} b.remove();
     };
     document.getElementById('salroAvisoEntrar').onclick = function () { b.remove(); mostrarTrava(''); };
   }
 
   function mostrarTrava(motivo) {
+    if (!document.body) {
+      document.addEventListener('DOMContentLoaded', function () { mostrarTrava(motivo); });
+      return;
+    }
     if (document.getElementById('salroTrava')) return;
     var t = document.createElement('div');
     t.id = 'salroTrava';
@@ -105,6 +178,7 @@
       '<p class="salroTravaTexto">Entre com o e-mail da compra. Seus dados deste celular continuam aqui, do mesmo jeito.</p>' +
       (motivo ? '<p class="salroTravaMotivo">' + motivo + '</p>' : '') +
       '<label>E-mail<input id="salroEmail" type="email" autocomplete="email" inputmode="email"></label>' +
+      '<button type="button" class="salroTravaPrincipal" id="salroLinkMagico">Receber link de entrada no e-mail (sem senha)</button>' +
       '<label>Senha<input id="salroSenha" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>' +
       '<button type="button" class="salroTravaOlhoBtn" id="salroSenhaToggle" aria-controls="salroSenha" aria-pressed="false" aria-label="Mostrar senha">👁 Mostrar senha</button>' +
       '<input id="salroSite" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
@@ -130,6 +204,7 @@
         b.setAttribute('aria-label', (show ? 'Ocultar ' : 'Mostrar ') + nome);
       };
     }
+    try { $('salroEmail').value = localStorage.getItem('sm-ultimo-email') || ''; } catch (e) {/* sem e-mail lembrado */}
     olho('salroSenha', 'salroSenhaToggle', 'senha');
     olho('salroSenhaNova', 'salroSenhaNovaToggle', 'senha nova');
     function msg(m) { $('salroMsg').textContent = m; }
@@ -150,6 +225,15 @@
         else msg(r.motivo);
       });
     }
+    $('salroLinkMagico').onclick = function () {
+      var email = $('salroEmail').value.trim().toLowerCase();
+      if (!email) { msg('Escreva seu e-mail da compra primeiro, depois toque aqui.'); return; }
+      msg('Um momento…');
+      post('/conta/link-magico/pedir', { email: email, armadilha: $('salroSite').value, tempoMs: Date.now() - abertoEm })
+        .then(function (x) {
+          msg(x.d.aviso || 'Pronto! Abra seu e-mail e toque no botão para entrar, sem digitar senha. Depois o login fica guardado neste celular.');
+        }).catch(function () { msg('Sem internet agora. Tente de novo daqui a pouco.'); });
+    };
     $('salroEntrar').onclick = function () {
       msg('Um momento…');
       post('/conta/entrar', corpo()).then(function (x) {
