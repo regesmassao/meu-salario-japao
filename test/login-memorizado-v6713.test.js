@@ -12,8 +12,8 @@ test('manifest start_url/scope/icones/shortcuts absolutos (sem 404)',()=>{
   const html=ler('index.html');
   assert.match(html,/rel="manifest" href="\/meu-salario-japao\/manifest\.json"/);
   assert.match(html,/apple-touch-icon" href="\/meu-salario-japao\/icon-180\.png"/);
-  assert.ok(html.includes('V6.7.15'));
-  assert.ok(ler('sw.js').includes('msj-v6-7-15'));
+  assert.ok(html.includes('V6.7.16'));
+  assert.ok(ler('sw.js').includes('msj-v6-7-16'));
 });
 test('gate abre direto apos 1a liberacao, confere em segundo plano',()=>{
   const g=ler('gate.js');
