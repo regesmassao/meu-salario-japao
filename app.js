@@ -5754,6 +5754,7 @@ $("mergeFile").addEventListener("change",e=>{
 $("driveUrl").value=localStorage.getItem("msj-driveUrl")||"";
 $("driveKey").value=localStorage.getItem("msj-driveKey")||"";
 $("driveSave").onclick=driveSaveConfig;
+$("driveKeyToggle").onclick=()=>{const k=$("driveKey"),b=$("driveKeyToggle"),show=k.type==="password";k.type=show?"text":"password";b.textContent=show?"🙈 Ocultar chave":"👁 Mostrar chave";b.setAttribute("aria-pressed",show?"true":"false");b.setAttribute("aria-label",show?"Ocultar chave secreta":"Mostrar chave secreta");};
 $("linkCopy").onclick=linkCopyText;
 $("driveUp").onclick=()=>{driveUpload()};
 $("driveDown").onclick=()=>{driveDownload()};
@@ -6078,7 +6079,7 @@ function initV63(){
     const h=card.querySelector("h2"); if(!h)return;
     if(/Backup|Nuvem|Salro Link/.test(h.textContent))wrapDetails(card,h.textContent.trim());
   });
-  const dk=$("driveKey"); if(dk)dk.type="password";
+  // Chave secreta já nasce type=password no HTML (V6.7.10); olho rotulado alterna.
   renderMiniCal();
 }
 
