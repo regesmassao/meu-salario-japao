@@ -31,9 +31,9 @@ test('index aponta favicon e apple-touch novos, tema escuro, versão 6.7.11', ()
   assert.match(html, /rel="icon" href="\/meu-salario-japao\/icon-192\.png" type="image\/png" sizes="192x192"/);
   assert.match(html, /rel="icon" href="\/meu-salario-japao\/icon\.svg" type="image\/svg\+xml"/);
   assert.match(html, /name="theme-color" content="#090E1C"/);
-  assert.match(html, /V6\.7\.17/);
-  assert.match(html, /style\.css\?v=6\.7\.17/);
-  assert.match(html, /app\.js\?v=6\.7\.17/);
+  assert.match(html, /V6\.7\.18/);
+  assert.match(html, /style\.css\?v=6\.7\.18/);
+  assert.match(html, /app\.js\?v=6\.7\.18/);
 });
 
 test('manifest: 192/512 any + 512 maskable, cores escuras, atalhos intactos', () => {
@@ -52,7 +52,7 @@ test('manifest: 192/512 any + 512 maskable, cores escuras, atalhos intactos', ()
 
 test('service worker: cache novo e shell com os ícones novos', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = "msj-v6-7-17";/);
+  assert.match(sw, /const CACHE = "msj-v6-7-18";/);
   for (const f of ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png']) {
     assert.ok(sw.includes('"' + f + '"'), 'shell inclui ' + f);
   }
@@ -64,5 +64,5 @@ test('funções do casal não regrediram e manual/status da versão existem', ()
     assert.ok(html.includes(id), id);
   }
   assert.match(read('manual-salario-v6.7.9.md'), /ícone escuro papel claro/);
-  assert.match(read('STATUS.md'), /V6\.7\.17/);
+  assert.match(read('STATUS.md'), /V6\.7\.18/);
 });

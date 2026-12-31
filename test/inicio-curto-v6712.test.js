@@ -17,5 +17,5 @@ test("funcoes preservadas por ID",()=>{
     assert.ok(idx.includes(`id="${id}"`),id);
 });
 test("versao e css do inicio curto",()=>{
-  assert.ok(idx.includes("V6.7.17"));assert.ok(css.includes(".homeShortcuts"));assert.ok(css.includes(".homeFold>summary"));
+  assert.ok(idx.includes("V6.7.18"));assert.ok(css.includes(".homeShortcuts"));assert.ok(css.includes(".homeFold>summary"));
 });
