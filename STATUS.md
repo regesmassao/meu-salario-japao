@@ -1,6 +1,6 @@
 # STATUS — Salro Salário (ler primeiro; evita reler tudo; nunca bloqueia publicar)
 
-Atualizado: 2026-12-31, V6.7.16 papel quase branco quente #FFFCF5 (sem bege/creme).
+Atualizado: 2026-12-31, V6.7.17 rodapé padrão (isotipo oficial + suporte).
 
 ## Já lido
 - Repo main `e1ebc79581125fc18eddf4a8582f3d05c0e340cd` = V6.7.8 home clean
@@ -146,3 +146,24 @@ Atualizado: 2026-12-31, V6.7.16 papel quase branco quente #FFFCF5 (sem bege/crem
   superfícies/bordas bege do tema claro; escuro marinho texto #FFFCF5.
   Sem grade de fundo. Só CSS + cor de segmento do gráfico; dado/login/
   chave/cálculo intactos. Cache msj-v6-7-16, manual v6.7.16.
+
+## Feito V6.7.17 (2026-12-31)
+- Auditoria rodapé: usava o ícone quadrado do app (icon-192.png), não o
+  asset isotipo oficial; faltava suporte no rodapé. Agora assina com o
+  isotipo oficial sozinho (asset salro-mark-light.png do Manual/Central,
+  sha256 c615c3af…864a0, embutido em data URI porque o push do conector
+  só aceita texto — bytes conferidos por teste), barrinha cobre #CD9264
+  só detalhe gráfico, frase "Valorizando cada momento." só no rodapé e
+  versão V6.7.17 legível embaixo.
+- Suporte no rodapé pelo canal já existente do Manual: botão "Falar com
+  o suporte" abre e-mail da compra + mensagem e envia POST /suporte no
+  Worker salro-auth com produto "salario" (honeypot + tempoMs, token da
+  conta se houver). Nenhum contato novo inventado; nenhum dado do casal
+  é enviado, só e-mail + mensagem escritos pela pessoa.
+- Cache msj-v6-7-17, rodapé/?v=6.7.17, README 6.7.17, manual v6.7.17,
+  teste test/rodape-v6717.test.js + pins de versão atualizados.
+  app.js/gate.js/dados/login/chave intactos, nenhuma migração.
+- Falta: Reges conferir no iPhone o rodapé e o botão de suporte;
+  Figma Biblioteca Visual recebe estado final (parent).
+- Rollback: reverter o PR da V6.7.17 volta à V6.7.16 (74ba2a6);
+  nenhum dado local é tocado na ida nem na volta.
