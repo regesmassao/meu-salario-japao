@@ -1,6 +1,6 @@
 # STATUS — Salro Salário (ler primeiro; evita reler tudo; nunca bloqueia publicar)
 
-Atualizado: 2026-12-31, V6.7.9 ícone escuro papel claro.
+Atualizado: 2026-12-31, V6.7.10 chave secreta mascarada + olho mostrar/ocultar.
 
 ## Já lido
 - Repo main `e1ebc79581125fc18eddf4a8582f3d05c0e340cd` = V6.7.8 home clean
@@ -37,9 +37,20 @@ Atualizado: 2026-12-31, V6.7.9 ícone escuro papel claro.
   (5 arquivos) + sintaxe + CI do PR verde; `app.js`/`gate.js`/`style.css`
   intocados, dados do casal intactos.
 
+## Feito V6.7.10 (2026-12-31)
+- Auditoria chave secreta: `driveKey` nascia `type=text` no HTML e só virava
+  password tarde no JS (initV63), sem autocomplete=off e sem olho. Agora nasce
+  `type=password` + `autocomplete=off` no HTML, com botão rotulado
+  "👁 Mostrar chave"/"🙈 Ocultar chave" (aria-pressed/aria-controls).
+- Senhas da trava (salroSenha/salroSenhaNova): já password; ganharam
+  autocomplete=off e olho rotulado mostrar/ocultar. Sem console.* em produção.
+- Cache msj-v6-7-10, rodapé/?v=6.7.10, manual v6.7.10, teste
+  test/chave-secreta.test.js. Dados/sync intactos: mesma chave localStorage
+  msj-driveKey, nenhuma migração.
+- V6.7.9 publicada: merge PR #47 na main a76a483 (2026-12-31).
+
 ## Falta
-- Merge do PR #47 na main (só com testes verdes) → conferir o ícone e a
-  V6.7.9 no site ao vivo (SHA/versão) → Reges confere no iPhone (apagar e
-  readicionar o atalho se o ícone antigo persistir; dados intactos).
+- Reges conferir no iPhone: chave com pontinhos em Ajustes → Nuvem, olho
+  mostra/oculta, sync continua (dados intactos).
 - Rollback: reverter o PR da V6.7.9 (volta à V6.7.8, commit `e1ebc79`);
   nenhum dado local é tocado na ida nem na volta.

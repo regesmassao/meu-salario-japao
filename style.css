@@ -619,3 +619,9 @@ html.salro-travado body>*:not(#salroTrava){visibility:hidden}
 .milestones{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;list-style:none;padding:0;margin:12px 0 0;font-size:12.5px}
 .milestones li{border:1px solid rgba(127,127,127,.28);border-radius:12px;padding:9px}
 @media (prefers-reduced-motion:reduce){.readyTrack i{transition:none}}
+
+/* V6.7.10: olho mostrar/ocultar da chave secreta e das senhas da trava */
+.secretToggle{justify-self:start;min-height:44px;padding:10px 14px;border:1.5px solid var(--linha-divisoria);border-radius:999px;background:var(--superficie-cartao);color:var(--texto-principal);font-weight:800;cursor:pointer}
+.secretToggle:active{outline:3px solid #CD9264;outline-offset:1px}
+.salroTravaOlhoBtn{display:block;margin:8px 0 0;min-height:44px;padding:10px 14px;border:1.5px solid #7FA6D6;border-radius:999px;background:#fff;color:#14509B;font-weight:800;cursor:pointer;font-family:inherit}
+.salroTravaOlhoBtn:active{outline:3px solid #CD9264;outline-offset:1px}

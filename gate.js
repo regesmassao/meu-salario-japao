@@ -105,20 +105,33 @@
       '<p class="salroTravaTexto">Entre com o e-mail da compra. Seus dados deste celular continuam aqui, do mesmo jeito.</p>' +
       (motivo ? '<p class="salroTravaMotivo">' + motivo + '</p>' : '') +
       '<label>E-mail<input id="salroEmail" type="email" autocomplete="email" inputmode="email"></label>' +
-      '<label>Senha<input id="salroSenha" type="password" autocomplete="current-password"></label>' +
+      '<label>Senha<input id="salroSenha" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>' +
+      '<button type="button" class="salroTravaOlhoBtn" id="salroSenhaToggle" aria-controls="salroSenha" aria-pressed="false" aria-label="Mostrar senha">👁 Mostrar senha</button>' +
       '<input id="salroSite" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
       '<p class="salroTravaMsg" id="salroMsg" role="status" aria-live="polite"></p>' +
       '<button type="button" class="salroTravaPrincipal" id="salroEntrar">Entrar</button>' +
       '<button type="button" class="salroTravaSecundario" id="salroCriar">Criar conta</button>' +
       '<button type="button" class="salroTravaLink" id="salroEsqueci">Esqueci minha senha</button>' +
       '<div id="salroReset" hidden><label>Código do e-mail (6 números)<input id="salroCodigo" inputmode="numeric" autocomplete="one-time-code"></label>' +
-      '<label>Senha nova<input id="salroSenhaNova" type="password" autocomplete="new-password"></label>' +
+      '<label>Senha nova<input id="salroSenhaNova" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>' +
+      '<button type="button" class="salroTravaOlhoBtn" id="salroSenhaNovaToggle" aria-controls="salroSenhaNova" aria-pressed="false" aria-label="Mostrar senha nova">👁 Mostrar senha nova</button>' +
       '<button type="button" class="salroTravaPrincipal" id="salroRedefinir">Salvar senha nova e entrar</button></div>' +
       '<a class="salroTravaComprar" href="https://salro.com.br/#manual">Comprar o Salário</a>' +
       '<p class="salroTravaRodape">Grátis só a Etapa 1 e o capítulo 1 do Manual. Salro — Valorizando cada momento.</p>' +
       '</div>';
     document.body.appendChild(t);
     var $ = function (id) { return document.getElementById(id); };
+    function olho(campo, botao, nome) {
+      $(botao).onclick = function () {
+        var k = $(campo), b = $(botao), show = k.type === 'password';
+        k.type = show ? 'text' : 'password';
+        b.textContent = (show ? '🙈 Ocultar ' : '👁 Mostrar ') + nome;
+        b.setAttribute('aria-pressed', show ? 'true' : 'false');
+        b.setAttribute('aria-label', (show ? 'Ocultar ' : 'Mostrar ') + nome);
+      };
+    }
+    olho('salroSenha', 'salroSenhaToggle', 'senha');
+    olho('salroSenhaNova', 'salroSenhaNovaToggle', 'senha nova');
     function msg(m) { $('salroMsg').textContent = m; }
     function corpo(extra) {
       var b = { email: $('salroEmail').value.trim().toLowerCase(), senha: $('salroSenha').value,
