@@ -655,3 +655,22 @@ main{padding:18px 16px calc(118px + env(safe-area-inset-bottom))}
 .widgetLine{min-height:56px;box-shadow:none;font-size:16px}
 .homeGrid{gap:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== V6.7.12 — Início curto (issue #52) =====
+   Só apresentação/organização: líquido, prontidão, ponto no polegar
+   e atalhos na frente; detalhe em toque-abre. Nenhuma função,
+   dado ou cálculo muda. */
+.homeShortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 18px}
+.homeShortcut{min-height:76px;border:1px solid rgba(9,24,53,.12);border-radius:18px;background:var(--superficie-cartao);color:var(--texto-principal);font:inherit;font-size:14.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:10px 4px}
+.homeShortcut .navIcon{font-size:24px;line-height:1.1}
+.homeShortcut:active{outline:3px solid var(--acento-do-app);outline-offset:1px;transform:scale(.98)}
+.homeFold{margin:0 0 14px}
+.homeFold>summary{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border:1px solid rgba(9,24,53,.12);border-radius:18px;background:var(--superficie-cartao);color:var(--texto-principal);font-size:16.5px;font-weight:800;cursor:pointer;list-style:none}
+.homeFold>summary::-webkit-details-marker{display:none}
+.homeFold>summary::after{content:"▾";font-size:20px;color:var(--acento-texto);flex:none}
+.homeFold[open]>summary{border-color:var(--acento-do-app);margin-bottom:12px}
+.homeFold[open]>summary::after{content:"▴"}
+.homeFold>summary:active{outline:3px solid var(--acento-do-app);outline-offset:1px}
+.readyFold{margin-top:10px}
+.readyFold>summary{min-height:48px;display:flex;align-items:center;padding:10px 4px;font-size:14.5px;font-weight:800;color:var(--acento-texto);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.homeShortcut:active{transform:none}}

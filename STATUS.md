@@ -60,3 +60,16 @@ Atualizado: 2026-12-31, V6.7.11 refinamento visual OJO (issue #50).
 - Zero função removida conferido contra auditoria: ponto polegar, calendário, calculadora, holerite busca/traduzido, casal, backup, sync chave mascarada V6.7.10.
 - Cache msj-v6-7-11, manual v6.7.11, teste test/ojo-v6711.test.js.
 - Falta: Reges testar no iPhone como primeiro usuário; Figma Biblioteca Visual recebe estado final. Rollback: reverter PR V6.7.11 volta V6.7.10 (7987453), dados intactos.
+
+## Feito V6.7.12 (2026-12-31)
+- Início curto (issue #52): líquido gigante, prontidão, ponto fixo no
+  polegar e atalhos Calendário/Calculadora/Holerite/Casal na frente.
+  Holerite (linhas + ler foto/bônus/arquivo), ponto de hoje, calendário
+  da fábrica (yukiu/setup/importar) e painel/números viraram toque-abre
+  (<details>); nota/marcos da prontidão também dobrados.
+- Zero função removida: mesmos IDs, app.js/gate.js intocados, dados e
+  sync intactos. Cache msj-v6-7-12, manual v6.7.12, teste
+  test/inicio-curto-v6712.test.js.
+- Falta: Reges conferir no iPhone o Início curto; foto antes/depois
+  valores fictícios; Figma Biblioteca Visual recebe estado final.
+  Rollback: reverter PR V6.7.12 volta V6.7.11, dados intactos.

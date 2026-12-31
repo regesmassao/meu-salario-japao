@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-180.png" sizes="180x180">
-<link rel="stylesheet" href="style.css?v=6.7.11">
+<link rel="stylesheet" href="style.css?v=6.7.12">
 <script src="gate.js"></script>
 <title>Meu Salário Japão 🇯🇵</title>
 <!-- salro-olho-valores:inicio -->
@@ -66,9 +66,17 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
     <div class="readyRow"><span>Dias lançados</span><div class="readyTrack"><i id="readyDaysBar"></i></div><b id="readyDaysPct">—</b></div>
     <div class="readyRow"><span>Holerite conferido</span><div class="readyTrack"><i id="readySlipBar"></i></div><b id="readySlipPct">—</b></div>
     <div class="readyRow"><span>Descontos entendidos</span><div class="readyTrack"><i id="readyDiscBar"></i></div><b id="readyDiscPct">—</b></div>
+    <details class="readyFold"><summary>Como ler a prontidão — toque para abrir</summary>
     <p class="readyNote">Não é nota oficial: é o quanto do mês já está lançado e conferido por você. Estimativa continua rotulada ESTIMATIVA; o holerite substitui sem duplicar.</p>
     <ol class="milestones"><li><b>Semana 1</b> lançar os dias</li><li><b>Semana 2</b> conferir extras</li><li><b>Semana 3</b> ler o holerite</li><li><b>Semana 4</b> fechar o mês</li></ol>
+    </details>
   </section>
+  <nav class="homeShortcuts" aria-label="Atalhos do Início">
+    <button type="button" class="navTab homeShortcut" data-screen="jornada"><span class="navIcon">📅</span><span>Calendário</span></button>
+    <button type="button" class="navTab homeShortcut" data-screen="calculadora"><span class="navIcon">💴</span><span>Calculadora</span></button>
+    <button type="button" class="homeShortcut" onclick="var f=document.getElementById('fold-holerite');f.open=true;f.scrollIntoView({behavior:'smooth',block:'start'})"><span class="navIcon">🧾</span><span>Holerite</span></button>
+    <button type="button" class="navTab homeShortcut" data-screen="casal"><span class="navIcon">👥</span><span>Casal</span></button>
+  </nav>
   <section class="decisionBox hidden" id="decisionBox" aria-live="polite">
     <p class="decisionQ" id="decisionQ"></p>
     <p class="decisionNote" id="decisionNote"></p>
@@ -77,17 +85,87 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
       <button id="decisionLater" class="decisionLater" type="button"></button>
     </div>
   </section>
+  <details class="homeFold" id="fold-holerite"><summary>🧾 Holerite do mês — toque para abrir</summary>
   <section class="slipSheet" id="homeSlip">
     <div class="slipHead"><strong data-i18n="slipCardTitle">🧾 Holerite do mês</strong><span data-i18n="slipTapHint">Toque numa linha para ver o detalhe</span></div>
     <div id="homeSlipLines"></div>
     <div id="homeSlipDetail" class="slipDetail hidden"></div>
   </section>
+<section class="card" id="payslipCard">
+  <h2 data-i18n="slipCardTitle">🧾 Holerite do mês</h2>
+  <p data-i18n="slipIntro">Ao receber o holerite, fotografe ele aqui: o app lê os totais, grava o mês com os valores oficiais e explica cada linha.</p>
+  <p class="slipHint" data-i18n="slipHint">Dica de foto: aproxime bem os quadros de totais (parte de cima do holerite), com boa luz e a folha reta. A foto fica só no seu aparelho.</p>
+  <div id="slipChecked" class="slipChecked hidden"></div>
+  <button id="payslipBtn" class="primary" type="button">📷 Ler holerite</button>
+  <button id="raioxBtn" class="psBtn2 hidden" type="button">🔍 Raio-X deste mês</button>
+  <button id="payslipArchiveBtn" class="psBtn2" type="button" aria-expanded="false" data-i18n="payslipArchiveBtn">📚 Ver holerites guardados e traduções</button>
+  <div id="payslipArchive" class="payslipArchive hidden" aria-live="polite"></div>
+  <button id="compareBtn" class="psBtn2 hidden" type="button" data-i18n="compareBtn">⚖️ Comparar holerite × meus dias</button>
+  <button id="psEditBtn" class="psBtn2 hidden" type="button" data-i18n="psEditBtn">✏️ Editar leitura salva</button>
+  <button id="bonusBtn" class="psBtn2" type="button" data-i18n="bonusBtn">🎁 Lançar bônus</button>
+  <div id="bonusStatus" class="slipChecked hidden"></div>
+  <button id="bonusRemove" class="psBtn2 hidden" type="button" data-i18n="bonusRemoveBtn">Remover bônus</button>
+  <div id="bonusPanel" class="hidden">
+    <h3 data-i18n="bonusTitle">🎁 Bônus do mês</h3>
+    <p class="slipHint" data-i18n="bonusIntro">Recebeu um bônus (demonstrativo separado)? Anote aqui: ele soma no total do mês sem mexer no holerite nem no resumo do salário.</p>
+    <div class="grid">
+      <label><span data-i18n="bonusNetLbl">Valor do bônus que caiu na conta (líquido ¥)</span><input id="bonusNet" type="text" inputmode="numeric" min="0"></label>
+      <label><span data-i18n="bonusGrossLbl">Valor bruto do bônus (¥) — só se souber</span><input id="bonusGross" type="text" inputmode="numeric" min="0"></label>
+    </div>
+    <button id="bonusSave" class="primary" type="button" data-i18n="bonusSaveBtn">Salvar bônus</button>
+    <button id="bonusCancel" class="psBtn2" type="button" data-i18n="bonusCancelBtn">Cancelar</button>
+  </div>
+  <div id="comparePanel" class="hidden">
+    <h3 data-i18n="compareTitle">⚖️ Holerite × meus dias lançados</h3>
+    <div id="compareBody"></div>
+    <button id="compareClose" class="psBtn2" type="button" data-i18n="raioxClose">Fechar</button>
+  </div>
+  <input id="payslipFile" type="file" accept="image/*" class="hidden">
+  <div id="payslipPanel" class="hidden">
+    <div id="ocrStatus" class="hidden">
+      <p id="ocrStatusText"></p>
+      <div class="ocrBarWrap"><div id="ocrBar"></div></div>
+    </div>
+    <div id="payslipReview" class="hidden">
+      <h3 data-i18n="reviewTitle">Confira a leitura e corrija o que estiver errado</h3>
+      <p id="ocrFailNote" class="psFail hidden" data-i18n="ocrFail">Não consegui ler tudo desta foto. Confira e complete os valores abaixo — dá pra salvar mesmo assim.</p>
+      <div class="grid">
+        <label><span data-i18n="psGrossLbl">Bruto total (¥)</span><input id="psGross" type="text" inputmode="numeric" min="0"></label>
+        <label><span data-i18n="psNetLbl">Líquido (¥)</span><input id="psNet" type="text" inputmode="numeric" min="0"></label>
+        <label><span data-i18n="psDaysLbl">Dias trabalhados</span><input id="psDays" type="text" inputmode="decimal" min="0" step="0.5"></label>
+        <label><span data-i18n="psOtLbl">Horas extras (h)</span><input id="psOt" type="text" inputmode="decimal" min="0" step="0.01"></label>
+        <label><span data-i18n="psNightLbl">Horas noturnas (h)</span><input id="psNight" type="text" inputmode="decimal" min="0" step="0.01"></label>
+        <label><span data-i18n="psEmployerLbl">Empresa deste holerite</span><input id="psEmployer" type="text"></label>
+      </div>
+      <h3 data-i18n="psEarnTitle">💴 Pagamentos</h3>
+      <div id="psEarnLines"></div>
+      <button id="psAddEarn" class="psBtn2" type="button" data-i18n="psAddLine">＋ Adicionar linha</button>
+      <h3 data-i18n="psDedTitle">🧾 Descontos</h3>
+      <div id="psDedLines"></div>
+      <button id="psAddDed" class="psBtn2" type="button" data-i18n="psAddLine">＋ Adicionar linha</button>
+      <p id="psCheck" class="psCheck"></p>
+      <p class="psDisclaimer" data-i18n="slipDisclaimer">Guarde o holerite original (papel ou PDF da empresa). Este app apenas organiza e explica as informações — ele não substitui o documento oficial. Para prefeitura, impostos ou qualquer questão com o empregador, vale sempre o original.</p>
+      <button id="psSave" class="primary" type="button" data-i18n="psSaveBtn">Salvar leitura do mês</button>
+      <button id="psCancel" class="psBtn2" type="button" data-i18n="psCancelBtn">Cancelar</button>
+    </div>
+  </div>
+  <div id="raioxPanel" class="hidden">
+    <h3 id="raioxTitle">🔍 Raio-X</h3>
+    <div id="raioxBody"></div>
+    <p class="psDisclaimer" data-i18n="raioxDisclaimer">Explicação educativa, a partir da leitura salva. Não substitui o holerite original nem orientação profissional (contador, advogado ou Hello Work).</p>
+    <button id="raioxClose" class="psBtn2" type="button" data-i18n="raioxClose">Fechar</button>
+  </div>
+</section>
+  </details>
+  <details class="homeFold" id="fold-ponto"><summary>⏰ Ponto de hoje — toque para abrir</summary>
   <div class="card punchCard">
     <div class="punchHead"><span data-i18n="punchTitle">⏰ Ponto de hoje</span><span id="punchClock" class="punchClock">--:--:--</span></div>
     <p id="punchStatus" class="punchStatus"></p>
     <p class="punchThumbHint" data-i18n="punchThumbHint">👇 O botão do ponto fica fixo embaixo, perto do polegar.</p>
     <button id="punchStd" class="punchStdBtn hidden" type="button" data-i18n="punchStdBtn">Lançar o dia pelo horário padrão</button>
   </div>
+  </details>
+  <details class="homeFold" id="fold-calendario"><summary>📅 Calendário da fábrica — toque para abrir</summary>
     <div class="card miniCalCard" id="miniCalCard">
     <div class="miniCalHead"><strong>📅 Calendário da fábrica</strong><button id="factorySetupBtn" class="smallBtn" type="button">Montar calendário</button></div>
     <div class="week miniWeek"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
@@ -108,6 +186,8 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
       <p class="yukiuNote">Legenda: <b>T</b> trabalho · <b>F</b> folga · <b style="color:#dc2626">祝 feriado</b> · <b>🏖️ yukiu</b> · <b>☆ yukiu pretendido</b>. Toque num dia para abrir o editor.</p>
     </div>
   </div>
+  </details>
+  <details class="homeFold" id="fold-painel"><summary>✦ Painel e números do mês — toque para abrir</summary>
   <div class="homeGrid" id="homeGrid">
     <button class="homeCard" id="cardGross" type="button"><span class="hcIcon">💴</span><span class="hcLabel" id="lblGross">Bruto</span><strong id="homeGross">—</strong><span class="hcHint">Toque para ver</span></button>
     <button class="homeCard" id="cardDays" type="button"><span class="hcIcon">📅</span><span class="hcLabel" id="lblDays">Dias trabalhados</span><strong id="homeDays">—</strong><span class="hcHint">Toque para ver</span></button>
@@ -141,6 +221,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
   </section>
 
 
+  </details>
   <div id="homeBackupAlert" class="backupAlert hidden">
     <span id="homeBackupText"></span>
     <button id="homeBackupBtn" type="button" data-i18n="backupNowBtn">Fazer backup agora</button>
@@ -209,72 +290,6 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
   <button id="undoBtnCalc" class="psBtn2 undoBtn" type="button" data-i18n="undoBtn">↩️ Desfazer última alteração</button>
 </section>
 </section>
-<section class="card" id="payslipCard">
-  <h2 data-i18n="slipCardTitle">🧾 Holerite do mês</h2>
-  <p data-i18n="slipIntro">Ao receber o holerite, fotografe ele aqui: o app lê os totais, grava o mês com os valores oficiais e explica cada linha.</p>
-  <p class="slipHint" data-i18n="slipHint">Dica de foto: aproxime bem os quadros de totais (parte de cima do holerite), com boa luz e a folha reta. A foto fica só no seu aparelho.</p>
-  <div id="slipChecked" class="slipChecked hidden"></div>
-  <button id="payslipBtn" class="primary" type="button">📷 Ler holerite</button>
-  <button id="raioxBtn" class="psBtn2 hidden" type="button">🔍 Raio-X deste mês</button>
-  <button id="payslipArchiveBtn" class="psBtn2" type="button" aria-expanded="false" data-i18n="payslipArchiveBtn">📚 Ver holerites guardados e traduções</button>
-  <div id="payslipArchive" class="payslipArchive hidden" aria-live="polite"></div>
-  <button id="compareBtn" class="psBtn2 hidden" type="button" data-i18n="compareBtn">⚖️ Comparar holerite × meus dias</button>
-  <button id="psEditBtn" class="psBtn2 hidden" type="button" data-i18n="psEditBtn">✏️ Editar leitura salva</button>
-  <button id="bonusBtn" class="psBtn2" type="button" data-i18n="bonusBtn">🎁 Lançar bônus</button>
-  <div id="bonusStatus" class="slipChecked hidden"></div>
-  <button id="bonusRemove" class="psBtn2 hidden" type="button" data-i18n="bonusRemoveBtn">Remover bônus</button>
-  <div id="bonusPanel" class="hidden">
-    <h3 data-i18n="bonusTitle">🎁 Bônus do mês</h3>
-    <p class="slipHint" data-i18n="bonusIntro">Recebeu um bônus (demonstrativo separado)? Anote aqui: ele soma no total do mês sem mexer no holerite nem no resumo do salário.</p>
-    <div class="grid">
-      <label><span data-i18n="bonusNetLbl">Valor do bônus que caiu na conta (líquido ¥)</span><input id="bonusNet" type="text" inputmode="numeric" min="0"></label>
-      <label><span data-i18n="bonusGrossLbl">Valor bruto do bônus (¥) — só se souber</span><input id="bonusGross" type="text" inputmode="numeric" min="0"></label>
-    </div>
-    <button id="bonusSave" class="primary" type="button" data-i18n="bonusSaveBtn">Salvar bônus</button>
-    <button id="bonusCancel" class="psBtn2" type="button" data-i18n="bonusCancelBtn">Cancelar</button>
-  </div>
-  <div id="comparePanel" class="hidden">
-    <h3 data-i18n="compareTitle">⚖️ Holerite × meus dias lançados</h3>
-    <div id="compareBody"></div>
-    <button id="compareClose" class="psBtn2" type="button" data-i18n="raioxClose">Fechar</button>
-  </div>
-  <input id="payslipFile" type="file" accept="image/*" class="hidden">
-  <div id="payslipPanel" class="hidden">
-    <div id="ocrStatus" class="hidden">
-      <p id="ocrStatusText"></p>
-      <div class="ocrBarWrap"><div id="ocrBar"></div></div>
-    </div>
-    <div id="payslipReview" class="hidden">
-      <h3 data-i18n="reviewTitle">Confira a leitura e corrija o que estiver errado</h3>
-      <p id="ocrFailNote" class="psFail hidden" data-i18n="ocrFail">Não consegui ler tudo desta foto. Confira e complete os valores abaixo — dá pra salvar mesmo assim.</p>
-      <div class="grid">
-        <label><span data-i18n="psGrossLbl">Bruto total (¥)</span><input id="psGross" type="text" inputmode="numeric" min="0"></label>
-        <label><span data-i18n="psNetLbl">Líquido (¥)</span><input id="psNet" type="text" inputmode="numeric" min="0"></label>
-        <label><span data-i18n="psDaysLbl">Dias trabalhados</span><input id="psDays" type="text" inputmode="decimal" min="0" step="0.5"></label>
-        <label><span data-i18n="psOtLbl">Horas extras (h)</span><input id="psOt" type="text" inputmode="decimal" min="0" step="0.01"></label>
-        <label><span data-i18n="psNightLbl">Horas noturnas (h)</span><input id="psNight" type="text" inputmode="decimal" min="0" step="0.01"></label>
-        <label><span data-i18n="psEmployerLbl">Empresa deste holerite</span><input id="psEmployer" type="text"></label>
-      </div>
-      <h3 data-i18n="psEarnTitle">💴 Pagamentos</h3>
-      <div id="psEarnLines"></div>
-      <button id="psAddEarn" class="psBtn2" type="button" data-i18n="psAddLine">＋ Adicionar linha</button>
-      <h3 data-i18n="psDedTitle">🧾 Descontos</h3>
-      <div id="psDedLines"></div>
-      <button id="psAddDed" class="psBtn2" type="button" data-i18n="psAddLine">＋ Adicionar linha</button>
-      <p id="psCheck" class="psCheck"></p>
-      <p class="psDisclaimer" data-i18n="slipDisclaimer">Guarde o holerite original (papel ou PDF da empresa). Este app apenas organiza e explica as informações — ele não substitui o documento oficial. Para prefeitura, impostos ou qualquer questão com o empregador, vale sempre o original.</p>
-      <button id="psSave" class="primary" type="button" data-i18n="psSaveBtn">Salvar leitura do mês</button>
-      <button id="psCancel" class="psBtn2" type="button" data-i18n="psCancelBtn">Cancelar</button>
-    </div>
-  </div>
-  <div id="raioxPanel" class="hidden">
-    <h3 id="raioxTitle">🔍 Raio-X</h3>
-    <div id="raioxBody"></div>
-    <p class="psDisclaimer" data-i18n="raioxDisclaimer">Explicação educativa, a partir da leitura salva. Não substitui o holerite original nem orientação profissional (contador, advogado ou Hello Work).</p>
-    <button id="raioxClose" class="psBtn2" type="button" data-i18n="raioxClose">Fechar</button>
-  </div>
-</section>
-
 <section class="screen" data-screen="jornada" id="screen-jornada">
 <section class="card">
   <div class="sectionHead">
@@ -533,7 +548,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
 <footer class="salroFooter">
   <img src="icon-192.png" alt="" width="54" height="54">
   <p class="footerPhrase">Valorizando cada momento.</p>
-  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.7.11</p>
+  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.7.12</p>
   <p class="footerCopy"><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></p>
 </footer>
 </section>
@@ -551,7 +566,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
   <button type="button" class="navTab" data-screen="ajustes"><span class="navIcon">⚙️</span><span data-i18n="navSettings">Ajustes</span></button>
 </nav>
 
-<script src="app.js?v=6.7.11"></script>
+<script src="app.js?v=6.7.12"></script>
 <!-- salro-olho-valores:inicio -->
 <script>
 (function(){
