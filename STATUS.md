@@ -1,6 +1,6 @@
 # STATUS — Salro Salário (ler primeiro; evita reler tudo; nunca bloqueia publicar)
 
-Atualizado: 2026-12-31, V6.7.14 botão Copiar acesso (link+chave) sem desmascarar.
+Atualizado: 2026-12-31, V6.7.15 quadradinhos copiar/colar por campo (sem botão gigante).
 
 ## Já lido
 - Repo main `e1ebc79581125fc18eddf4a8582f3d05c0e340cd` = V6.7.8 home clean
@@ -119,3 +119,23 @@ Atualizado: 2026-12-31, V6.7.14 botão Copiar acesso (link+chave) sem desmascara
   Central); Figma Biblioteca Visual recebe estado final (parent).
 - Rollback: reverter o PR da V6.7.14 volta à V6.7.13 (2207f47);
   nenhum dado local é tocado na ida nem na volta.
+
+## Feito V6.7.15 (2026-12-31)
+- Pedido do Reges: botão azul gigantão "Copiar acesso" removido.
+  Cada campo da nuvem (link do script, chave secreta) ganhou dois
+  quadradinhos pequenos (40px) ao lado da janelinha: copiar (dois
+  quadrados) e colar (prancheta), aria-label/title "Copiar link",
+  "Colar link", "Copiar chave", "Colar chave". Toque copia/cola SÓ
+  aquele campo (clipboard read/write; sem permissão, seleção manual
+  na janelinha com instrução). Colar aceita o texto antigo
+  "Link do script:/Chave secreta:" e pega só a parte do campo.
+- Chave nasce mascarada, olho Mostrar/Ocultar mantido; copiar a
+  chave avisa "inclui a chave secreta — trate como senha"; valores
+  nunca mostrados/logados. Zero função removida; dados/sync/login
+  intactos, nenhuma migração.
+- Cache msj-v6-7-15, rodapé/?v=6.7.15, README 6.7.15, manual
+  v6.7.15, teste quadradinhos em test/chave-secreta.test.js + pins.
+- Falta: Reges conferir no iPhone os quadradinhos; foto antes/depois
+  valores fictícios; Figma Biblioteca Visual recebe estado final.
+  Rollback: reverter o PR da V6.7.15 volta à V6.7.14 (8115e98),
+  dados intactos.
