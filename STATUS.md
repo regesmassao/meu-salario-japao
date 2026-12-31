@@ -1,6 +1,6 @@
 # STATUS — Salro Salário (ler primeiro; evita reler tudo; nunca bloqueia publicar)
 
-Atualizado: 2026-12-31, V6.7.11 refinamento visual OJO (issue #50).
+Atualizado: 2026-12-31, V6.7.13 login memorizado só na primeira vez.
 
 ## Já lido
 - Repo main `e1ebc79581125fc18eddf4a8582f3d05c0e340cd` = V6.7.8 home clean
@@ -73,3 +73,25 @@ Atualizado: 2026-12-31, V6.7.11 refinamento visual OJO (issue #50).
 - Falta: Reges conferir no iPhone o Início curto; foto antes/depois
   valores fictícios; Figma Biblioteca Visual recebe estado final.
   Rollback: reverter PR V6.7.12 volta V6.7.11, dados intactos.
+
+## Feito V6.7.13 (2026-12-31)
+- Login só na primeira vez: depois da 1ª liberação confirmada
+  (salro-liberado-salario), abre direto e confere em segundo plano;
+  só pede login de novo em 401 (sessão revogada/vencida) ou perda do
+  produto. Rede fora nunca apaga login nem trava quem já usa.
+  navigator.storage.persist() contra limpeza do navegador; e-mail
+  lembrado (sm-ultimo-email), senha nunca guardada/logada.
+- Entrar sem senha: botão link mágico na trava
+  (/conta/link-magico/pedir) + gate aceita #acesso= e troca por
+  sessão. Obs.: e-mail do Worker hoje aponta p/ Manual; destino por
+  app depende do Worker (fora deste repo).
+- Manifest absoluto: start_url/scope/ícones/atalhos
+  /meu-salario-japao/... e head absoluto — atalho Tela de Início sem
+  404. Atalho antigo quebrado: remover e readicionar, entrar 1 vez.
+- Aviso "ligar conta" dispensado fica 30 dias (não repete toda vez).
+- Chave secreta/senhas: type=password + olho (V6.7.10, conferido).
+- Cache msj-v6-7-13, manual v6.7.13, teste
+  test/login-memorizado-v6713.test.js; pins de versão dos testes
+  antigos atualizados (estavam vermelhos desde V6.7.12).
+- Dados do casal/sync intactos: nenhuma chave de dados tocada.
+  Rollback: reverter PR V6.7.13 volta V6.7.12, dados intactos.

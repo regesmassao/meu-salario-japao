@@ -22,7 +22,7 @@ test('hubs: toda referencia local do index.html resolve', () => {
   const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
   for (const r of refs) {
     if (/^(https?:|data:|#|mailto:|tel:|shortcuts:)/.test(r)) continue;
-    const limpo = r.split('?')[0].split('#')[0].replace(/^\.\//, '');
+    const limpo = r.split('?')[0].split('#')[0].replace(/^\.\//, '').replace(/^\/meu-salario-japao\//, '');
     if (!limpo) continue;
     assert.ok(existe(limpo), 'index aponta pra arquivo que nao existe: ' + r);
   }
@@ -43,7 +43,7 @@ test('hubs: icones do manifest existem', () => {
   if (!nome) return;
   const man = JSON.parse(fs.readFileSync(path.join(raiz, nome), 'utf8'));
   for (const ic of man.icons || []) {
-    const limpo = String(ic.src).split('?')[0].replace(/^\.\//, '');
+    const limpo = String(ic.src).split('?')[0].replace(/^\.\//, '').replace(/^\/meu-salario-japao\//, '');
     if (/^(https?:|data:)/.test(limpo)) continue;
     assert.ok(existe(limpo), 'icone do manifest nao existe: ' + ic.src);
   }
