@@ -10,7 +10,7 @@
 <link rel="icon" href="/meu-salario-japao/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/meu-salario-japao/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/meu-salario-japao/icon-180.png" sizes="180x180">
-<link rel="stylesheet" href="style.css?v=6.7.14">
+<link rel="stylesheet" href="style.css?v=6.7.15">
 <script src="gate.js"></script>
 <title>Meu Salário Japão 🇯🇵</title>
 <!-- salro-olho-valores:inicio -->
@@ -518,11 +518,10 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
     <button id="driveNoticeClose" type="button" data-i18n-aria="driveDismiss" aria-label="Fechar aviso">✕</button>
   </div>
   <div class="grid driveFields">
-    <label><span data-i18n="driveUrlLbl">Link do script</span><input id="driveUrl" type="url" data-i18n-ph="driveUrlPh" placeholder="Cole o link do script (termina em /exec)"></label>
-    <label><span data-i18n="driveKeyLbl">Chave secreta</span><input id="driveKey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-i18n-ph="driveKeyPh" placeholder="A mesma chave colocada no script"></label>
+    <label><span data-i18n="driveUrlLbl">Link do script</span><span class="fieldWithIcons"><input id="driveUrl" type="url" data-i18n-ph="driveUrlPh" placeholder="Cole o link do script (termina em /exec)"><button id="driveUrlCopy" class="miniIconBtn" type="button" aria-label="Copiar link" title="Copiar link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button><button id="driveUrlPaste" class="miniIconBtn" type="button" aria-label="Colar link" title="Colar link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5a3 3 0 0 1 6 0"/><path d="M12 10v6M9.5 13.5 12 16l2.5-2.5"/></svg></button></span></label>
+    <label><span data-i18n="driveKeyLbl">Chave secreta</span><span class="fieldWithIcons"><input id="driveKey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-i18n-ph="driveKeyPh" placeholder="A mesma chave colocada no script"><button id="driveKeyCopy" class="miniIconBtn" type="button" aria-label="Copiar chave" title="Copiar chave"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button><button id="driveKeyPaste" class="miniIconBtn" type="button" aria-label="Colar chave" title="Colar chave"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5a3 3 0 0 1 6 0"/><path d="M12 10v6M9.5 13.5 12 16l2.5-2.5"/></svg></button></span></label>
     <button id="driveKeyToggle" class="secretToggle" type="button" aria-controls="driveKey" aria-pressed="false" aria-label="Mostrar chave secreta">👁 Mostrar chave</button>
-    <button id="driveCopyAccess" class="secretToggle" type="button" aria-label="Copiar acesso: link e chave secreta">📋 Copiar acesso</button>
-    <p class="backupReminder" id="driveCopyWarn">⚠️ Copiar acesso inclui a chave secreta — trate como senha. Cole só na Central ou no seu próprio aparelho, nunca em grupos ou com outras pessoas.</p>
+    <p class="backupReminder" id="driveCopyWarn">⚠️ Os quadradinhos ao lado de cada janelinha copiam e colam só aquele campo. Copiar a chave inclui a chave secreta — trate como senha: cole só na Central ou no seu próprio aparelho, nunca em grupos ou com outras pessoas.</p>
     <p class="backupReminder" id="driveCopyStatus" role="status" aria-live="polite"></p>
   </div>
   <div class="actions">
@@ -551,7 +550,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
 <footer class="salroFooter">
   <img src="icon-192.png" alt="" width="54" height="54">
   <p class="footerPhrase">Valorizando cada momento.</p>
-  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.7.14</p>
+  <p class="footerVersion">Meu Salário Japão 🇯🇵 — V6.7.15</p>
   <p class="footerCopy"><span data-i18n="copyrightLine">© 2026 Reges Massao da Costa — Todos os direitos reservados</span></p>
 </footer>
 </section>
@@ -569,7 +568,7 @@ body.salro-valores-ocultos img:not(header img):not(.salroFooter img){filter:blur
   <button type="button" class="navTab" data-screen="ajustes"><span class="navIcon">⚙️</span><span data-i18n="navSettings">Ajustes</span></button>
 </nav>
 
-<script src="app.js?v=6.7.14"></script>
+<script src="app.js?v=6.7.15"></script>
 <!-- salro-olho-valores:inicio -->
 <script>
 (function(){

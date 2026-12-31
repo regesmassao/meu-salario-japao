@@ -2855,28 +2855,51 @@ function driveSaveConfig(){
   driveSetStatus(t("driveSaved"));
   autoSyncOnOpen();
 }
-/* V6.7.14: copiar o acesso (link+chave) sem desmascarar a chave —
-   pra colar na Central. A chave continua type=password na tela,
-   nunca é logada nem mostrada; o aviso na tela e o retorno aqui
-   deixam claro que a cópia inclui a chave secreta (senha). */
-function driveCopyAccess(){
-  const st=$("driveCopyStatus");
-  const url=String((($("driveUrl")&&$("driveUrl").value)||localStorage.getItem("msj-driveUrl")||"")).trim();
-  const key=String((($("driveKey")&&$("driveKey").value)||localStorage.getItem("msj-driveKey")||"")).trim();
-  if(!url||!key){ if(st)st.textContent="Configure a nuvem primeiro: cole o link e a chave secreta e toque em Salvar link e chave. Nada foi copiado."; return; }
-  const text="Link do script: "+url+"\nChave secreta: "+key;
-  const done=()=>{ if(st)st.textContent="✔ Acesso copiado (link + chave secreta). Trate como senha: cole só na Central ou no seu próprio aparelho, nunca em grupos ou com outras pessoas."; };
+/* V6.7.15: quadradinhos copiar/colar ao lado de CADA campo da nuvem
+   (link e chave separados; o botão gigante Copiar acesso saiu).
+   Copiar a chave não desmascara: continua type=password, nunca é
+   logada nem mostrada; o aviso deixa claro que inclui a chave
+   secreta (senha). Colar aceita também o texto antigo
+   "Link do script: ... / Chave secreta: ..." e pega só a parte
+   daquele campo. Sem permissão de área de transferência, cai para
+   seleção manual na própria janelinha. */
+function driveFieldStatus(msg){const st=$("driveCopyStatus");if(st)st.textContent=msg;}
+function driveFieldCopy(fieldId,label,isKey){
+  const el=$(fieldId);
+  const saved=localStorage.getItem(isKey?"msj-driveKey":"msj-driveUrl")||"";
+  const value=String((el&&el.value)||saved).trim();
+  if(!value){driveFieldStatus("A janelinha do "+label+" está vazia: cole primeiro e toque em Salvar link e chave. Nada foi copiado.");return;}
+  const done=()=>driveFieldStatus(isKey
+    ?"✔ Chave copiada. Aviso: a cópia inclui a chave secreta — trate como senha. Cole só na Central ou no seu próprio aparelho, nunca em grupos ou com outras pessoas."
+    :"✔ Link copiado. Agora cole na janelinha do link do outro app.");
   const fallback=()=>{
     const ta=document.createElement("textarea");
-    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
-    document.body.appendChild(ta); ta.select();
-    try{ document.execCommand("copy"); done(); }
-    catch(e){ if(st)st.textContent="Não consegui copiar automaticamente. Toque em Mostrar chave e copie com calma, sem mostrar pra ninguém."; }
+    ta.value=value;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}
+    catch(e){if(el){el.focus();el.select();}driveFieldStatus("Não consegui copiar automaticamente. A janelinha ficou selecionada: toque e segure nela e escolha Copiar, sem mostrar pra ninguém.");}
     ta.remove();
   };
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done,fallback);
-  }else fallback();
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(value).then(done,fallback);
+  else fallback();
+}
+function driveFieldPaste(fieldId,label,isKey){
+  const el=$(fieldId);if(!el)return;
+  const manual=()=>{el.focus();el.select();driveFieldStatus("O aparelho não deixou colar automaticamente. Toque e segure na janelinha do "+label+" e escolha Colar.");};
+  const apply=(raw)=>{
+    let value=String(raw||"").trim();
+    const m=value.match(isKey?/Chave secreta:\s*(\S+)/:/Link do script:\s*(\S+)/);
+    if(m)value=m[1];
+    if(!value){driveFieldStatus("Não havia nada copiado para colar no "+label+". Copie primeiro no outro app.");return;}
+    el.value=value;
+    el.dispatchEvent(new Event("input",{bubbles:true}));
+    el.dispatchEvent(new Event("change",{bubbles:true}));
+    driveFieldStatus(isKey
+      ?"✔ Chave colada (continua escondida com pontinhos). Toque em Salvar link e chave para guardar."
+      :"✔ Link colado. Toque em Salvar link e chave para guardar.");
+  };
+  if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(apply,manual);
+  else manual();
 }
 // Salro Link: texto de conexão que o dono cola no assistente dele (Muse),
 // pra ele ler e lançar neste app pela mesma ponte da nuvem.
@@ -5778,7 +5801,10 @@ $("driveUrl").value=localStorage.getItem("msj-driveUrl")||"";
 $("driveKey").value=localStorage.getItem("msj-driveKey")||"";
 $("driveSave").onclick=driveSaveConfig;
 $("driveKeyToggle").onclick=()=>{const k=$("driveKey"),b=$("driveKeyToggle"),show=k.type==="password";k.type=show?"text":"password";b.textContent=show?"🙈 Ocultar chave":"👁 Mostrar chave";b.setAttribute("aria-pressed",show?"true":"false");b.setAttribute("aria-label",show?"Ocultar chave secreta":"Mostrar chave secreta");};
-if($("driveCopyAccess"))$("driveCopyAccess").onclick=driveCopyAccess;
+if($("driveUrlCopy"))$("driveUrlCopy").onclick=()=>driveFieldCopy("driveUrl","link",false);
+if($("driveUrlPaste"))$("driveUrlPaste").onclick=()=>driveFieldPaste("driveUrl","link",false);
+if($("driveKeyCopy"))$("driveKeyCopy").onclick=()=>driveFieldCopy("driveKey","chave",true);
+if($("driveKeyPaste"))$("driveKeyPaste").onclick=()=>driveFieldPaste("driveKey","chave",true);
 $("linkCopy").onclick=linkCopyText;
 $("driveUp").onclick=()=>{driveUpload()};
 $("driveDown").onclick=()=>{driveDownload()};

@@ -674,3 +674,11 @@ main{padding:18px 16px calc(118px + env(safe-area-inset-bottom))}
 .readyFold{margin-top:10px}
 .readyFold>summary{min-height:48px;display:flex;align-items:center;padding:10px 4px;font-size:14.5px;font-weight:800;color:var(--acento-texto);cursor:pointer}
 @media (prefers-reduced-motion:reduce){.homeShortcut:active{transform:none}}
+
+/* V6.7.15 — quadradinhos copiar/colar ao lado de cada campo da nuvem.
+   Pequenos de propósito (pedido do Reges): 40px, sem competir com os
+   botões principais. Toque marca cor (confirmação visual). */
+.fieldWithIcons{display:flex;gap:6px;align-items:stretch}
+.fieldWithIcons>input{flex:1;min-width:0}
+.miniIconBtn{flex:0 0 40px;width:40px;min-height:40px;padding:0;display:grid;place-items:center;border:1.5px solid var(--linha-divisoria);border-radius:10px;background:var(--superficie-cartao);color:var(--texto-principal);cursor:pointer}
+.miniIconBtn:active{background:#CD9264;color:#091835;outline:3px solid #CD9264;outline-offset:1px}
