@@ -52,7 +52,7 @@ test('manifest: 192/512 any + 512 maskable, cores escuras, atalhos intactos', ()
 
 test('service worker: cache novo e shell com os ícones novos', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = "msj-v6-7-13";/);
+  assert.match(sw, /const CACHE = "msj-v6-7-14";/);
   for (const f of ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png']) {
     assert.ok(sw.includes('"' + f + '"'), 'shell inclui ' + f);
   }

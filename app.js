@@ -2855,6 +2855,29 @@ function driveSaveConfig(){
   driveSetStatus(t("driveSaved"));
   autoSyncOnOpen();
 }
+/* V6.7.14: copiar o acesso (link+chave) sem desmascarar a chave —
+   pra colar na Central. A chave continua type=password na tela,
+   nunca é logada nem mostrada; o aviso na tela e o retorno aqui
+   deixam claro que a cópia inclui a chave secreta (senha). */
+function driveCopyAccess(){
+  const st=$("driveCopyStatus");
+  const url=String((($("driveUrl")&&$("driveUrl").value)||localStorage.getItem("msj-driveUrl")||"")).trim();
+  const key=String((($("driveKey")&&$("driveKey").value)||localStorage.getItem("msj-driveKey")||"")).trim();
+  if(!url||!key){ if(st)st.textContent="Configure a nuvem primeiro: cole o link e a chave secreta e toque em Salvar link e chave. Nada foi copiado."; return; }
+  const text="Link do script: "+url+"\nChave secreta: "+key;
+  const done=()=>{ if(st)st.textContent="✔ Acesso copiado (link + chave secreta). Trate como senha: cole só na Central ou no seu próprio aparelho, nunca em grupos ou com outras pessoas."; };
+  const fallback=()=>{
+    const ta=document.createElement("textarea");
+    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ if(st)st.textContent="Não consegui copiar automaticamente. Toque em Mostrar chave e copie com calma, sem mostrar pra ninguém."; }
+    ta.remove();
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,fallback);
+  }else fallback();
+}
 // Salro Link: texto de conexão que o dono cola no assistente dele (Muse),
 // pra ele ler e lançar neste app pela mesma ponte da nuvem.
 function linkPromptText(url,key){
@@ -5755,6 +5778,7 @@ $("driveUrl").value=localStorage.getItem("msj-driveUrl")||"";
 $("driveKey").value=localStorage.getItem("msj-driveKey")||"";
 $("driveSave").onclick=driveSaveConfig;
 $("driveKeyToggle").onclick=()=>{const k=$("driveKey"),b=$("driveKeyToggle"),show=k.type==="password";k.type=show?"text":"password";b.textContent=show?"🙈 Ocultar chave":"👁 Mostrar chave";b.setAttribute("aria-pressed",show?"true":"false");b.setAttribute("aria-label",show?"Ocultar chave secreta":"Mostrar chave secreta");};
+if($("driveCopyAccess"))$("driveCopyAccess").onclick=driveCopyAccess;
 $("linkCopy").onclick=linkCopyText;
 $("driveUp").onclick=()=>{driveUpload()};
 $("driveDown").onclick=()=>{driveDownload()};
