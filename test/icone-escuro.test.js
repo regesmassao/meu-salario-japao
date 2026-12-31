@@ -1,5 +1,5 @@
 'use strict';
-/* V6.7.10: ícone escuro papel claro (aprovado 2026-12-31).
+/* V6.7.11: ícone escuro papel claro (aprovado 2026-12-31).
    Fundo #090E1C, isotipo #FFF8EC, faísca cobre Salário #CD9264.
    Confere referências, tamanhos reais dos PNGs e versão em sincronia.
    Nenhum dado do usuário é tocado por esta versão. */
@@ -25,15 +25,15 @@ test('PNGs do ícone existem nos tamanhos certos', () => {
   assert.deepEqual(pngSize('icon-512-maskable.png'), [512, 512]);
 });
 
-test('index aponta favicon e apple-touch novos, tema escuro, versão 6.7.10', () => {
+test('index aponta favicon e apple-touch novos, tema escuro, versão 6.7.11', () => {
   const html = read('index.html');
   assert.match(html, /rel="apple-touch-icon" href="icon-180\.png" sizes="180x180"/);
   assert.match(html, /rel="icon" href="icon-192\.png" type="image\/png" sizes="192x192"/);
   assert.match(html, /rel="icon" href="icon\.svg" type="image\/svg\+xml"/);
   assert.match(html, /name="theme-color" content="#090E1C"/);
-  assert.match(html, /V6\.7\.10/);
-  assert.match(html, /style\.css\?v=6\.7\.10/);
-  assert.match(html, /app\.js\?v=6\.7\.10/);
+  assert.match(html, /V6\.7\.11/);
+  assert.match(html, /style\.css\?v=6\.7\.11/);
+  assert.match(html, /app\.js\?v=6\.7\.11/);
 });
 
 test('manifest: 192/512 any + 512 maskable, cores escuras, atalhos intactos', () => {
@@ -52,7 +52,7 @@ test('manifest: 192/512 any + 512 maskable, cores escuras, atalhos intactos', ()
 
 test('service worker: cache novo e shell com os ícones novos', () => {
   const sw = read('sw.js');
-  assert.match(sw, /const CACHE = "msj-v6-7-10";/);
+  assert.match(sw, /const CACHE = "msj-v6-7-11";/);
   for (const f of ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png']) {
     assert.ok(sw.includes('"' + f + '"'), 'shell inclui ' + f);
   }
@@ -64,5 +64,5 @@ test('funções do casal não regrediram e manual/status da versão existem', ()
     assert.ok(html.includes(id), id);
   }
   assert.match(read('manual-salario-v6.7.9.md'), /ícone escuro papel claro/);
-  assert.match(read('STATUS.md'), /V6\.7\.10/);
+  assert.match(read('STATUS.md'), /V6\.7\.11/);
 });
