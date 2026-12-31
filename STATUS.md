@@ -1,6 +1,6 @@
 # STATUS — Salro Salário (ler primeiro; evita reler tudo; nunca bloqueia publicar)
 
-Atualizado: 2026-12-31, V6.7.17 rodapé padrão (isotipo oficial + suporte).
+Atualizado: 2026-12-31, V6.7.18 rodapé centrado no meio (padrão Manual).
 
 ## Já lido
 - Repo main `e1ebc79581125fc18eddf4a8582f3d05c0e340cd` = V6.7.8 home clean
@@ -166,4 +166,16 @@ Atualizado: 2026-12-31, V6.7.17 rodapé padrão (isotipo oficial + suporte).
 - Falta: Reges conferir no iPhone o rodapé e o botão de suporte;
   Figma Biblioteca Visual recebe estado final (parent).
 - Rollback: reverter o PR da V6.7.17 volta à V6.7.16 (74ba2a6);
+  nenhum dado local é tocado na ida nem na volta.
+
+## Feito V6.7.18 (2026-12-31)
+- Rodapé todo NO MEIO: flex column align-items:center + text-align:center;
+  isotipo oficial sozinho 64px de altura (era 42x82), frase 16px só no
+  rodapé, suporte centrado 48px (canal existente /suporte, produto
+  salario), versão 14px centrada. Papel #FFFCF5/marinho, zero bege
+  proibido, dinheiro/login/chave/quadradinhos/dados intactos.
+- Cache msj-v6-7-18, rodapé/?v=6.7.18, README 6.7.18, manual v6.7.18,
+  teste de centragem em test/rodape-v6717.test.js + pins.
+- Falta: Reges conferir no iPhone; Figma Biblioteca Visual (parent).
+- Rollback: reverter o PR da V6.7.18 volta à V6.7.17 (147ce1a);
   nenhum dado local é tocado na ida nem na volta.
