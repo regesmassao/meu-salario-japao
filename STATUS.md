@@ -1,6 +1,6 @@
 # STATUS — Salro Salário (ler primeiro; evita reler tudo; nunca bloqueia publicar)
 
-Atualizado: 2026-12-31, V6.7.18 rodapé centrado no meio (padrão Manual).
+Atualizado: 2027-01-01, V6.7.19 aviso opcional de atualização; antes V6.7.18 rodapé centrado no meio (padrão Manual).
 
 ## Já lido
 - Repo main `e1ebc79581125fc18eddf4a8582f3d05c0e340cd` = V6.7.8 home clean
@@ -179,3 +179,32 @@ Atualizado: 2026-12-31, V6.7.18 rodapé centrado no meio (padrão Manual).
 - Falta: Reges conferir no iPhone; Figma Biblioteca Visual (parent).
 - Rollback: reverter o PR da V6.7.18 volta à V6.7.17 (147ce1a);
   nenhum dado local é tocado na ida nem na volta.
+
+## Feito v6.7.19 (2027-01-01) — aviso opcional de atualização
+- Pedido do Reges: avisar quem usa versão anterior que há atualização,
+  se quiser, sem forçar. Novos `aviso-atualizacao.js` (autossuficiente,
+  versão atual + produto) e `versao.json` (versão + novidade) na raiz.
+- Ao abrir, ao voltar para o app (visibilitychange) e a cada 30 min,
+  busca `./versao.json` sem cache (no-store + query de tempo); remota
+  maior mostra banner fixo no topo (papel #FFFCF5, marinho #091835,
+  acento #CD9264 só detalhe, botões ≥52px): "Tem uma versão nova
+  do Salário", dados continuam salvos neste aparelho, você
+  decide. "Atualizar agora" recarrega com `?atualizado=<versão>`;
+  "Agora não" esconde por 3 dias para aquela versão (localStorage
+  `salro-aviso-atualizacao-salario`); versão mais nova avisa de novo.
+  Nunca apaga/migra dados, nunca força, sem console.log, rede falhou =
+  silêncio, role=status/aria.
+- index.html carrega o aviso com defer; sw.js inclui o aviso no SHELL
+  (cache `msj-v6-7-19`) e nunca cacheia `versao.json` (guarda
+  explícita no fetch). Bump completo: versão/package onde existe,
+  manual v6.7.19, pins de teste, este STATUS — mesma entrega.
+- Limite honesto: versões antigas sem este código não mostram o banner
+  desta vez (rede-primeiro traz a nova ao abrir com internet); daqui
+  em diante toda versão futura avisa.
+- Via API/texto sobre a main, sem executar nem copiar clone local;
+  teste próprio `test/aviso-atualizacao.test.js` em sandbox sobre os
+  arquivos buscados da API. Dados/login/chave intactos.
+- Falta: Reges conferir no iPhone; Figma Biblioteca Visual (parent);
+  site Atualizações é de outro agente.
+- Rollback: reverter o merge da v6.7.19 na main (volta v6.7.18)
+  e republicar o gh-pages anterior; nenhum dado local é tocado.

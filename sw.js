@@ -3,7 +3,7 @@
    ponte/API, resposta financeira ou URL com chave/token. Cache
    antigo é apagado na ativação; dados do usuário (localStorage)
    não são tocados. */
-const CACHE = "msj-v6-7-18";
+const CACHE = "msj-v6-7-19";
 const SHELL = [
   "./",
   "index.html",
@@ -11,6 +11,7 @@ const SHELL = [
   "app.js",
   "manifest.json",
   "gate.js",
+  "aviso-atualizacao.js",
   "icon.svg",
   "icon-180.png",
   "icon-192.png",
@@ -42,6 +43,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   // Fora do próprio app (ponte, API, CDN, vídeo): navegador resolve,
   // nada entra no Cache Storage.
+  /* versao.json nunca entra no cache: é ele que avisa da versão nova. */
+  if (url.pathname.endsWith('/versao.json')) return;
   if (url.origin !== self.location.origin) return;
   if (SENSITIVE.some((p) => url.searchParams.has(p))) return;
   if (!SHELL_PATHS.has(url.pathname)) return;
